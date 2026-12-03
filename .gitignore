@@ -3,7 +3,6 @@
 # Maven 编译文件
 # ============================
 target/
-**/target/
 
 # ============================
 # IntelliJ IDEA
@@ -38,6 +37,29 @@ Thumbs.db
 .env
 .env.*
 !.env.example
-docker/.env
 
+# ============================
+# 其他项目文件
+# ============================
 说明/
+
+# ============================
+# Python
+# ============================
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# Python 虚拟环境
+.venv/
+venv/
+
+# 测试缓存
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 测试覆盖率
+.coverage
+htmlcov/
