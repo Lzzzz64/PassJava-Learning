@@ -1,4 +1,3 @@
-
 .git
 .github
 .idea
@@ -10,7 +9,22 @@
 
 **/src
 **/.mvn
+
+# Maven target
 **/target
+
+# 保留四个微服务的 JAR
+!passjava-question/target/
+!passjava-question/target/*.jar
+
+!passjava-member/target/
+!passjava-member/target/*.jar
+
+!passjava-gateway/target/
+!passjava-gateway/target/*.jar
+
+!passjava-study/target/
+!passjava-study/target/*.jar
 
 !staging/
 !staging/**
