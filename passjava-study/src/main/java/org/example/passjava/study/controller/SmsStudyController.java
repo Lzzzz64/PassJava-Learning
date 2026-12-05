@@ -2,9 +2,8 @@ package org.example.passjava.study.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.example.passjava.study.VO.QmsQuestionVO;
-import org.example.passjava.study.VO.SmsDailyStatVO;
-import org.example.passjava.study.VO.SmsStudyRecordVO;
+import org.example.passjava.study.vo.SmsDailyStatVO;
+import org.example.passjava.study.vo.SmsStudyRecordVO;
 import org.example.passjava.study.common.Result;
 import org.example.passjava.study.service.SmsDailyStatService;
 import org.example.passjava.study.service.SmsStudyService;

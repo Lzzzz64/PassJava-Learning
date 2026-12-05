@@ -180,7 +180,8 @@ def format_node(state: ScoreState):
         reference_response=result.reference_response
     )
 
-    print("最终得分：", total_score)
+    # print("最终得分：", total_score)
+    print("最终结果：", response)
 
     return {
         "response": response

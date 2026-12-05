@@ -8,7 +8,9 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.server.ResponseStatusException;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -58,6 +60,8 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Result<Void>> handleException(
             Exception ex) {
         // 生产环境应通过日志框架记录异常详情，
+        log.error("服务器发生未预期异常：", ex);
+
         // 不要把堆栈信息直接返回给客户端。
         return ResponseEntity.status(
                         HttpStatus.INTERNAL_SERVER_ERROR)

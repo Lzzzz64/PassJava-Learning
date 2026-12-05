@@ -1,6 +1,6 @@
 package org.example.passjava.study.service;
 
-import org.example.passjava.study.VO.SmsDailyStatVO;
+import org.example.passjava.study.vo.SmsDailyStatVO;
 import org.example.passjava.study.entity.SmsDailyStat;
 import com.baomidou.mybatisplus.extension.service.IService;
 

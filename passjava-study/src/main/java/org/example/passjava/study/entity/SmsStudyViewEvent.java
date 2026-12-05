@@ -7,6 +7,7 @@ import java.util.Date;
 
 @Data
 @AllArgsConstructor
+//用于rabbitmq存储数据的
 public class SmsStudyViewEvent {
     private String eventId;
     private Long userId;

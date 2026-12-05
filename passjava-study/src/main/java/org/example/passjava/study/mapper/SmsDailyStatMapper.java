@@ -1,12 +1,11 @@
 package org.example.passjava.study.mapper;
 
 import org.apache.ibatis.annotations.*;
-import org.example.passjava.study.VO.SmsDailyStatVO;
+import org.example.passjava.study.vo.SmsDailyStatVO;
 import org.example.passjava.study.entity.SmsDailyStat;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 

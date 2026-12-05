@@ -1,6 +1,6 @@
 package org.example.passjava.service;
 
-import org.example.passjava.study.VO.SmsDailyStatVO;
+import org.example.passjava.study.vo.SmsDailyStatVO;
 import org.example.passjava.study.mapper.SmsDailyStatMapper;
 import org.example.passjava.study.service.impl.SmsDailyStatServiceImpl;
 import org.junit.jupiter.api.Test;

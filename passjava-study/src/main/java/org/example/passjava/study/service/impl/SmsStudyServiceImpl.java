@@ -1,7 +1,7 @@
 package org.example.passjava.study.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import org.example.passjava.study.VO.SmsStudyRecordVO;
+import org.example.passjava.study.vo.SmsStudyRecordVO;
 import org.example.passjava.study.entity.SmsFavorite;
 import org.example.passjava.study.entity.SmsViewLog;
 import org.example.passjava.study.entity.SmsWrongQuestion;

@@ -1,6 +1,6 @@
 package org.example.passjava.study.service;
 
-import org.example.passjava.study.VO.SmsStudyRecordVO;
+import org.example.passjava.study.vo.SmsStudyRecordVO;
 
 import java.util.List;
 

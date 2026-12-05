@@ -1,7 +1,7 @@
 package org.example.passjava.study.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import org.example.passjava.study.VO.SmsDailyStatVO;
+import org.example.passjava.study.vo.SmsDailyStatVO;
 import org.example.passjava.study.entity.SmsDailyStat;
 import org.example.passjava.study.service.SmsDailyStatService;
 import org.example.passjava.study.mapper.SmsDailyStatMapper;
