@@ -76,6 +76,11 @@ score_prompt = ChatPromptTemplate.from_messages(
 【用户答案】
 {user_answer}
 
+【上一次评分校验问题】
+{validation_error}
+
+如果上一次校验存在问题，请根据校验问题重新检查评分结果。
+
 请根据评分规则进行评价。
 """
         )

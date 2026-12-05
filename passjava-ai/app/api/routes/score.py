@@ -22,30 +22,26 @@ async def score_answer(
         http_request: Request
 ):
 
-    """
-    AI 智能答题评分接口
-    """
-
     try:
 
-        # 从 FastAPI 应用中获取启动时创建的模型
-        llm = http_request.app.state.llm
+        # 获取已经创建好的评分工作流
+        score_graph = http_request.app.state.score_graph
 
-        # 调用评分业务逻辑
+        # 执行评分
         result = await evaluate_answer(
             request=request,
-            llm=llm
+            score_graph=score_graph
         )
 
         return result
 
-    except ValueError as e:
+    except RuntimeError as e:
 
-        logger.exception("评分结果校验失败")
+        logger.exception("评分工作流执行失败")
 
         raise HTTPException(
             status_code=502,
-            detail="评分结果不符合要求，请稍后重试"
+            detail="评分校验失败，请稍后重试"
         ) from e
 
     except Exception as e:
