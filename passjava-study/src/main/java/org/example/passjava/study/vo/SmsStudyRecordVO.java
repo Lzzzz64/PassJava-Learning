@@ -1,8 +1,7 @@
-package org.example.passjava.study.VO;
+package org.example.passjava.study.vo;
 
 import lombok.Data;
 
-import java.time.LocalDateTime;
 import java.util.Date;
 
 @Data

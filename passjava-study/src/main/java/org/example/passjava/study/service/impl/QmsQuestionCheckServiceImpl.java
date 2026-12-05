@@ -1,7 +1,7 @@
 package org.example.passjava.study.service.impl;
 
 import feign.FeignException;
-import org.example.passjava.study.VO.QmsQuestionVO;
+import org.example.passjava.study.vo.QmsQuestionVO;
 import org.example.passjava.study.common.Result;
 import org.example.passjava.study.feign.QuestionFeignClient;
 import org.example.passjava.study.service.QmsQuestionCheckService;

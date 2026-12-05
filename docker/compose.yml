@@ -205,6 +205,8 @@ services:
       SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR: nacos:8848
       JWT_SECRET: ${JWT_SECRET}
 
+      AI_SERVICE_URL: http://ai-service:8000
+
       # 新增：将追踪数据发送到 Jaeger
       MANAGEMENT_OTLP_TRACING_ENDPOINT: http://jaeger:4318/v1/traces
       MANAGEMENT_TRACING_SAMPLING_PROBABILITY: "1.0"
@@ -255,6 +257,31 @@ services:
         condition: service_started
       study:
         condition: service_started
+
+  ai-service:
+    build:
+      context: ../passjava-ai
+      dockerfile: Dockerfile
+
+    image: passjava/ai:1.0
+    container_name: passjava-ai
+
+    environment:
+      APP_NAME: PassJava AI Service
+      APP_VERSION: 1.0.0
+      APP_HOST: 0.0.0.0
+      APP_PORT: 8000
+      DEBUG: "false"
+
+      LLM_MODEL: ${LLM_MODEL}
+      LLM_API_KEY: ${LLM_API_KEY}
+      LLM_BASE_URL: ${LLM_BASE_URL}
+      LLM_TEMPERATURE: "0"
+
+    expose:
+      - "8000"
+
+    restart: unless-stopped
 
   prometheus:
     image: prom/prometheus:v3.5.0

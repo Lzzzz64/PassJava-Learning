@@ -1,6 +1,6 @@
 package org.example.passjava.study.feign;
 
-import org.example.passjava.study.VO.QmsQuestionVO;
+import org.example.passjava.study.vo.QmsQuestionVO;
 import org.example.passjava.study.common.Result;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;

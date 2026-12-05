@@ -2,7 +2,7 @@ package org.example.passjava.service;
 
 import feign.FeignException;
 import feign.Request;
-import org.example.passjava.study.VO.QmsQuestionVO;
+import org.example.passjava.study.vo.QmsQuestionVO;
 import org.example.passjava.study.common.Result;
 import org.example.passjava.study.feign.QuestionFeignClient;
 import org.example.passjava.study.service.impl.QmsQuestionCheckServiceImpl;
@@ -17,7 +17,6 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.request;
 
 @ExtendWith(MockitoExtension.class)
 public class QmsQuestionCheckServiceTest {
@@ -41,7 +40,7 @@ public class QmsQuestionCheckServiceTest {
     @Test
     public void checkExists() {
         when(questionFeignClient.getQuestionById(1L))
-            .thenReturn(Result.success(new QmsQuestionVO(1L, "What is your name?")));
+            .thenReturn(Result.success(new QmsQuestionVO(1L, "What is your name?", "Li")));
 
         assertDoesNotThrow(() -> qmsQuestionCheckServiceImpl.checkExists(1L));
         verify(questionFeignClient, times(1)).getQuestionById(1L);

@@ -74,3 +74,41 @@ CREATE TABLE sms_event_outbox (
                                   INDEX idx_status_retry (status, next_retry_at),
                                   INDEX idx_status_locked (status, locked_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 用户答题 AI 分析记录
+CREATE TABLE sms_answer_record
+(
+    id BIGINT NOT NULL AUTO_INCREMENT COMMENT '主键',
+
+    user_id BIGINT NOT NULL COMMENT '用户ID',
+
+    question_id BIGINT NOT NULL COMMENT '题目ID',
+
+    user_answer TEXT NOT NULL COMMENT '用户答案',
+
+    total_score INT NOT NULL COMMENT '综合得分',
+
+    correctness_score INT NOT NULL COMMENT '正确性得分',
+
+    completeness_score INT NOT NULL COMMENT '完整性得分',
+
+    logic_score INT NOT NULL COMMENT '逻辑得分',
+
+    expression_score INT NOT NULL COMMENT '表达得分',
+
+    evaluation_result JSON NOT NULL COMMENT 'AI详细分析结果',
+
+    create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (id),
+
+    INDEX idx_user_question (user_id, question_id),
+
+    INDEX idx_user_create_time (user_id, create_time)
+
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+    COMMENT='用户AI答题记录';
