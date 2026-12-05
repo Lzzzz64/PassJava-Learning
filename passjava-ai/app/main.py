@@ -6,7 +6,7 @@ from app.core.config import settings
 from app.core.llm import create_llm
 from app.api.routes.chat import router as chat_router
 from app.api.routes.score import router as score_router
-
+from app.workflows.score_graph import create_score_graph
 @asynccontextmanager
 async def lifespan(app: FastAPI):
 
@@ -19,6 +19,15 @@ async def lifespan(app: FastAPI):
     app.state.llm = create_llm()
 
     print("大模型客户端初始化成功！")
+
+    # 创建 LangGraph 评分工作流
+    print("正在创建评分工作流...")
+
+    app.state.score_graph = create_score_graph(
+        app.state.llm
+    )
+
+    print("评分工作流创建成功！")
 
     yield
 

@@ -1,29 +1,32 @@
 
 import pytest
 
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import MagicMock
 
-from app.schemas.score import (
-    ScoreRequest,
-    ScoreEvaluation,
-    ScoreDimension
-)
-
-from app.services.score_service import evaluate_answer
 from langchain_core.runnables import RunnableLambda
 
-@pytest.mark.asyncio
-async def test_evaluate_answer():
+from app.schemas.score import (
+    ScoreEvaluation,
+    ScoreDimension, ScoreRequest
+)
 
-    # 1. 构造模拟的 LLM 结构化输出
-    fake_result = ScoreEvaluation(
+from app.workflows.score_graph import create_score_graph
+
+
+# ==========================================
+# 1. 创建模拟评分结果
+# ==========================================
+
+def create_fake_evaluation(correctness_score=42):
+
+    return ScoreEvaluation(
         correctness=ScoreDimension(
-            score=42,
+            score=correctness_score,
             reason="核心知识基本正确"
         ),
         completeness=ScoreDimension(
             score=18,
-            reason="遗漏扩容机制"
+            reason="遗漏部分知识点"
         ),
         logic=ScoreDimension(
             score=12,
@@ -33,103 +36,165 @@ async def test_evaluate_answer():
             score=6,
             reason="表达较为简略"
         ),
-        strengths=["正确说明数组和链表"],
-        weaknesses=["没有说明扩容机制"],
-        missing_knowledge=["负载因子", "扩容机制"],
+        strengths=[
+            "正确说明数组和链表"
+        ],
+        weaknesses=[
+            "没有说明扩容机制"
+        ],
+        missing_knowledge=[
+            "负载因子",
+            "扩容机制"
+        ],
         suggestion="补充 HashMap 扩容机制",
         reference_response="HashMap 基于哈希表实现..."
     )
 
-    # 2. 模拟结构化模型
-    # 将 Python 函数包装成 LangChain Runnable
-    fake_structured_llm = RunnableLambda(
-        lambda _: fake_result
-    )
 
-    # 模拟 LLM
+# ==========================================
+# 2. 创建模拟 LLM
+# ==========================================
+
+def create_fake_llm(responses):
+
+    response_index = {
+        "count": 0
+    }
+
+    async def fake_model(prompt_value):
+
+        index = response_index["count"]
+
+        response_index["count"] += 1
+
+        return responses[index]
+
     fake_llm = MagicMock()
 
-    # with_structured_output 返回 Runnable 对象
     fake_llm.with_structured_output.return_value = (
-        fake_structured_llm
+        RunnableLambda(fake_model)
     )
 
-    # 3. 构造请求
-    request = ScoreRequest(
-        question="HashMap 的底层实现原理是什么？",
-        reference_answer="HashMap 基于哈希表实现...",
-        user_answer="HashMap 底层使用数组和链表..."
-    )
+    return fake_llm, response_index
 
-    # 4. 执行评分
-    result = await evaluate_answer(
-        request=request,
-        llm=fake_llm
-    )
 
-    # 5. 验证结果
-    assert result.total_score == 78
-
-    assert result.correctness.score == 42
-
-    assert result.completeness.score == 18
-
-    assert result.logic.score == 12
-
-    assert result.expression.score == 6
-
-    assert "负载因子" in result.missing_knowledge
-
-    # 验证确实调用了结构化输出
-    fake_llm.with_structured_output.assert_called_once()
-
+# ==========================================
+# 3. 测试正常评分
+# ==========================================
 
 @pytest.mark.asyncio
-async def test_score_exceeds_maximum():
+async def test_score_success():
 
-    fake_result = ScoreEvaluation(
-        correctness=ScoreDimension(
-            score=60,
-            reason="测试超出上限"
-        ),
-        completeness=ScoreDimension(
-            score=18,
-            reason="测试"
-        ),
-        logic=ScoreDimension(
-            score=12,
-            reason="测试"
-        ),
-        expression=ScoreDimension(
-            score=6,
-            reason="测试"
-        ),
-        strengths=[],
-        weaknesses=[],
-        missing_knowledge=[],
-        suggestion="测试",
-        reference_response="测试"
+    fake_evaluation = create_fake_evaluation(42)
+
+    fake_llm, counter = create_fake_llm(
+        [fake_evaluation]
     )
 
-    fake_structured_llm = RunnableLambda(
-        lambda _: fake_result
+    graph = create_score_graph(fake_llm)
+
+    result = await graph.ainvoke(
+        {
+            "request": ScoreRequest(
+                question= "HashMap 的底层实现原理是什么？",
+                reference_answer= "HashMap 基于哈希表实现...",
+                user_answer= "HashMap 使用数组和链表..."
+            ),
+            "retry_count": 0,
+            "validation_error": ""
+        }
     )
 
-    fake_llm = MagicMock()
+    # 验证最终分数
+    assert result["response"].total_score == 78
 
-    fake_llm.with_structured_output.return_value = (
-        fake_structured_llm
+    # 验证只调用一次模型
+    assert counter["count"] == 1
+
+    # 验证工作流没有错误
+    assert "error" not in result
+
+
+# ==========================================
+# 4. 测试评分失败后重新执行
+# ==========================================
+
+@pytest.mark.asyncio
+async def test_score_retry():
+
+    invalid_result = create_fake_evaluation(60)
+
+    valid_result = create_fake_evaluation(42)
+
+    fake_llm, counter = create_fake_llm(
+        [
+            invalid_result,
+            valid_result
+        ]
     )
 
-    request = ScoreRequest(
-        question="测试问题",
-        reference_answer="测试参考答案",
-        user_answer="测试用户答案"
+    graph = create_score_graph(fake_llm)
+
+    result = await graph.ainvoke(
+        {
+            "request": ScoreRequest(
+                question= "HashMap 的底层实现原理是什么？",
+                reference_answer= "HashMap 基于哈希表实现...",
+                user_answer= "HashMap 使用数组和链表..."
+            ),
+            "retry_count": 0,
+            "validation_error": ""
+        }
     )
 
-    with pytest.raises(ValueError):
+    # 第一次60分超过50分上限
+    # 第二次返回42分，校验通过
 
-        await evaluate_answer(
-            request=request,
-            llm=fake_llm
-        )
+    assert result["response"].total_score == 78
+
+    # 一共调用两次模型
+    assert counter["count"] == 2
+
+    assert result["retry_count"] == 2
+
+    assert "error" not in result
+
+
+# ==========================================
+# 5. 测试连续两次评分失败
+# ==========================================
+
+@pytest.mark.asyncio
+async def test_score_retry_failed():
+
+    invalid_result = create_fake_evaluation(60)
+
+    fake_llm, counter = create_fake_llm(
+        [
+            invalid_result,
+            invalid_result
+        ]
+    )
+
+    graph = create_score_graph(fake_llm)
+
+    result = await graph.ainvoke(
+        {
+            "request": ScoreRequest(
+                question= "HashMap 的底层实现原理是什么？",
+                reference_answer= "HashMap 基于哈希表实现...",
+                user_answer= "HashMap 使用数组和链表..."
+            ),
+            "retry_count": 0,
+            "validation_error": ""
+        }
+    )
+
+    # 两次都不合格
+    assert "error" in result
+
+    # 最多调用两次模型
+    assert counter["count"] == 2
+
+    # 不应该生成最终评分报告
+    assert "response" not in result
