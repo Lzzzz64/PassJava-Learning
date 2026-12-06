@@ -5,14 +5,13 @@ import org.example.passjava.study.common.Result;
 import org.example.passjava.study.dto.AiScoreResponse;
 import org.example.passjava.study.dto.SubmitAnswerRequest;
 import org.example.passjava.study.service.AiAnswerService;
+import org.example.passjava.study.vo.AnswerOverviewVO;
+import org.example.passjava.study.vo.KnowledgeAnalysisVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 @RestController
@@ -47,5 +46,29 @@ public class StudyAnswerController {
         Long userId = currentUserId(jwt);
         AiScoreResponse aiScoreResponse = aiAnswerService.answerEvaluation(userId, submitAnswerRequest);
         return Result.success(aiScoreResponse, "AI 分析完成");
+    }
+
+    /**
+     * 获取用户答题概况
+     * @param jwt
+     * @return
+     */
+    @GetMapping("/overview")
+    public Result<AnswerOverviewVO> getAnswerOverview(@AuthenticationPrincipal Jwt jwt) {
+        Long userId = currentUserId(jwt);
+        AnswerOverviewVO answerOverview = aiAnswerService.getAnswerOverview(userId);
+        return Result.success(answerOverview, "获取 用户答题概况 成功");
+    }
+
+    /**
+     * 获取用户遗漏知识点统计
+     * @param jwt
+     * @return
+     */
+    @GetMapping("/knowledge")
+    public Result<KnowledgeAnalysisVO> getKnowledgeAnalysis(@AuthenticationPrincipal Jwt jwt) {
+        Long userId = currentUserId(jwt);
+        KnowledgeAnalysisVO knowledgeAnalysis = aiAnswerService.getKnowledgeAnalysis(userId);
+        return Result.success(knowledgeAnalysis, "获取 用户遗漏知识点统计 成功");
     }
 }
