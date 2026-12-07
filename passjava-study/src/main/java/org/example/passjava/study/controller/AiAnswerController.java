@@ -16,7 +16,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/study/ai")
-public class StudyAnswerController {
+public class AiAnswerController {
     @Autowired
     private AiAnswerService aiAnswerService;
 
@@ -40,7 +40,7 @@ public class StudyAnswerController {
      * @param submitAnswerRequest
      * @return
      */
-    @PostMapping
+    @PostMapping("/score")
     public Result<AiScoreResponse> answerEvaluation(@AuthenticationPrincipal Jwt jwt,
                                             @Valid @RequestBody SubmitAnswerRequest submitAnswerRequest) {
         Long userId = currentUserId(jwt);

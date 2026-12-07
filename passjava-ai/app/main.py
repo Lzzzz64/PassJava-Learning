@@ -6,7 +6,14 @@ from app.core.config import settings
 from app.core.llm import create_llm
 from app.api.routes.chat import router as chat_router
 from app.api.routes.score import router as score_router
+from app.api.routes.profile import router as profile_router
 from app.workflows.score_graph import create_score_graph
+import logging
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
 
@@ -49,6 +56,7 @@ app = FastAPI(
 # 注册路由
 app.include_router(chat_router)
 app.include_router(score_router)
+app.include_router(profile_router)
 
 @app.get("/api/v1/health")
 async def health():

@@ -22,7 +22,11 @@ spring:
           default:
             connectTimeout: 3000
             readTimeout: 5000
-          passjava-ai-service:
+          aiProfileClient:
+            connectTimeout: 5000
+            readTimeout: 120000
+            loggerLevel: basic
+          aiScoreClient:
             connectTimeout: 5000
             readTimeout: 120000
             loggerLevel: basic
