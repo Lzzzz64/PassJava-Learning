@@ -1,4 +1,4 @@
-
+import time
 import logging
 
 from fastapi import APIRouter, Request, HTTPException
@@ -21,7 +21,9 @@ async def score_answer(
         request: ScoreRequest,
         http_request: Request
 ):
+    start = time.perf_counter()
 
+    logger.info("开始AI答题评分")
     try:
 
         # 获取已经创建好的评分工作流
@@ -31,6 +33,13 @@ async def score_answer(
         result = await evaluate_answer(
             request=request,
             score_graph=score_graph
+        )
+
+        elapsed = time.perf_counter() - start
+
+        logger.info(
+            "AI答题评分完成，耗时 %.2f 秒",
+            elapsed
         )
 
         return result
