@@ -14,7 +14,7 @@ import org.example.passjava.question.vo.QmsQuestionVO;
 */
 public interface QmsQuestionService extends IService<QmsQuestion> {
     QmsQuestion getQuestionById(Long id);
-    void saveQuestion(QmsQuestionDTO qmsQuestionDTO);
+    void saveQuestion(Long userId, QmsQuestionDTO qmsQuestionDTO);
     void updateQuestion(Long id, QmsQuestionDTO qmsQuestionDTO);
     void deleteQuestion(Long id);
     PageVO<QmsQuestionVO> page(QmsQuestionQueryDTO query);

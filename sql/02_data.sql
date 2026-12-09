@@ -1,31 +1,22 @@
--- 根据《面试知识点.md》重新提取生成
--- 已清理分类章节编号、题目序号及【问】/【追问】等标题标记
--- 答案正文保留 Markdown 格式
+
 USE passjava_question;
 
-SET NAMES utf8mb4;
-SET FOREIGN_KEY_CHECKS = 0;
-
--- 完整替换旧题库数据
-DELETE FROM qms_question;
-DELETE FROM qms_type;
-
 INSERT INTO qms_type (id, type, comments) VALUES
-(1, 'java基础', '题库分类：java基础'),
-(2, '基础算法', '题库分类：基础算法'),
-(3, 'web阶段', '题库分类：web阶段'),
-(4, '数据库', '题库分类：数据库'),
-(5, 'Spring框架', '题库分类：Spring框架'),
-(6, 'Spring-MVC框架', '题库分类：Spring-MVC框架'),
-(7, 'Spring-Boot框架', '题库分类：Spring-Boot框架'),
-(8, 'Mybatis及Mybatis-Plus', '题库分类：Mybatis及Mybatis-Plus'),
-(9, 'Spring-Cloud框架', '题库分类：Spring-Cloud框架'),
-(10, '常用组件', '题库分类：常用组件');
+                                              (1, 'java基础', '题库分类：java基础'),
+                                              (2, '基础算法', '题库分类：基础算法'),
+                                              (3, 'web阶段', '题库分类：web阶段'),
+                                              (4, '数据库', '题库分类：数据库'),
+                                              (5, 'Spring框架', '题库分类：Spring框架'),
+                                              (6, 'Spring-MVC框架', '题库分类：Spring-MVC框架'),
+                                              (7, 'Spring-Boot框架', '题库分类：Spring-Boot框架'),
+                                              (8, 'Mybatis及Mybatis-Plus', '题库分类：Mybatis及Mybatis-Plus'),
+                                              (9, 'Spring-Cloud框架', '题库分类：Spring-Cloud框架'),
+                                              (10, '常用组件', '题库分类：常用组件');
 
 INSERT INTO qms_question
 (id, title, answer, level, display_order, sub_title, type, create_by, enable, del_flag)
 VALUES
-(1, '重载与重写的区别', '- 重载是对象的方法之间，它们方法名相同，但方法的参数列表不同
+    (1, '重载与重写的区别', '- 重载是对象的方法之间，它们方法名相同，但方法的参数列表不同
 
 - 重写是父子类（包括接口与实现类）中两个同名方法，它们方法名相同，且方法的参数列表相同
 
@@ -66,8 +57,8 @@ VALUES
 > 
 > 
 
----', 2, 1, NULL, 1, NULL, 1, 0),
-(2, '== 与 equals 的区别', '- 对于基本类型，== 是比较两边的值是否相同
+---', 2, 1, NULL, 1, 1, 1, 0),
+    (2, '== 与 equals 的区别', '- 对于基本类型，== 是比较两边的值是否相同
 
 - 对于引用类型，== 是比较两边的引用地址是否相同，用来判断是否引用着同一对象
 
@@ -79,8 +70,8 @@ VALUES
 
     - 比如 ArrayList，它的内部实现就是去比较两个集合中每个元素是否 equals，比较的也是内容
 
----', 2, 2, NULL, 1, NULL, 1, 0),
-(3, 'String，StringBuilder 和 StringBuffer 的区别', '- 它们都可以用来表示字符串对象
+---', 2, 2, NULL, 1, 1, 1, 0),
+    (3, 'String，StringBuilder 和 StringBuffer 的区别', '- 它们都可以用来表示字符串对象
 
 - String 表示的字符串是不可变的，而后两者表示的字符串是内容可变的（可以增、删、改字符串里的内容）
 
@@ -102,8 +93,8 @@ VALUES
 
 - 不可变的好处有很多：线程安全、可以缓存等
 
----', 2, 3, NULL, 1, NULL, 1, 0),
-(4, '说说 Java 中的异常', '```mermaid
+---', 2, 3, NULL, 1, 1, 1, 0),
+    (4, '说说 Java 中的异常', '```mermaid
 classDiagram
 class Throwable
 class Error
@@ -146,8 +137,8 @@ Exception <|-- RuntimeException
 
     - \\.\\.\\.
 
----', 2, 4, NULL, 1, NULL, 1, 0),
-(5, '你知道的数据结构有哪些', '线性结构
+---', 2, 4, NULL, 1, 1, 1, 0),
+    (5, '你知道的数据结构有哪些', '线性结构
 
 - 动态数组：相对于普通数组可以扩容
 
@@ -214,19 +205,19 @@ Exception <|-- RuntimeException
 
 
 > ***P\\.S\\.***
-> 
+>
 > - 以上数据结构不必全部掌握，根据自己实际情况，捡熟悉的回答即可
-> 
+>
 > - 以上仅是这些数据结构的简述，关于它们的详细讲解，请参考黑马《数据结构与算法》课程：
-> 
+>
 >     - 上篇 https://www\\.bilibili\\.com/video/BV1Lv4y1e7HL
-> 
+>
 >     - 下篇 https://www\\.bilibili\\.com/video/BV1rv4y1H7o6
-> 
-> 
+>
+>
 
----', 2, 5, NULL, 1, NULL, 1, 0),
-(6, '说说 java 中常见的集合类', '重要的集合接口以及实现类参考下图
+---', 2, 5, NULL, 1, 1, 1, 0),
+    (6, '说说 java 中常见的集合类', '重要的集合接口以及实现类参考下图
 
 ```mermaid
 classDiagram
@@ -327,15 +318,15 @@ Map 实现（常见五个）
 
 
 > ***P\\.S\\.***
-> 
+>
 > - 未标注的是必须记住的部分
-> 
+>
 > - 标注【进阶】的条目是该集合比较有特色的地方，回答出来就是**加分**项，不过也根据自己情况来记忆
-> 
-> 
+>
+>
 
----', 2, 6, NULL, 1, NULL, 1, 0),
-(7, 'HashMap 原理（数据结构）', '底层数据结构：数组\\+链表\\+红黑树
+---', 2, 6, NULL, 1, 1, 1, 0),
+    (7, 'HashMap 原理（数据结构）', '底层数据结构：数组\\+链表\\+红黑树
 
 接下来的回答中要点出**数组的作用**，**为啥会有冲突**，**如何解决冲突**
 
@@ -355,8 +346,8 @@ Map 实现（常见五个）
 
 - 如果树中节点做了删除，节点少到已经没必要维护树，那么红黑树也会退化为链表
 
----', 2, 7, NULL, 1, NULL, 1, 0),
-(8, 'HashMap 原理（扩容）', '扩容因子：0\\.75 也就是 3/4
+---', 2, 7, NULL, 1, 1, 1, 0),
+    (8, 'HashMap 原理（扩容）', '扩容因子：0\\.75 也就是 3/4
 
 - 初始容量 16，当放入第 13 个元素时（超过 3/4）时会进行扩容
 
@@ -364,8 +355,8 @@ Map 实现（常见五个）
 
 - 扩容后，会重新计算 key 对应的桶下标（即数组索引）这样，一部分 key 会移动到其它桶中
 
----', 2, 8, NULL, 1, NULL, 1, 0),
-(9, 'HashMap 原理（方法执行流程）', '以 put 方法为例进行说明
+---', 2, 8, NULL, 1, 1, 1, 0),
+    (9, 'HashMap 原理（方法执行流程）', '以 put 方法为例进行说明
 
 1. 产生 hash 码。
 
@@ -406,15 +397,15 @@ Map 实现（常见五个）
 
 
 > ***P\\.S\\.***
-> 
+>
 > - 以上讲解基于 jdk 1\\.8 及以上版本的 HashMap 实现
-> 
+>
 > - 考虑到 jdk 1\\.7 已经很少使用了，故不再介绍基于 1\\.7 的 HashMap，有需求可以看 b 站黑马面试视频
-> 
-> 
+>
+>
 
----', 2, 9, NULL, 1, NULL, 1, 0),
-(10, '说说 BIO、NIO、AIO', '问这个问题，通常是考察你对 Web 应用高并发的理解
+---', 2, 9, NULL, 1, 1, 1, 0),
+    (10, '说说 BIO、NIO、AIO', '问这个问题，通常是考察你对 Web 应用高并发的理解
 
 预备知识
 
@@ -442,7 +433,7 @@ Map 实现（常见五个）
 
 BIO（阻塞 I/O）
 
-- 是指 b\\. c\\. d\\.这几个阶段，线程都得阻塞，腾不出手干别的，即使此时它无所事事  
+- 是指 b\\. c\\. d\\.这几个阶段，线程都得阻塞，腾不出手干别的，即使此时它无所事事
 
 - 高并发下，阻塞线程多了，处理连接、处理请求的能力就会大受影响
 
@@ -495,15 +486,15 @@ AIO（异步 I/O）
 
 
 > ***P\\.S\\.***
-> 
+>
 > - B 是 Blocking 阻塞
-> 
+>
 > - N 是 Non\\-Blocking 非阻塞
-> 
+>
 > - A 是 Asynchronous 异步
-> 
->', 2, 10, NULL, 1, NULL, 1, 0),
-(11, 'IO流', '分类
+>
+>', 2, 10, NULL, 1, 1, 1, 0),
+    (11, 'IO流', '分类
 
 - 字节流，读写时以字节为单位，抽象父类是 InputStream 和 OutputStream
 
@@ -523,8 +514,8 @@ AIO（异步 I/O）
 
 - 对象流，配合序列化技术将 java 对象转换成字节流或逆操作，相关类：ObjectInputStream，ObjectOutputStream
 
----', 2, 11, NULL, 1, NULL, 1, 0),
-(12, 'ThreadLocal 的原理', 'ThreadLocal 的主要目的是用来实现多线程环境下的变量隔离
+---', 2, 11, NULL, 1, 1, 1, 0),
+    (12, 'ThreadLocal 的原理', 'ThreadLocal 的主要目的是用来实现多线程环境下的变量隔离
 
 - 【解释】即每个线程自己用自己的资源，这样就不会出现共享，既然没有共享，就不会有多线程竞争的问题
 
@@ -544,8 +535,8 @@ AIO（异步 I/O）
 
 - ThreadLocal **一定要记得**用完之后调用 remove\\(\\) 清空资源，避免内存泄漏
 
----', 2, 12, NULL, 1, NULL, 1, 0),
-(13, '解释悲观锁与乐观锁', '悲观锁
+---', 2, 12, NULL, 1, 1, 1, 0),
+    (13, '解释悲观锁与乐观锁', '悲观锁
 
 - 像 synchronized，Lock 这些都属于悲观锁
 
@@ -570,13 +561,13 @@ AIO（异步 I/O）
 
 
 > ***P\\.S\\.***
-> 
+>
 > - 这里讨论 Java 中的悲观锁和乐观锁，其它领域如数据库也有这俩概念，当然思想是类似的
-> 
-> 
+>
+>
 
----', 2, 13, NULL, 1, NULL, 1, 0),
-(14, 'synchronized 原理', '以重量级锁为例，比如 T0、T1 两个线程同时执行加锁代码，已经出现了竞争（代码如下）
+---', 2, 13, NULL, 1, 1, 1, 0),
+    (14, 'synchronized 原理', '以重量级锁为例，比如 T0、T1 两个线程同时执行加锁代码，已经出现了竞争（代码如下）
 
 ```Java
 synchronized(obj) { // 加锁
@@ -596,8 +587,8 @@ synchronized(obj) { // 加锁
 
         2. 重试时 T0 仍持有锁，则 T1 会进入 Monitor 的等待队列阻塞，将来 T0 解锁后会唤醒它恢复运行（去重新抢锁）
 
----', 2, 14, NULL, 1, NULL, 1, 0),
-(15, 'synchronized 锁升级', 'synchronized 锁有三个级别：偏向锁、轻量级锁、重量级锁，性能从左到右逐渐降低
+---', 2, 14, NULL, 1, 1, 1, 0),
+    (15, 'synchronized 锁升级', 'synchronized 锁有三个级别：偏向锁、轻量级锁、重量级锁，性能从左到右逐渐降低
 
 - 如果就一个线程对同一对象加锁，此时就用偏向锁
 
@@ -611,8 +602,8 @@ synchronized(obj) { // 加锁
 
 - 但从 java 15 开始，偏向锁被标记为已废弃，将来会移除（因为实际带来的性能提升不明显，某些情况下反而影响性能）
 
----', 2, 15, NULL, 1, NULL, 1, 0),
-(16, '对比 synchronized 和 volatile', '并发编程需要从三个方面考虑线程安全，分别是：原子性、可见性、有序性
+---', 2, 15, NULL, 1, 1, 1, 0),
+    (16, '对比 synchronized 和 volatile', '并发编程需要从三个方面考虑线程安全，分别是：原子性、可见性、有序性
 
 - volatile 修饰共享变量，可以保证它的可见性和有序性，但不能保证原子性
 
@@ -621,13 +612,13 @@ synchronized(obj) { // 加锁
 
 
 > ***P\\.S\\.***
-> 
+>
 > - 实际上用 volatile 去保证可见性和有序性，并不像上面那一句话描述的那么简单，可以参考黑马课程
-> 
-> 
+>
+>
 
----', 2, 16, NULL, 1, NULL, 1, 0),
-(17, '对比 synchronized 和 Lock', '- synchronized 是关键字，Lock 是 Java 接口
+---', 2, 16, NULL, 1, 1, 1, 0),
+    (17, '对比 synchronized 和 Lock', '- synchronized 是关键字，Lock 是 Java 接口
 
 - 前者底层是 C\\+\\+ 代码实现锁，后者是 Java 自己的代码来实现锁
 
@@ -637,8 +628,8 @@ synchronized(obj) { // 加锁
 
 - Lock 释放锁需要调用 unlock 方法，而 synchronzied 在代码块结束无需显式调用就可以释放锁
 
----', 2, 17, NULL, 1, NULL, 1, 0),
-(18, '线程池的核心参数', '记忆七个参数
+---', 2, 17, NULL, 1, 1, 1, 0),
+    (18, '线程池的核心参数', '记忆七个参数
 
 1. 核心线程数
 
@@ -674,8 +665,8 @@ synchronized(obj) { // 加锁
 
     4. DiscardPolicy 抛弃策略，直接把新任务抛弃不执行
 
----', 2, 18, NULL, 1, NULL, 1, 0),
-(19, 'JVM 堆内存结构', '堆内存的布局与垃圾回收器有关。
+---', 2, 18, NULL, 1, 1, 1, 0),
+    (19, 'JVM 堆内存结构', '堆内存的布局与垃圾回收器有关。
 
 传统的垃圾回收器会把堆内存划分为：老年代和年轻代，年轻代又分为
 
@@ -693,8 +684,8 @@ synchronized(obj) { // 加锁
 
 - 巨型对象区
 
----', 2, 19, NULL, 1, NULL, 1, 0),
-(20, '垃圾回收算法', '记忆三种：
+---', 2, 19, NULL, 1, 1, 1, 0),
+    (20, '垃圾回收算法', '记忆三种：
 
 1. 标记\\-清除算法。优点是回收速度快，但会产生内存碎片
 
@@ -708,8 +699,8 @@ synchronized(obj) { // 加锁
 
     3. 不会有内存碎片，特别适合存活对象很少时（因为此时复制工作少）
 
----', 2, 20, NULL, 1, NULL, 1, 0),
-(21, '伊甸园、幸存区、老年代细节', '- 对象最初都诞生在伊甸园，这些对象通常寿命都很短，在伊甸园空间不足，会触发年轻代回收，还活着的对象进入幸存区 S0，年轻代回收适合采用标记\\-复制算法
+---', 2, 20, NULL, 1, 1, 1, 0),
+    (21, '伊甸园、幸存区、老年代细节', '- 对象最初都诞生在伊甸园，这些对象通常寿命都很短，在伊甸园空间不足，会触发年轻代回收，还活着的对象进入幸存区 S0，年轻代回收适合采用标记\\-复制算法
 
 - 接下来再触发年轻代回收时，会将伊甸园和 S0 仍活着的对象复制到 S1，清空 S0，交换 S0 和 S1 职责
 
@@ -750,23 +741,23 @@ synchronized(obj) { // 加锁
 
 
 > ***P\\.S\\.***
-> 
+>
 > 著名教材《深入理解Java虚拟机》一书关于这些论述，很多观点陈旧过时，需要带批判眼光来学习。例如在它的《内存分配与回收策略》这一章节，提到了这些：
-> 
+>
 > - 对象优先在Eden分配（OK）
-> 
+>
 > - 大对象直接进入老年代（没有提到 g1 情况）
-> 
+>
 > - 长期存活的对象将进入老年代（即我上面讲的晋升条件，但没强调要区分垃圾回收器）
-> 
+>
 > - 动态对象年龄判定（即提前晋升）
-> 
+>
 > - 空间分配担保（已过时）文中提到的 \\-XX:\\+HandlePromotionFailure 参数在 jdk8 之后已经没了
-> 
-> 
+>
+>
 
----', 2, 21, NULL, 1, NULL, 1, 0),
-(22, 'Lambda表达式', '什么是 Lambda 表达式
+---', 2, 21, NULL, 1, 1, 1, 0),
+    (22, 'Lambda表达式', '什么是 Lambda 表达式
 
 - 文献中把 Lambda 表达式一般称作**匿名函数**，语法为 `(参数部分) -> 表达式部分`
 
@@ -788,8 +779,8 @@ Lambda 与匿名内部类有何异同
 
 - 【进阶】Lambda 中 this 含义与匿名内部类中的 this 不同
 
----', 2, 22, NULL, 1, NULL, 1, 0),
-(23, '反射', '什么是反射
+---', 2, 22, NULL, 1, 1, 1, 0),
+    (23, '反射', '什么是反射
 
 - 反射是 java 提供的一套 API，通过这套 API 能够在**运行期间**
 
@@ -813,8 +804,8 @@ Lambda 与匿名内部类有何异同
 
 - 反射在带来巨大灵活性的同时也不是没有缺点，那就是反射调用效率会受一定影响
 
----', 2, 23, NULL, 1, NULL, 1, 0),
-(24, '泛型', '什么是 Java 泛型
+---', 2, 23, NULL, 1, 1, 1, 0),
+    (24, '泛型', '什么是 Java 泛型
 
 - 泛型的主要目的是实现**类型参数化**，java 在定义类、定义接口、定义方法时都支持泛型
 
@@ -839,33 +830,33 @@ Lambda 与匿名内部类有何异同
 
 
 > ***P\\.S\\.***
-> 
+>
 > - 【例如】是为了帮助你理解，不是必须答出来。
-> 
+>
 > - 关键是答出类型参数化，懂的面试官不必多说，不懂的也没必要跟他继续啰嗦
-> 
-> 
+>
+>
 
----', 2, 24, NULL, 1, NULL, 1, 0),
-(25, 'Tomcat优化', '> ***P\\.S\\.***
-> 
+---', 2, 24, NULL, 1, 1, 1, 0),
+    (25, 'Tomcat优化', '> ***P\\.S\\.***
+>
 > Tomcat 优化要从多方面综合考虑，如
-> 
+>
 > - Tomcat JVM 参数调优
-> 
+>
 > - Tomcat 线程池配置
-> 
+>
 > - 网络配置优化
-> 
+>
 > - 静态资源优化
-> 
+>
 > - 日志记录优化
-> 
+>
 > - \\.\\.\\.
-> 
+>
 > 篇幅原因，本题作答时只侧重其中线程池配置和网络配置这两方面
-> 
-> 
+>
+>
 
 
 
@@ -897,7 +888,7 @@ server.tomcat.threads.min-spare=10
 - springboot（3\\.2\\.x）配合 jdk 21 可以使用虚拟线程来优化
 
     ```Properties
-    spring.threads.virtual.enabled=true 
+    spring.threads.virtual.enabled=true
     ```
 
 - 更早 springboot 想使用 jdk 21 虚拟线程，可以用替换 Tomcat 线程池的办法
@@ -910,8 +901,8 @@ server.tomcat.threads.min-spare=10
     }
     ```
 
----', 2, 25, NULL, 1, NULL, 1, 0),
-(26, '请介绍一下你知道的加密算法', '参考回答：
+---', 2, 25, NULL, 1, 1, 1, 0),
+    (26, '请介绍一下你知道的加密算法', '参考回答：
 
 一般分类如下
 
@@ -937,8 +928,8 @@ server.tomcat.threads.min-spare=10
 
 - 密码存储：直接使用哈希摘要作为密码存储、加盐存储、BCrypt
 
----', 2, 26, NULL, 2, NULL, 1, 0),
-(27, '解释对称加密、非对称加密、哈希摘要', '- 对称加密
+---', 2, 26, NULL, 2, 1, 1, 0),
+    (27, '解释对称加密、非对称加密、哈希摘要', '- 对称加密
 
     - 加密和解密的密钥使用同一个
 
@@ -970,8 +961,8 @@ server.tomcat.threads.min-spare=10
 
     - 为什么说摘要能区分不同数据呢，看这段描述：还是名叫张三、男性、30多岁、秃顶、从事 java 开发、月薪八千，有一个特征不符吧，这时可以断定，此张三非彼张三
 
----', 2, 27, NULL, 2, NULL, 1, 0),
-(28, '解释签名算法', '电子签名，主要用于**防止数据被篡改**。
+---', 2, 27, NULL, 2, 1, 1, 0),
+    (28, '解释签名算法', '电子签名，主要用于**防止数据被篡改**。
 
 先思考一下单纯用摘要算法能否防篡改？例如
 
@@ -1005,8 +996,8 @@ server.tomcat.threads.min-spare=10
 
 ![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=OGJhN2Q0NGMzYzljNmM4YjI1YjQ2YmFkZmU5MWJiOTRfZjJhOGRhZmMxMmU4NzU2MWUxZGQ2NDcxOGQxM2NlNGJfSUQ6NzcxNjc2OTM5MTc5ODc1MDE0OF8xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)
 
----', 2, 28, NULL, 2, NULL, 1, 0),
-(29, '你们项目中密码如何存储？', '- 首先，明文肯定是不行的
+---', 2, 28, NULL, 2, 1, 1, 0),
+    (29, '你们项目中密码如何存储？', '- 首先，明文肯定是不行的
 
 - 第二，单纯使用 MD5、SHA\\-2 将密码摘要后存储也不行，简单密码很容易被彩虹表攻击，例如
 
@@ -1030,8 +1021,8 @@ server.tomcat.threads.min-spare=10
 
 - 还有一种办法就是用 BCrypt，它不仅采用了多次迭代和加盐，还可以控制成本因子来增加哈希运算量，让攻击者知难而退
 
----', 2, 29, NULL, 2, NULL, 1, 0),
-(30, '比较一下 DES、AES、SM4', '它们都是对称加密算法
+---', 2, 29, NULL, 2, 1, 1, 0),
+    (30, '比较一下 DES、AES、SM4', '它们都是对称加密算法
 
 - DES（数据加密标准）使用56位密钥，已经不推荐使用
 
@@ -1039,8 +1030,8 @@ server.tomcat.threads.min-spare=10
 
 - SM4（国家商用密码算法）支持 128位密钥，在中国范围内使用
 
----', 2, 30, NULL, 2, NULL, 1, 0),
-(31, '比较一下 RSA、ECDSA 和 SM2', '它们都是非对称加密算法
+---', 2, 30, NULL, 2, 1, 1, 0),
+    (31, '比较一下 RSA、ECDSA 和 SM2', '它们都是非对称加密算法
 
 - RSA 的密钥长度通常为 1024\\~4096，而 SM2 的密钥长度是 256
 
@@ -1050,18 +1041,18 @@ server.tomcat.threads.min-spare=10
 
 - ECDSA 与 SM2 实现原理类似
 
----', 2, 31, NULL, 2, NULL, 1, 0),
-(32, '请介绍一下你知道的排序算法有哪些', '#### 初级答法
+---', 2, 31, NULL, 2, 1, 1, 0),
+    (32, '请介绍一下你知道的排序算法有哪些', '#### 初级答法
 
 常见的排序算法有：冒泡排序、选择排序、插入排序、快速排序、归并排序、堆排序等
 
 > ***P\\.S\\.***
-> 
+>
 > - 适合对以上排序算法一知半解，不太自信的同学，所谓***言多必失***，回答基本的就行
-> 
+>
 > - 但要对接下来【各种排序的时间复杂度】的追问做到心中有数，这个必须背一背（参考后面的表格）
-> 
-> 
+>
+>
 
 
 
@@ -1098,21 +1089,21 @@ server.tomcat.threads.min-spare=10
 至于计数、桶、基数可以达到进一步让时间复杂度降至$O(n)$，当然这与被排序数字的位数、范围等都有关系，您想知道的话，咱们可以细聊。
 
 > ***P\\.S\\.***
-> 
+>
 > - 适合对这些排序算法非常熟悉的同学，这时应注重回答的条理性
-> 
+>
 >     - 首先，对算法进行简单分类，让答案更为清晰
-> 
+>
 >     - 其次，不要等面试官来继续追问，而是主动回答各个算法的时间复杂度和适用场景，体现你对它们的熟悉
-> 
+>
 >     - 第三，一定要对各个算法的细节有充分准备，否则问到答不出来就尴尬了，这时不如降级为【初级答法】
-> 
-> 
+>
+>
 
 
 
----', 2, 32, NULL, 2, NULL, 1, 0),
-(33, '请说说 XX 算法最好、平均、最差时间复杂度、是否稳定', '此时的回答参考下面两张表
+---', 2, 32, NULL, 2, 1, 1, 0),
+    (33, '请说说 XX 算法最好、平均、最差时间复杂度、是否稳定', '此时的回答参考下面两张表
 
 表A 比较排序算法
 
@@ -1150,8 +1141,8 @@ server.tomcat.threads.min-spare=10
 
 - 空间复杂度：与桶排序空间复杂度相同，每次按位排序时，桶可以重用
 
----', 2, 33, NULL, 2, NULL, 1, 0),
-(34, '冒泡排序的实现思路', '参考下图
+---', 2, 33, NULL, 2, 1, 1, 0),
+    (34, '冒泡排序的实现思路', '参考下图
 
 1. 将整个数组分成【未排序】和【已排序】两个区域
 
@@ -1162,23 +1153,23 @@ server.tomcat.threads.min-spare=10
 ![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=OWU2YzFjMDVhYTQ3NWY1MTM3ZmFiNjZjNGI3ZjRmOTNfNTM4NjhlMTgxNTU2OTg4MjM0MThmZDhlZWIyZWY4ZWVfSUQ6NzcxNjc2OTM5NDY4MDU4MTA1OF8xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)
 
 > ***P\\.S\\.***
-> 
+>
 > - 本图只展示了第一轮冒泡
-> 
+>
 > - 上述回答话术偏向书面化，实际回答时应当更自由、更口语化一些，这样可以避免回答时刻板、雷同，但回答中的关键点不能少，这些关键点列举如下：
-> 
+>
 >     1. 强调把数组分成**两个区域**：已排序、未排序
-> 
+>
 >     2. 强调每轮冒泡是**从左向右，两两比较**
-> 
+>
 >     3. **每轮冒泡的结果**：会将本次最大的数字交换到右侧
-> 
+>
 > - 参考代码
-> 
+>
 > ```Java
 > static void bubbleSort(int[] arr) {
 >     // n 为数组长度
->     int n = arr.length; 
+>     int n = arr.length;
 >     // 外层循环控制冒泡次数，是数组长度减一
 >     for (int j = 0; j < n-1; i++) {
 >         // 内层循环表示本轮两两比较的次数，首轮 n-1, 次轮 n-2, 再次轮 n-3 ...
@@ -1192,11 +1183,11 @@ server.tomcat.threads.min-spare=10
 >     }
 > }
 > ```
-> 
-> 
+>
+>
 
----', 2, 34, NULL, 2, NULL, 1, 0),
-(35, '冒泡排序如何优化', '怎么优化呢？每次循环时，若能给【未排序区】确定更合适的边界，则可以减少冒泡轮数
+---', 2, 34, NULL, 2, 1, 1, 0),
+    (35, '冒泡排序如何优化', '怎么优化呢？每次循环时，若能给【未排序区】确定更合适的边界，则可以减少冒泡轮数
 
 看下面的图
 
@@ -1210,8 +1201,8 @@ server.tomcat.threads.min-spare=10
 
 - 实施此优化后，遇到有序数组，则排序时间复杂度可以降至$O(n)$
 
----', 2, 35, NULL, 2, NULL, 1, 0),
-(36, '冒泡排序与其它排序算法比较', '- 与**选择**比
+---', 2, 35, NULL, 2, 1, 1, 0),
+    (36, '冒泡排序与其它排序算法比较', '- 与**选择**比
 
     - 时间复杂度：都是 $O(n^2)$
 
@@ -1255,8 +1246,8 @@ server.tomcat.threads.min-spare=10
 
     - 时间复杂度不在同一级别，无可比性
 
----', 2, 36, NULL, 2, NULL, 1, 0),
-(37, '选择排序的实现思路', '参考下图
+---', 2, 36, NULL, 2, 1, 1, 0),
+    (37, '选择排序的实现思路', '参考下图
 
 1. 将整个数组分成【未排序】和【已排序】两部分
 
@@ -1267,19 +1258,19 @@ server.tomcat.threads.min-spare=10
 ![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=MDVjZGQ5MTkxZGIxZDM5MzllOWY0ZmM0M2NmNmE1MzFfMTRmZjI4Y2MxOThlOWU1ODU5MzIwOTQzZGZiMmM5NjBfSUQ6NzcxNjc2OTM5MzQyNjk3NTc0M18xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)
 
 > ***P\\.S\\.***
-> 
+>
 > - 图中展示了 4 轮选择，直至有序
-> 
+>
 > - 还是建议在理解了关键点的基础上自由发挥，用自己语言描述算法
-> 
+>
 > - 回答关键点
-> 
+>
 >     - 两个区域：已排序、未排序
-> 
+>
 >     - 每次选中未排序区域中最大元素（也可以选最小元素），交换至已排序区域
-> 
+>
 > - 参考代码
-> 
+>
 > ```Java
 > static void sort(int[] a) {
 >     // n 为数组长度
@@ -1298,11 +1289,11 @@ server.tomcat.threads.min-spare=10
 >     }
 > }
 > ```
-> 
-> 
+>
+>
 
----', 2, 37, NULL, 2, NULL, 1, 0),
-(38, '解释什么是不稳定排序', '什么是稳定及不稳定排序算法，参照下图进行回答
+---', 2, 37, NULL, 2, 1, 1, 0),
+    (38, '解释什么是不稳定排序', '什么是稳定及不稳定排序算法，参照下图进行回答
 
 - 有两个排序时取值相等的元素，比如图中的红桃五和黑桃五
 
@@ -1314,8 +1305,8 @@ server.tomcat.threads.min-spare=10
 
 
 
----', 2, 38, NULL, 2, NULL, 1, 0),
-(39, '为啥说选择排序是不稳定的', '初始状态如下
+---', 2, 38, NULL, 2, 1, 1, 0),
+    (39, '为啥说选择排序是不稳定的', '初始状态如下
 
 ![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=YzUzYTFkZGFmZjFiYjcwNGEyOThhNTE1MjhlNzJhNmNfZjAyMTRjMzhlZjRjOGE0MDExNmFmMDUzOGI2ZTJhMzRfSUQ6NzcxNjc2OTM5NzI0Nzc1NzMzNl8xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)
 
@@ -1333,8 +1324,8 @@ server.tomcat.threads.min-spare=10
 
 ![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=ZTZhZmM1YTM5YzUxNTllM2U0ZmU1ZWE1ZWIxZDcxYTFfM2UyM2MyMzA4ZjNiYjQ1OTFhOTQ5OWIyM2Q3YTk1OTRfSUQ6NzcxNjc2OTM5NzM5MDQxMjgxOV8xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)
 
----', 2, 39, NULL, 2, NULL, 1, 0),
-(40, '选择排序与其它排序算法比较', '- 同级别像插入、冒泡等都是稳定排序算法，而选择属于不稳定排序算法
+---', 2, 39, NULL, 2, 1, 1, 0),
+    (40, '选择排序与其它排序算法比较', '- 同级别像插入、冒泡等都是稳定排序算法，而选择属于不稳定排序算法
 
 - 它们的时间复杂度都一样，平均时间复杂度都是$O(n^2)$，不咋地
 
@@ -1344,8 +1335,8 @@ server.tomcat.threads.min-spare=10
 
     - 不同点：数据结构不同，选择排序底层是线性结构，而堆排序结构是大顶堆，这就造成每次选择的效率是堆结构更高
 
----', 2, 40, NULL, 2, NULL, 1, 0),
-(41, '插入排序的实现思路', '参考下图
+---', 2, 40, NULL, 2, 1, 1, 0),
+    (41, '插入排序的实现思路', '参考下图
 
 1. 将数组分成【已排序】（左边）和【未排序】（右边）两个区域
 
@@ -1356,17 +1347,17 @@ server.tomcat.threads.min-spare=10
 ![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=NmQwOWUzNmMzMGJhOGFmODhlZGQwNDU4NzljZDBlMWZfMmVmYWU3NmEyNDJkODgyZTg2NDM4ZGYwYmI3NjlmZDZfSUQ6NzcxNjc2OTM5NTgyNjMzMDY0MV8xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)
 
 > ***P\\.S\\.***
-> 
+>
 > - 图中 low 指向的是【未排序】区域的最左侧，t 的值即要插入的值
-> 
+>
 > - 回答前想一想自己平时是怎么摸牌、打牌的
-> 
+>
 >     - 手上已经有 2、3、4、5 这几张排好的牌，又摸到一张 A，此时应该把它插到哪？
-> 
+>
 >     - 手上的牌就是已排序区域，摸的新牌来自未排序区，从右找的话，那么就找比新牌小的那个位置插入
-> 
+>
 > - 参考代码
-> 
+>
 > ```Java
 > static void sort(int[] a) {
 >     // n 为数组长度
@@ -1374,13 +1365,13 @@ server.tomcat.threads.min-spare=10
 >     // low 代表未排序区域的最左侧
 >     for (int low = 1; low < n; low++) {
 >         // t 代表要插入的值
->         int t = a[low];        
+>         int t = a[low];
 >         // i 是已排序区域指针
 >         int i = low - 1;
 >         // 从右向左找比 t 小的位置
 >         while (i >= 0 && a[i] > t) {
 >             // 没找到，需要把当前的数向右移动一格，把位置空出来
->             a[i + 1] = a[i]; 
+>             a[i + 1] = a[i];
 >             i--;
 >         }
 >         // i 在循环内多减了一次，因此 i+1 是插入位置
@@ -1388,25 +1379,25 @@ server.tomcat.threads.min-spare=10
 >     }
 > }
 > ```
-> 
-> 
+>
+>
 
----', 2, 41, NULL, 2, NULL, 1, 0),
-(42, '插入排序的适用场景', '1. 数据规模较小
+---', 2, 41, NULL, 2, 1, 1, 0),
+    (42, '插入排序的适用场景', '1. 数据规模较小
 
 2. 数据有序度高
 
 3. 链表排序
 
----', 2, 42, NULL, 2, NULL, 1, 0),
-(43, '插入排序与其它排序算法比较', '1. 插入排序优于时间复杂度同级的冒泡、选择，它既是稳定排序算法、又能对已排序数据达到$O(n)$的复杂度
+---', 2, 42, NULL, 2, 1, 1, 0),
+    (43, '插入排序与其它排序算法比较', '1. 插入排序优于时间复杂度同级的冒泡、选择，它既是稳定排序算法、又能对已排序数据达到$O(n)$的复杂度
 
 2. 插入排序还经常与希尔排序比较，希尔排序可以看作插入排序的增强版
 
 3. 工业排序实现中，会结合插入、快排、归并做混合排序
 
----', 2, 43, NULL, 2, NULL, 1, 0),
-(44, '归并排序的实现思路', '参考下图，关键就三点：
+---', 2, 43, NULL, 2, 1, 1, 0),
+    (44, '归并排序的实现思路', '参考下图，关键就三点：
 
 1. 分 \\- 一开始数组很大，不知道如何排序？
 
@@ -1421,36 +1412,36 @@ server.tomcat.threads.min-spare=10
 ![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=MDQyY2JhYjI4NDhiN2Q0MjhhZGVkZjU5ODYyZWIwZDlfNzNiYTYwZDhjYWM3MzBiNGQzZDA4YTljZjljOGFjOWFfSUQ6NzcxNjc2OTM5NjYwMjM3NTE4M18xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)
 
 > ***P\\.S\\.***
-> 
+>
 > - 上图中，先执行【分】，把原始数组划分成 8、7、5、4、3、2、1、6 八个小数组，分到无可再分
-> 
+>
 > - 每个小数组认为已有序，小数组已经【治】，开始【合】
-> 
+>
 > - 两两合并：
-> 
+>
 >     - 8 7 =\\> 78
-> 
+>
 >     - 5 4 =\\> 45
-> 
+>
 >     - 3 2 =\\> 23
-> 
+>
 >     - 1 6 =\\> 16
-> 
+>
 >     - 78 45 =\\> 4578
-> 
+>
 >     - 23 16 =\\> 1236
-> 
+>
 >     - 4578 1236 =\\> 12345678
-> 
+>
 > - 参考代码
-> 
+>
 > ```Java
 > static void sort(int[] a1) {
 >     // a1 是原始数组，a2 是临时数组
->     int[] a2 = new int[a1.length];    
+>     int[] a2 = new int[a1.length];
 >     split(a1, 0, a1.length - 1, a2);
 > }
-> 
+>
 > static void split(int[] a1, int left, int right, int[] a2) {
 >     int[] array = Arrays.copyOfRange(a1, left, right + 1);
 >     // 2. 治：当 left == right 表示只剩一个元素，此时已有序
@@ -1459,13 +1450,13 @@ server.tomcat.threads.min-spare=10
 >     }
 >     // 1. 分：m 表示每次划分的中间索引，然后两边继续递归，直到【治】后返回
 >     int m = (left + right) >>> 1;
->     split(a1, left, m, a2);             
->     split(a1, m + 1, right, a2);       
+>     split(a1, left, m, a2);
+>     split(a1, m + 1, right, a2);
 >     // 3. 合：合并两个有序区间子数组，注意合并的结果暂存在 a2，要拷贝回 a1
 >     merge(a1, left, m, m + 1, right, a2);
 >     System.arraycopy(a2, left, a1, left, right - left + 1);
 > }
-> 
+>
 > // 合并数组中两个有序区间 [iStart,iEnd] 和 [jStart,jEnd]
 > static void merge(int[] a1, int iStart, int iEnd, int jStart, int jEnd, int[] a2) {
 >     int k = iStart;
@@ -1489,11 +1480,11 @@ server.tomcat.threads.min-spare=10
 >     }
 > }
 > ```
-> 
-> 
+>
+>
 
----', 2, 44, NULL, 2, NULL, 1, 0),
-(45, '归并排序与其它排序算法比较', '常见的是把它与快速排序比较
+---', 2, 44, NULL, 2, 1, 1, 0),
+    (45, '归并排序与其它排序算法比较', '常见的是把它与快速排序比较
 
 1. 相同点是，二者都基于分治思想，平均时间复杂度都能达到$O(n \\cdot \\log{n})$
 
@@ -1515,15 +1506,15 @@ server.tomcat.threads.min-spare=10
 
     2. 快排，若基准点选择不好，两个分区划分不均匀，则会退化至 $O(n^2)$
 
----', 2, 45, NULL, 2, NULL, 1, 0),
-(46, '归并排序能做哪些优化', '1. 一种常见的优化是，如果切分后的小数组元素较少，可以切换为插入排序，而不必一定要等到元素个数切分至1
+---', 2, 45, NULL, 2, 1, 1, 0),
+    (46, '归并排序能做哪些优化', '1. 一种常见的优化是，如果切分后的小数组元素较少，可以切换为插入排序，而不必一定要等到元素个数切分至1
 
 2. 归并排序通常用递归实现，可以考虑修改为迭代实现，减少递归开销
 
 3. 归并排序可以改进为并行归并算法，提升多核 cpu 下的排序能力
 
----', 2, 46, NULL, 2, NULL, 1, 0),
-(47, '快速排序的实现思路', '参考下图
+---', 2, 46, NULL, 2, 1, 1, 0),
+    (47, '快速排序的实现思路', '参考下图
 
 1. 分区
 
@@ -1538,14 +1529,14 @@ server.tomcat.threads.min-spare=10
 ![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=YmM5YzVjMjlkNDFkMmNlYjE2OGMyNDBjMzIwN2VlOTVfOTRkZDdjZTU3OTkxNDIyM2Y3ODg2ZGY1NDE2MDQ1MjBfSUQ6NzcxNjc2OTM5NjQ1MTA4NTMwMV8xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)
 
 > ***P\\.S\\.***
-> 
+>
 > - 参考代码
-> 
+>
 > ```Java
 > static void sort(int[] a) {
 >     quick(a, 0, a.length - 1);
 > }
-> 
+>
 > static void quick(int[] a, int left, int right) {
 >     if (left >= right) {
 >         return;
@@ -1554,7 +1545,7 @@ server.tomcat.threads.min-spare=10
 >     quick(a, left, p - 1);
 >     quick(a, p + 1, right);
 > }
-> 
+>
 > // 分区方法，在区域 left~right 内，找到基准点正确的索引值
 > static int partition(int[] a, int left, int right) {
 >     int i = left;
@@ -1572,25 +1563,25 @@ server.tomcat.threads.min-spare=10
 >         }
 >         // 它们位置不正确，交换
 >         swap(a, i, j);
->     }    
+>     }
 >     // 把基准点交换到中间
 >     swap(a, left, j);
 >     // 此时，基准点左边都是比它小的，右边都是比它大的，返回基准点索引
 >     return j;
 > }
 > ```
-> 
-> 
+>
+>
 
----', 2, 47, NULL, 2, NULL, 1, 0),
-(48, '快速排序还有哪些优化手段', '1. 分区不均衡会让快排效率变低。使用随机数作为基准点，避免选中最值基准点导致的分区不均衡
+---', 2, 47, NULL, 2, 1, 1, 0),
+    (48, '快速排序还有哪些优化手段', '1. 分区不均衡会让快排效率变低。使用随机数作为基准点，避免选中最值基准点导致的分区不均衡
 
 2. 如果基准点的重复值较多，则原来算法中的分区效果也不好，要想办法让这些重复值也分布均匀
 
 3. 当分区内元素少到一定程度，可以切换为插入排序
 
----', 2, 48, NULL, 2, NULL, 1, 0),
-(49, '堆排序的实现思路', '参考下图
+---', 2, 48, NULL, 2, 1, 1, 0),
+    (49, '堆排序的实现思路', '参考下图
 
 1. 首先建立一个大顶堆，堆顶元素就是最大元素，把它交换到数组尾部，最大元素就排好序了
 
@@ -1601,9 +1592,9 @@ server.tomcat.threads.min-spare=10
 ![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=NjA0Y2I4OGFlNjY3ZDJmYTM4MDkxMzFiZWQxODQ0NDBfYjg3M2RhYzM5MTVmMDQwMzVjZGQwMzY0NjExNzA0MWFfSUQ6NzcxNjc2OTM5Nzg4NDk2Mzg2NV8xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)
 
 > ***P\\.S\\.***
-> 
+>
 > - 参考代码
-> 
+>
 > ```Java
 > public static void sort(int[] a) {
 >     heapify(a, a.length);
@@ -1612,14 +1603,14 @@ server.tomcat.threads.min-spare=10
 >         down(a, 0, right);
 >     }
 > }
-> 
+>
 > // 建堆 O(n)
 > private static void heapify(int[] array, int size) {
 >     for (int i = size / 2 - 1; i >= 0; i--) {
 >         down(array, i, size);
 >     }
 > }
-> 
+>
 > // 下潜 O(log n)
 > private static void down(int[] array, int parent, int size) {
 >     // 比较 parent 和它的左、右孩子
@@ -1635,7 +1626,7 @@ server.tomcat.threads.min-spare=10
 >             max = right;
 >         }
 >         // 最大的就是 parent 自己
->         if (max == parent) { 
+>         if (max == parent) {
 >             break;
 >         }
 >         // parent 与孩子中较大者交换
@@ -1645,22 +1636,22 @@ server.tomcat.threads.min-spare=10
 >     }
 > }
 > ```
-> 
-> 
+>
+>
 
----', 2, 49, NULL, 2, NULL, 1, 0),
-(50, '堆排序与其它排序算法比较', '- 堆排序同级别排序方法有快排、归并等，它们的时间复杂度都是$O(n\\cdot\\log{n})$
+---', 2, 49, NULL, 2, 1, 1, 0),
+    (50, '堆排序与其它排序算法比较', '- 堆排序同级别排序方法有快排、归并等，它们的时间复杂度都是$O(n\\cdot\\log{n})$
 
 - 堆排序中的下潜操作涉及到父元素与它的左右孩子交换，数据量较大时，父元素距离它的孩子较远，这样可能会造成（CPU）缓存未命中，增加内存访问成本。快排和归并则没有这个问题
 
 > ***P\\.S\\.***
-> 
-> - 个人认为，堆相对于堆排序更为重要，它可以应用于优先级队列、TopK 问题 \\.\\.\\. 
-> 
-> 
+>
+> - 个人认为，堆相对于堆排序更为重要，它可以应用于优先级队列、TopK 问题 \\.\\.\\.
+>
+>
 
----', 2, 50, NULL, 2, NULL, 1, 0),
-(51, '字符串反转', '- 源于 Leetcode 344 题
+---', 2, 50, NULL, 2, 1, 1, 0),
+    (51, '字符串反转', '- 源于 Leetcode 344 题
 
 - 举一反三 Leetcode 151 题（反转单词）
 
@@ -1694,8 +1685,8 @@ static void swap(char[] array, int i, int j) {
 }
 ```
 
----', 2, 51, NULL, 2, NULL, 1, 0),
-(52, '说说你的项目中，哪里用到了字符串匹配技术', '参考回答：
+---', 2, 51, NULL, 2, 1, 1, 0),
+    (52, '说说你的项目中，哪里用到了字符串匹配技术', '参考回答：
 
 我的项目中，很多地方都会用到字符串匹配技术，主要采用正则匹配，例如：
 
@@ -1712,10 +1703,10 @@ static void swap(char[] array, int i, int j) {
 6. 编辑代码时，使用正则来完成搜索或批量替换等操作
 
 > **P\\.S\\.**
-> 
+>
 > - 以上 6 点，不必面面俱到，应该是自己熟悉哪块，就重点准备哪块。
-> 
-> 
+>
+>
 
 ---
 
@@ -1798,8 +1789,8 @@ while ((groups = logPattern.exec(logData)) !== null) {
 
 - 第四组匹配【响应消息】
 
----', 2, 52, NULL, 2, NULL, 1, 0),
-(53, '请介绍一下二分查找算法', '参考回答：
+---', 2, 52, NULL, 2, 1, 1, 0),
+    (53, '请介绍一下二分查找算法', '参考回答：
 
 - 二分查找也称之为折半查找，是一种在***有序***数组内查找特定元素的搜索算法，非常高效，时间复杂度是$O(\\log{n})$
 
@@ -1827,11 +1818,11 @@ static int binarySearch(int[] a, int target) {
         // 目标小于中间元素，改动右边界（下次循环在左边搜索）
         if (target < a[m]) {
             j = m - 1;
-        } 
+        }
         // 目标大于中间元素，改动左边界（下次循环在右边搜索）
         else if (a[m] < target) {
             i = m + 1;
-        } 
+        }
         // 找到
         else {
             return m;
@@ -1842,8 +1833,8 @@ static int binarySearch(int[] a, int target) {
 }
 ```
 
----', 2, 53, NULL, 2, NULL, 1, 0),
-(54, '请介绍什么是回溯算法', '参考回答：
+---', 2, 53, NULL, 2, 1, 1, 0),
+    (54, '请介绍什么是回溯算法', '参考回答：
 
 - 在求解问题的过程中，要记录每一步的状态，因为接下来的尝试有可能不成功，这时就需要回溯（其实就是撤销）到之前的某一步，换另一种方法继续尝试。
 
@@ -1871,8 +1862,8 @@ static int binarySearch(int[] a, int target) {
 
 ![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=MGY1ODNlZGI4ZmNhMWY0NjZmZGJmNWQyNDU2ZDFhNGRfODNkMTMyMWIyMzkyMjA3NmFlYzZiMjQyYjEzNjcwYWRfSUQ6NzcxNjc2OTM5Njg5OTg1OTQ1OF8xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)
 
----', 2, 54, NULL, 2, NULL, 1, 0),
-(55, '什么是HTTP协议 ?', '- **必答内容：**
+---', 2, 54, NULL, 2, 1, 1, 0),
+    (55, '什么是HTTP协议 ?', '- **必答内容：**
 
 HTTP协议就是 "超文本传输协议"，规定了客户端与服务器端数据通信的规则。 而HTTP协议，它的底层，是基于TCP协议的，而TCP协议呢，是面向连接、安全且无状态的协议。
 
@@ -1888,8 +1879,8 @@ HTTP协议就是 "超文本传输协议"，规定了客户端与服务器端数�
 
 - 还有呢，就是端口不同。 HTTP协议默认端口 80，而HTTPS协议默认的端口 443。
 
-所以说，HTTP协议的安全性没有HTTPS高，但是HTTPS协议会比HTTP耗费更多的服务器资源。', 2, 55, NULL, 3, NULL, 1, 0),
-(56, 'HTTP协议中请求方式GET 与 POST 什么区别 ?', '- **必答内容：**
+所以说，HTTP协议的安全性没有HTTPS高，但是HTTPS协议会比HTTP耗费更多的服务器资源。', 2, 55, NULL, 3, 1, 1, 0),
+    (56, 'HTTP协议中请求方式GET 与 POST 什么区别 ?', '- **必答内容：**
 
 那两种请求方式，使我们进行项目开发，最为常见的两种请求方式。 两者的区别主要有以下几点：
 
@@ -1903,7 +1894,7 @@ HTTP协议就是 "超文本传输协议"，规定了客户端与服务器端数�
 
 - **进阶回答：**
 
-那在项目开发中，现在的url风格，基本都是restful风格。所以呢，项目开发中，请求方式除了GET、POST之外，还有像PUT、POST也是非常常用的。 
+那在项目开发中，现在的url风格，基本都是restful风格。所以呢，项目开发中，请求方式除了GET、POST之外，还有像PUT、POST也是非常常用的。
 
 
 
@@ -1915,8 +1906,8 @@ Restful其实就是一种软件架构风格，那既然是一种风格，就说�
 
 - 通过请求url地址，来定位要操作的资源。（如：http://localhost:8080/users/1，通过这个url，我就知道对1号用户资源进行操作）
 
-- 通过请求方式，来决定对资源进行什么样的操作。比如，GET 方式，就是用来查询的；POST方式，就是用来新增的；PUT方式，就是用来修改数据的；而DELETE方式就是用来删除数据的。', 2, 56, NULL, 3, NULL, 1, 0),
-(57, 'HTTP协议中常见的状态码 ?', 'HTTP协议的状态码，大的方面来说，分为5类， 分别是1xx，2xx，3xx，4xx，5xx。而在项目开发中，最为常见的状态码有这么几个：
+- 通过请求方式，来决定对资源进行什么样的操作。比如，GET 方式，就是用来查询的；POST方式，就是用来新增的；PUT方式，就是用来修改数据的；而DELETE方式就是用来删除数据的。', 2, 56, NULL, 3, 1, 1, 0),
+    (57, 'HTTP协议中常见的状态码 ?', 'HTTP协议的状态码，大的方面来说，分为5类， 分别是1xx，2xx，3xx，4xx，5xx。而在项目开发中，最为常见的状态码有这么几个：
 
 - 101：这个状态码，表示临时状态码，表示请求已经接受，服务器正在处理 （之前项目中，使用websocket时见到这个状态码）
 
@@ -1928,15 +1919,15 @@ Restful其实就是一种软件架构风格，那既然是一种风格，就说�
 
 - 404：表示服务器无法找到对应的资源（请求路径找不到）。
 
-- 500：服务器内部错误。', 2, 57, NULL, 3, NULL, 1, 0),
-(58, '转发 与 重定向的区别？', '这个在现在的前后端分离开发中，基本上就不存在对应的转发操作 和 重定向操作了。 
+- 500：服务器内部错误。', 2, 57, NULL, 3, 1, 1, 0),
+    (58, '转发 与 重定向的区别？', '这个在现在的前后端分离开发中，基本上就不存在对应的转发操作 和 重定向操作了。
 
 - **转发**是指服务器收到用户请求后，在服务器端将请求转发给另一个资源进行处理，然后将处理结果返回给用户，用户并不知道这个过程，是服务器内部完成的，整个过程只有一次请求。
 
 - **重定向**是指当用户访问某个URL时，服务器返回一个特殊的响应码（3xx），并通过响应头（Location）告诉浏览器需要跳转到另一个URL。浏览器收到重定向响应后，会向新的URL发起新的请求，然后显示新页面的内容。整个过程对于浏览器来说是两次请求。
 
-总的来说，重定向是在客户端发生的，浏览器需要重新发送请求；而转发是在服务器端发生的，对于客户端来说是透明的。', 2, 58, NULL, 3, NULL, 1, 0),
-(59, 'Cookie会话跟踪的原理？', '会话跟踪的方案有很多，比如像 Cookie、Session、以及令牌技术，都可以进行会话跟踪。
+总的来说，重定向是在客户端发生的，浏览器需要重新发送请求；而转发是在服务器端发生的，对于客户端来说是透明的。', 2, 58, NULL, 3, 1, 1, 0),
+    (59, 'Cookie会话跟踪的原理？', '会话跟踪的方案有很多，比如像 Cookie、Session、以及令牌技术，都可以进行会话跟踪。
 
 Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的。 当我们第一次访问服务器的时候，服务器会创建Cookie，并在响应头 `set-Cookie` 中将Cookie响应给浏览器，浏览器接收到响应头之后，会自动将Cookie的值存储在浏览器中。
 
@@ -1952,8 +1943,8 @@ Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的�
 
 **帮助理解的图示：**
 
-![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=MjkxOTA2ZjhkNzQyYzBmODI5YjRiZmE2MmM5YjIwZTRfYzNiZDAzOTU0YWVmNDk2ZTgyMjUzM2JhNjBmYTAwZWNfSUQ6NzcxNjc2OTQwMjk0NzY2ODkyMV8xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)', 2, 59, NULL, 3, NULL, 1, 0),
-(60, 'Session会话跟踪的原理？', 'Session是服务端会话跟踪方案，具体的机制是这样的：
+![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=MjkxOTA2ZjhkNzQyYzBmODI5YjRiZmE2MmM5YjIwZTRfYzNiZDAzOTU0YWVmNDk2ZTgyMjUzM2JhNjBmYTAwZWNfSUQ6NzcxNjc2OTQwMjk0NzY2ODkyMV8xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)', 2, 59, NULL, 3, 1, 1, 0),
+    (60, 'Session会话跟踪的原理？', 'Session是服务端会话跟踪方案，具体的机制是这样的：
 
 - 首先，当用户首次访问网站的时候，服务器会为该用户创建一个会话对象Session，而每一个Session对象都有一个唯一标识ID，同一次会话中需要共享的数据，就可以存储在Session中。然后在服务器给客户端浏览器响应的时候，会将会话对象Session的ID在响应头 `Set-Cookie` 中响应给浏览器。（Cookie的名字为JSESSIONID，Cookie的值为服务端会话对象Session的ID值）
 
@@ -1971,8 +1962,8 @@ Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的�
 
 **帮助理解的图示：**
 
-![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=MTM3MGRlYTM5Zjg2Y2Q4OGUyMjgwZmFmNzdkZDhiZTZfMWY1OWZlZjk5OGMxMmQyMWE5MDIzM2RmY2Q2Nzg0MGVfSUQ6NzcxNjc2OTQwNDM3NzIyMjE3N18xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)', 2, 60, NULL, 3, NULL, 1, 0),
-(61, 'MySQL数据库中的 char 与 varchar的区别是什么?', 'MySQL中的 `char` 和 `varchar` 都是用于存储字符串的数据类型，但它们在存储方式和性能上有所不同。以下是它们的主要区别：
+![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=MTM3MGRlYTM5Zjg2Y2Q4OGUyMjgwZmFmNzdkZDhiZTZfMWY1OWZlZjk5OGMxMmQyMWE5MDIzM2RmY2Q2Nzg0MGVfSUQ6NzcxNjc2OTQwNDM3NzIyMjE3N18xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)', 2, 60, NULL, 3, 1, 1, 0),
+    (61, 'MySQL数据库中的 char 与 varchar的区别是什么?', 'MySQL中的 `char` 和 `varchar` 都是用于存储字符串的数据类型，但它们在存储方式和性能上有所不同。以下是它们的主要区别：
 
 第一点呢，就是存储方式不同：
 
@@ -1986,8 +1977,8 @@ Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的�
 
 - 对于varchar，由于长度可变，操作时会相对慢一点，但是可以节省磁盘空间，尤其是存储的数据长度不固定时。
 
-所以呢，我们在设计表结构的时候，需要根据具体的场景来选择具体的数据类型。 就比如啊，如果是手机号、身份证号这样的字段，由于长度固定，我们就直接选择char类型即可，并指定长度，如：char\\(11\\)、char\\(18\\)。再比如，像用户名、备注信息这类长度不固定的，我们直接选择varchar类型，长度根据页面原型和需求文档确定。', 2, 61, NULL, 4, NULL, 1, 0),
-(62, '什么是事务以及事务的四大特性？', '- **必答内容：**
+所以呢，我们在设计表结构的时候，需要根据具体的场景来选择具体的数据类型。 就比如啊，如果是手机号、身份证号这样的字段，由于长度固定，我们就直接选择char类型即可，并指定长度，如：char\\(11\\)、char\\(18\\)。再比如，像用户名、备注信息这类长度不固定的，我们直接选择varchar类型，长度根据页面原型和需求文档确定。', 2, 61, NULL, 4, 1, 1, 0),
+    (62, '什么是事务以及事务的四大特性？', '- **必答内容：**
 
 事务是数据库中的基本概念，是指一组操作的集合，而这一组操作要么同时成功，要么同时失败，从而保证数据库中数据的正确性和完整性。
 
@@ -2005,7 +1996,7 @@ Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的�
 
 - **可能继续发问的问题：**
 
-1\\)\\. 你刚才提到了并发事务，那并发事务回引发哪些问题? 
+1\\)\\. 你刚才提到了并发事务，那并发事务回引发哪些问题?
 
 并发事务引发的问题，主要有这么几个：
 
@@ -2035,10 +2026,10 @@ Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的�
 
 3\\)\\. 那为什么没有用`SERIALIZABLE`\\(串行化\\) 这种隔离级别呢?
 
-其实，隔离级别，也不是越高越好。因为隔离级别高了，确实可以解决并发事务引发的问题，但是隔离级别越高，性能也越低。', 2, 62, NULL, 4, NULL, 1, 0),
-(63, 'MySQL数据库索引的数据结构？', '- **必答内容：**
+其实，隔离级别，也不是越高越好。因为隔离级别高了，确实可以解决并发事务引发的问题，但是隔离级别越高，性能也越低。', 2, 62, NULL, 4, 1, 1, 0),
+    (63, 'MySQL数据库索引的数据结构？', '- **必答内容：**
 
-在MySQL中的索引类型有多种哈，比如像B\\+tree索引、Hash索引等，但在InnoDB存储引擎中默认使用的是B\\+tree的索引。 
+在MySQL中的索引类型有多种哈，比如像B\\+tree索引、Hash索引等，但在InnoDB存储引擎中默认使用的是B\\+tree的索引。
 
 
 
@@ -2056,8 +2047,8 @@ Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的�
 
 2\\)\\. 那为什么MySQL数据库的索引结构要采用B\\+tree?
 
-- 参考 2\\.4', 2, 63, NULL, 4, NULL, 1, 0),
-(64, '知道什么是聚簇索引，什么是二级索引吗？', '- **必答内容：**
+- 参考 2\\.4', 2, 63, NULL, 4, 1, 1, 0),
+    (64, '知道什么是聚簇索引，什么是二级索引吗？', '- **必答内容：**
 
 这个还是比较清楚的，因为这个是我们在项目中进行SQL语句优化的理论基础。
 
@@ -2080,9 +2071,9 @@ Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的�
 ![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=Zjk2OWE3ZGZiYTBlNTY0M2MzNWY3NmQ3N2I4YTAwNTFfNjM0ZjhhOWY0NjMwNjQ2NGZlNmQyM2E1MDQ0OTJlMmFfSUQ6NzcxNjc2OTQwMTM5NjEwNDIwOV8xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)
 
     - 聚簇索引的叶子节点中存储的data，就是这个主键对应的这一行的数据。
-    
-    - 二级索引叶子节点中存储的值，就是这个字段值对应的主键ID。', 2, 64, NULL, 4, NULL, 1, 0),
-(65, '什么是回表查询 ？', '- **必答内容：**
+
+    - 二级索引叶子节点中存储的值，就是这个字段值对应的主键ID。', 2, 64, NULL, 4, 1, 1, 0),
+    (65, '什么是回表查询 ？', '- **必答内容：**
 
 在MySQL默认的InnoDB存储引擎中，有两类索引，分别是：聚簇索引和二级索引。 聚簇索引，他的特点呢就是数据与索引存放在一块儿，B\\+tree索引结构的叶子节点保存了整行数据，而且在一张表中，聚簇索引有且仅有一个，默认主键索引就是聚簇索引。二级索引，指的是数据和索引分开存储，B\\+tree的叶子节点保存对应的主键，二级索引在一张表中可以有多个。
 
@@ -2106,8 +2097,8 @@ Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的�
 
 你刚才提到索引下推，简单聊聊什么是索引下推？
 
-索引下推（Index Condition Pushdown），是MySQL5\\.6后提供的功能，指的是在多条件查询SQL执行时，提前判断对应的搜索条件是否满足，满足了再去回表（就是将本应该在 server 层进行筛选的条件，下推到存储引擎层来进行筛选判断，这样能有效减少回表），通过减少回表次数进而提高查询效率。', 2, 65, NULL, 4, NULL, 1, 0),
-(66, '为什么MySQL索引结构是B+tree ?', '- **必答内容：**
+索引下推（Index Condition Pushdown），是MySQL5\\.6后提供的功能，指的是在多条件查询SQL执行时，提前判断对应的搜索条件是否满足，满足了再去回表（就是将本应该在 server 层进行筛选的条件，下推到存储引擎层来进行筛选判断，这样能有效减少回表），通过减少回表次数进而提高查询效率。', 2, 65, NULL, 4, 1, 1, 0),
+    (66, '为什么MySQL索引结构是B+tree ?', '- **必答内容：**
 
 其实这个问题，我们可以做一个假设啊。
 
@@ -2147,8 +2138,8 @@ Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的�
 
 - **帮助理解的图示：**
 
-![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=ZDQxMjc0MmRhYTA4MTg0NWZmOTMyNWZjOTZmYzEzM2VfODRjZmQ1NTM5NjVmZDU1MGMzOTdmNjZlZTRiODQyNDRfSUQ6NzcxNjc2OTQwMDY0NTU4NTkyNl8xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)', 2, 66, NULL, 4, NULL, 1, 0),
-(67, '索引创建的原则 ?', '- **必答内容：**
+![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=ZDQxMjc0MmRhYTA4MTg0NWZmOTMyNWZjOTZmYzEzM2VfODRjZmQ1NTM5NjVmZDU1MGMzOTdmNjZlZTRiODQyNDRfSUQ6NzcxNjc2OTQwMDY0NTU4NTkyNl8xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)', 2, 66, NULL, 4, 1, 1, 0),
+    (67, '索引创建的原则 ?', '- **必答内容：**
 
 好的，我们知道索引确实可以提高查询的效率，但前提是需要针对于数据库表创建合适的索引。创建索引的时候，主要考虑一下几点原则：
 
@@ -2168,8 +2159,8 @@ Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的�
 
 - **可能会继续发问的问题：**
 
-1\\)\\. 索引的创建只是第一步，要想提高查询效率，还得正确的使用索引，避免索引失效，你知道索引失效的场景吗？ 【参照 3\\.2】', 2, 67, NULL, 4, NULL, 1, 0),
-(68, '简单聊聊索引失效的场景 ?', '- **必答内容：**
+1\\)\\. 索引的创建只是第一步，要想提高查询效率，还得正确的使用索引，避免索引失效，你知道索引失效的场景吗？ 【参照 3\\.2】', 2, 67, NULL, 4, 1, 1, 0),
+    (68, '简单聊聊索引失效的场景 ?', '- **必答内容：**
 
 好的，索引失效这个问题，确实是在项目开发中非常常见的一类问题。那我就结合我之前的项目经验来聊一下，之前遇到的一些索引失效的场景：
 
@@ -2209,8 +2200,8 @@ Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的�
 
 - **帮助理解的图示及说明：**
 
-![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=OWY0N2Q5NmE2NTUyMTg3YzViMzFiMTJjMmIwNDg2MDNfNDYyZTdlNjk2NWFhZmMwNjkxMmQ3ZmQ5NDk5ZThkMDVfSUQ6NzcxNjc2OTQwMzMwMzg3MzUyN18xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)', 2, 68, NULL, 4, NULL, 1, 0),
-(69, '如何定位出项目中的慢SQL?', '- **必答内容：**
+![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=OWY0N2Q5NmE2NTUyMTg3YzViMzFiMTJjMmIwNDg2MDNfNDYyZTdlNjk2NWFhZmMwNjkxMmQ3ZmQ5NDk5ZThkMDVfSUQ6NzcxNjc2OTQwMzMwMzg3MzUyN18xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)', 2, 68, NULL, 4, 1, 1, 0),
+    (69, '如何定位出项目中的慢SQL?', '- **必答内容：**
 
 这个问题，在项目开发中，是非常常见的。 在我们之前的项目中，用到了链路追踪组件 SkyWalking，通过SkyWalking我们就能够知道，所有请求的调用链路及执行耗时，在显示的报表中，我们就可以看出哪一个接口比较慢，也可以看到这个接口执行过程中，每一个部分的具体耗时，包括SQL的执行具体时间也都可以看到，通过这个就可以定位慢SQL了。
 
@@ -2222,8 +2213,8 @@ Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的�
 
 而具体执行耗时多长时间才算慢 ，时间一般设置为多长呢？
 
-这个时间，其实没有一个定数，不同性质的项目之间也有差异，所以这个慢查询的界定时间，一般都要根据项目的情况来设置一个经验值，我们之前的项目中，设置的是1秒。', 2, 69, NULL, 4, NULL, 1, 0),
-(70, '在项目中如何知道SQL语句的执行性能，以及索引是否生效？', '- **必答内容：**
+这个时间，其实没有一个定数，不同性质的项目之间也有差异，所以这个慢查询的界定时间，一般都要根据项目的情况来设置一个经验值，我们之前的项目中，设置的是1秒。', 2, 69, NULL, 4, 1, 1, 0),
+    (70, '在项目中如何知道SQL语句的执行性能，以及索引是否生效？', '- **必答内容：**
 
 这个我们可以借助于MySQL中提供的 explain 关键字，在查询的SQL语句之前，加上explain来查询SQL语句的执行计划。
 
@@ -2235,8 +2226,8 @@ Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的�
 
 - 还需要关注一个指标，就是extra额外的信息。 通过这一项，我们就能够知道，有没有回表查询，有没有涉及到file sort排序。
 
-然后，我们就可以针对 explain 查看到的执行计划，针对于SQL进行优化了。', 2, 70, NULL, 4, NULL, 1, 0),
-(71, '谈谈你在SQL优化方面的经验？', '- **必答内容：**
+然后，我们就可以针对 explain 查看到的执行计划，针对于SQL进行优化了。', 2, 70, NULL, 4, 1, 1, 0),
+    (71, '谈谈你在SQL优化方面的经验？', '- **必答内容：**
 
 嗯，这个话题就比较大了。 那我们在项目中，优化SQL的查询执行效率，会从多个维度来考虑的。
 
@@ -2246,7 +2237,7 @@ Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的�
 
     - 还需要考虑主键的设计，主键在设计时，尽量考虑递增顺序插入的主键，比如：自增主键 或 雪花算法生成的主键。（这样可以规避页分裂、页合并现象的产生）
 
-    
+
 
 - 第二个呢，就是索引的创建。
 
@@ -2278,10 +2269,10 @@ Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的�
 
 - **进阶回答：**
 
-    - 那如果从数据库层面来讲，也可以基于读写分离的模式，来降低单台服务库的访问压力，从而提高效率。 
+    - 那如果从数据库层面来讲，也可以基于读写分离的模式，来降低单台服务库的访问压力，从而提高效率。
 
-    - 当然，如果数据量过大，也可以考虑对目前项目中的数据库进行分库分表处理。', 2, 71, NULL, 4, NULL, 1, 0),
-(72, '谈谈你对Spring IOC 与 DI的理解 ?', '嗯，好的 \\~
+    - 当然，如果数据量过大，也可以考虑对目前项目中的数据库进行分库分表处理。', 2, 71, NULL, 4, 1, 1, 0),
+    (72, '谈谈你对Spring IOC 与 DI的理解 ?', '嗯，好的 \\~
 
 - Spring的IOC，翻译过来，叫控制反转。 指的是在Spring中使用工厂模式，为我们创建了对象，并且将这些对象放在了一个容器中，我们在使用的时候，就不用每次都去new对象了，直接让容器为我们提供这些对象就可以了。 这就是控制反转的思想。
 
@@ -2291,7 +2282,7 @@ Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的�
 
 **可能继续追问的问题：**
 
-- 那如何将一个对象，讲给IOC容器管理呢？ 
+- 那如何将一个对象，讲给IOC容器管理呢？
 
 那现在项目开发，都是基于Springboot构建的项目，所以呢，声明bean对象，我们只需要在对应的类上加上注解就可以了。 比如：
 
@@ -2309,8 +2300,8 @@ Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的�
 
     依赖注入的方式比较多，我们可以使用构造函数注入 或 成员变量输入，也是使用对应的注解就可以了。常用的注解有两个：
 
-    - `@Autowired` 和 `@Resource` 注解。 那 `@Autowired` 默认是根据类型注入，而 `@Resource` 注解默认是根据名称注入。', 2, 72, NULL, 5, NULL, 1, 0),
-(73, 'Spring容器中的bean是线程安全的吗?', '不是线程安全的。
+    - `@Autowired` 和 `@Resource` 注解。 那 `@Autowired` 默认是根据类型注入，而 `@Resource` 注解默认是根据名称注入。', 2, 72, NULL, 5, 1, 1, 0),
+    (73, 'Spring容器中的bean是线程安全的吗?', '不是线程安全的。
 
 针对于这个问题呢，首先我们知道spring容器的bean默认是单例的。 当多用户同时请求一个服务时，容器会给每一个请求分配一个线程，这时多个线程会并发执行该请求对应的业务逻辑，也就是bean对象的业务方法，那如果在业务方法中操作了共享的成员变量，那可能就会存在线程安全问题。
 
@@ -2318,8 +2309,8 @@ Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的�
 
 而在Spring框架中并没有对单例bean进行任何多线程的封装处理，关于单例bean的线程安全和并发问题需要我们自行去搞定。但实际上，大部分情况下Spring 的bean并没有可变的状态\\(比如Controller、Service、Dao\\)，所以在某种程度上说Spring的单例bean是线程安全的。
 
-如果说存在这种情况，那就需要开发人员自行保证线程安全。要么，通过编码保证线程安全，要么，设置bean的作用域为 prototype。', 2, 73, NULL, 5, NULL, 1, 0),
-(74, 'Spring Bean的作用域如何设置，常见的取值有哪些 ？', 'Spring Bean的作用域可以通过 `@Scope` 注解来设置。常见的取值如下：
+如果说存在这种情况，那就需要开发人员自行保证线程安全。要么，通过编码保证线程安全，要么，设置bean的作用域为 prototype。', 2, 73, NULL, 5, 1, 1, 0),
+    (74, 'Spring Bean的作用域如何设置，常见的取值有哪些 ？', 'Spring Bean的作用域可以通过 `@Scope` 注解来设置。常见的取值如下：
 
 - singleton ：这种bean范围是默认的，这种范围确保不管接受到多少个请求，每个容器中同一个名称的bean只有一个实例，也就是单例的 。
 
@@ -2329,13 +2320,13 @@ Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的�
 
 - session：与request 请求范围类似，确保每个session会话范围内，是同一个实例，在session过期后， bean会随之失效 。
 
-虽然，bean作用域可以设置这些值，但是在项目开发中，绝大部分的bean都不会添加这个 `@Scope` 注解，也就是说默认都是用的是单例的bean。', 2, 74, NULL, 5, NULL, 1, 0),
-(75, 'Spring容器的bean什么时候初始化的?', '嗯\\~ 这个得分情况来看哈。
+虽然，bean作用域可以设置这些值，但是在项目开发中，绝大部分的bean都不会添加这个 `@Scope` 注解，也就是说默认都是用的是单例的bean。', 2, 74, NULL, 5, 1, 1, 0),
+    (75, 'Spring容器的bean什么时候初始化的?', '嗯\\~ 这个得分情况来看哈。
 
 - 如果是单例的bean，默认是Spring容器启动的时候，就完成bean的初始化操作，那这是默认情况，我们可以通过 @Lazy 注解来延迟bean的初始化，延迟到第一次使用的时候。
 
-- 而如果是非单例的bean（也就是prototype），则是在每次使用这个bean的时候，都会重新实例化一个新的bean。', 2, 75, NULL, 5, NULL, 1, 0),
-(76, '聊一聊Bean的生命周期 ？', '额，这个详细的步骤还是挺多的，我之前看过一些源码，我就挑几个主要的步骤说一下，大概流程是这样的。
+- 而如果是非单例的bean（也就是prototype），则是在每次使用这个bean的时候，都会重新实例化一个新的bean。', 2, 75, NULL, 5, 1, 1, 0),
+    (76, '聊一聊Bean的生命周期 ？', '额，这个详细的步骤还是挺多的，我之前看过一些源码，我就挑几个主要的步骤说一下，大概流程是这样的。
 
 首先会通过一个非常重要的类，叫做BeanDefinition获取bean的定义信息，这里面就封装了bean的所有信息，比如，类的全路径，是否是延迟加载，是否是单例等这些信息。
 
@@ -2353,8 +2344,8 @@ Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的�
 
 - 到此，spring容器的bean已经创建完毕了，业务逻辑运行。
 
-- 最后一步是销毁bean，比如自定义的方法destroy\\-method或@PreDestroy执行。', 2, 76, NULL, 5, NULL, 1, 0),
-(77, '聊一聊Spring中bean的循环依赖问题 ？', '嗯，好的，首先我来解释一下循环依赖。
+- 最后一步是销毁bean，比如自定义的方法destroy\\-method或@PreDestroy执行。', 2, 76, NULL, 5, 1, 1, 0),
+    (77, '聊一聊Spring中bean的循环依赖问题 ？', '嗯，好的，首先我来解释一下循环依赖。
 
 循环依赖其实就是循环引用,也就是两个或两个以上的bean互相持有对方，最终形成闭环，比如A依赖于B，B依赖于A。
 
@@ -2370,19 +2361,19 @@ Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的�
 
 具体的流程大概是这个样子的 ：
 
-第一，先实例A对象，同时会创建ObjectFactory对象存入三级缓存singletonFactories  
+第一，先实例A对象，同时会创建ObjectFactory对象存入三级缓存singletonFactories
 
 第二，A在初始化的时候需要B对象，这个走B的创建的逻辑
 
-第三，B实例化完成，也会创建ObjectFactory对象存入三级缓存singletonFactories  
+第三，B实例化完成，也会创建ObjectFactory对象存入三级缓存singletonFactories
 
 第四，B需要注入A，通过三级缓存中获取ObjectFactory来生成一个A的对象同时存入二级缓存，这个是有两种情况，一个是可能是A的普通对象，另外一个是A的代理对象，都可以让ObjectFactory来生产对应的对象，这也是三级缓存的关键
 
-第五，B通过从通过二级缓存earlySingletonObjects  获得到A的对象后可以正常注入，B创建成功，存入一级缓存singletonObjects  
+第五，B通过从通过二级缓存earlySingletonObjects  获得到A的对象后可以正常注入，B创建成功，存入一级缓存singletonObjects
 
-第六，回到A对象初始化，因为B对象已经创建完成，则可以直接注入B，A创建成功存入一次缓存singletonObjects 
+第六，回到A对象初始化，因为B对象已经创建完成，则可以直接注入B，A创建成功存入一次缓存singletonObjects
 
-第七，二级缓存中的临时对象A清除 
+第七，二级缓存中的临时对象A清除
 
 
 
@@ -2391,22 +2382,22 @@ Cookie是属于客户端会话跟踪方案，是存储在客户端浏览器的�
 
 
 > PS：如下代码、图示帮助理解：
-> 
-> 
+>
+>
 
 ```Java
 @Component
 public class A {
     @Autowired
-    private B b;  
+    private B b;
 }
 ```
 
 ```Java
 @Component
-public class B {   
+public class B {
     @Autowired
-    private A a;   
+    private A a;
 }
 ```
 
@@ -2439,13 +2430,13 @@ A类的Bean在创建过程中，在进行依赖注入之前，先把A的原始�
 
 
 > A\\. singletonObjects :  一级缓存，缓存经过了完整生命周期的bean
-> 
+>
 > B\\. earlySingletonObjects :  二级缓存，缓存原始对象，也就是半成品的bean
-> 
+>
 > C\\. singletonFactories : 三级缓存，缓存的是一个ObjectFactory，主要用来去生成原始对象进行了AOP之后得到的代理对象，在每个Bean的生成过程中，都会提前暴露一个工厂，这个工厂可能用到，也可能用不到，如果没有出现循环依赖依赖本bean，那么这个工厂无用，本bean按照自己的生命周期执行，执行完后直接把本bean放入singletonObjects中即可，如果出现了循环依赖依赖了本bean，则另外那个bean执行ObjectFactory提交得到一个AOP之后的代理对象\\(如果有AOP的话，如果无需AOP，则直接得到一个原始对象\\)。
-> 
->', 2, 77, NULL, 5, NULL, 1, 0),
-(78, '构造函数的循环依赖，三级缓存可以解决吗？', '嗯\\~ 构造函数的循环依赖，三级缓存是解决不了的。
+>
+>', 2, 77, NULL, 5, 1, 1, 0),
+    (78, '构造函数的循环依赖，三级缓存可以解决吗？', '嗯\\~ 构造函数的循环依赖，三级缓存是解决不了的。
 
 这是因为，由于bean的生命周期中，构造函数是第一个执行的，如果在执行构造函数的时候，发现依赖了另外一个bean，并且是循环依赖，spring框架是解决不了的，此时就需要我们手动解决，当然解决方案，也很简单，通过一个注解就搞定了， 就是 `@Lazy` 注解，通过这个注解实现延迟加载，什么时候需要对象，再进行bean对象的创建。
 
@@ -2454,8 +2445,8 @@ A类的Bean在创建过程中，在进行依赖注入之前，先把A的原始�
 
 
 > PS：下面代码，只为帮助理解和演示：
-> 
-> 
+>
+>
 
 ```Java
 @Component
@@ -2477,8 +2468,8 @@ public class B {
         this.a = a;
     }
 }
-```', 2, 78, NULL, 5, NULL, 1, 0),
-(79, '什么是AOP ?', 'aop是面向切面编程，在spring中用于将那些与业务无关，但却对多个对象产生影响的公共行为和逻辑，抽取公共模块复用，降低耦合，一般像系统的公共日志记录，事务处理，权限的控制等都可以通过AOP来实现。
+```', 2, 78, NULL, 5, 1, 1, 0),
+    (79, '什么是AOP ?', 'aop是面向切面编程，在spring中用于将那些与业务无关，但却对多个对象产生影响的公共行为和逻辑，抽取公共模块复用，降低耦合，一般像系统的公共日志记录，事务处理，权限的控制等都可以通过AOP来实现。
 
 
 
@@ -2512,8 +2503,8 @@ SpringAOP的底层主要是通过动态代理技术实现的，主要是两种�
 
 - 限制不同。 JDK动态代理，要求被代理对象必须实现了接口才可以。 而Cglib动态代理，无论是否实现接口都可以（只要类不是final修饰即可）。
 
-- 代理对象不同。 JDK动态代理生成的代理对象，与被代理对象其实是实现了相同的接口，可以说是兄弟关系。 而Cglib动态代理生成的代理对象，其实是继承了被代理类，是基于继承体系的，所以是父子关系。 也正是因为此，所以Cglib不能为被final修饰的类做代理。', 2, 79, NULL, 5, NULL, 1, 0),
-(80, 'Spring中的事务是如何实现的？', 'spring实现的事务本质就是aop完成，对方法前后进行拦截，在执行方法之前开启事务，在执行完目标方法之后根据执行情况提交或者回滚事务。 而如果我们进行项目开发，不存在分布式事务问题，我们就可以直接使用Spring提供的`@Transactional`注解来控制事务即可。
+- 代理对象不同。 JDK动态代理生成的代理对象，与被代理对象其实是实现了相同的接口，可以说是兄弟关系。 而Cglib动态代理生成的代理对象，其实是继承了被代理类，是基于继承体系的，所以是父子关系。 也正是因为此，所以Cglib不能为被final修饰的类做代理。', 2, 79, NULL, 5, 1, 1, 0),
+    (80, 'Spring中的事务是如何实现的？', 'spring实现的事务本质就是aop完成，对方法前后进行拦截，在执行方法之前开启事务，在执行完目标方法之后根据执行情况提交或者回滚事务。 而如果我们进行项目开发，不存在分布式事务问题，我们就可以直接使用Spring提供的`@Transactional`注解来控制事务即可。
 
 
 
@@ -2541,15 +2532,15 @@ Spring的事务传播行为，指的是两个被事务控制的方法，相互�
 
 - REQUIRED：也是默认值，表示如果没有事务，就新建一个事务，如果有事务，就加入到已存在的事务中。
 
-- REQIRES\\_NEW：表示需要一个新的事务，无论当前环境是否存在事务，都会开启一个新的事务。   
+- REQIRES\\_NEW：表示需要一个新的事务，无论当前环境是否存在事务，都会开启一个新的事务。
 
 
 
 
 
 > PS： 下面伪代码，仅为了帮助理解：
-> 
-> 
+>
+>
 
 ```Java
 @Service
@@ -2558,7 +2549,7 @@ public OrderServiceImpl implements OrderService {
     private OrderMapper orderMapper;
     @Autowired
     private OrderLogService orderLogService;
-    
+
     @Transactional
     public void submitOrder(Order order){
         try {
@@ -2580,25 +2571,25 @@ public OrderServiceImpl implements OrderService {
 public OrderLogServiceImpl implements OrderLogService{
     @Autowired
     private OrderLogMapper orderLogMapper;
-    
+
     @Transactional(propagation=Propagation.*REQUIRES_NEW*)
     public void insertLog(OrderLogorderLog){
         orderLogMapper.insert(orderLog)
     }
 }
-```', 2, 80, NULL, 5, NULL, 1, 0),
-(81, '聊聊Spring框架中的常用注解 ？', '额，这个就很多很多了。 我就分为这么几类，说一下吧。
+```', 2, 80, NULL, 5, 1, 1, 0),
+    (81, '聊聊Spring框架中的常用注解 ？', '额，这个就很多很多了。 我就分为这么几类，说一下吧。
 
-第一类是：声明bean，有@Component、@Service、@Repository、@Controller 
+第一类是：声明bean，有@Component、@Service、@Repository、@Controller
 
 第二类是：依赖注入相关的，有@Autowired、@Qualifier、@Resourse
 
 第三类是：设置作用域 @Scope
 
-第四类是：spring配置相关的，比如@Configuration，@ComponentScan 和 @Bean 
+第四类是：spring配置相关的，比如@Configuration，@ComponentScan 和 @Bean
 
-第五类是：跟aop相关做增强的注解  @Aspect，@Before，@After，@Around，@AfterReturning，@AfterThrowing，@Pointcut', 2, 81, NULL, 5, NULL, 1, 0),
-(82, 'Spring MVC的核心组件有哪些?', '好的，SpringMVC中的组件比较多，职责各不相同，那我就说一下核心的几个。
+第五类是：跟aop相关做增强的注解  @Aspect，@Before，@After，@Around，@AfterReturning，@AfterThrowing，@Pointcut', 2, 81, NULL, 5, 1, 1, 0),
+    (82, 'Spring MVC的核心组件有哪些?', '好的，SpringMVC中的组件比较多，职责各不相同，那我就说一下核心的几个。
 
 - 那首先第一个就是DispatchServlet，叫核心控制器，这个是SpringMVC中最为核心的组件，其本质就是一个Servlet，用于将请求分发给相应的处理程序，通过DispatchServlet这个组件，就可以降低组件之间的耦合度。
 
@@ -2610,8 +2601,8 @@ public OrderLogServiceImpl implements OrderLogService{
 
 - 最后一个就是视图解析器 ViewResolver，其作用是进行视图的解析，根据逻辑视图名解析成真正的视图（View）。当然，在现在前后端分离的开发模式中，基本上也不存在对应的jsp、freemarker这一类的视图解析了。
 
-那刚才所提到的这些个组件呢，只有一个组件，是需要我们开发的，就是Handler，其他的组件，都不需要我们自己开发，框架底层已经提供了这些组件，并且现在我们直接基于SpringBoot进行项目开发，这些组件我们也不需要在做额外的配置了，SpringBoot底层已经自动配置好了。', 2, 82, NULL, 6, NULL, 1, 0),
-(83, 'SpringMVC的请求执行流程是什么样的?', '![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=MGU4NTk2MzMwM2VmNjI1MzI2ZWIxNDQ2MzhlMzYzMGJfNWQ1ZmI2YTRkMmU5YjQzNGM2YmM3NzBkZDkyMjhjMjdfSUQ6NzcxNjc2OTQwNDU2ODk4MDQ5N18xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)
+那刚才所提到的这些个组件呢，只有一个组件，是需要我们开发的，就是Handler，其他的组件，都不需要我们自己开发，框架底层已经提供了这些组件，并且现在我们直接基于SpringBoot进行项目开发，这些组件我们也不需要在做额外的配置了，SpringBoot底层已经自动配置好了。', 2, 82, NULL, 6, 1, 1, 0),
+    (83, 'SpringMVC的请求执行流程是什么样的?', '![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=MGU4NTk2MzMwM2VmNjI1MzI2ZWIxNDQ2MzhlMzYzMGJfNWQ1ZmI2YTRkMmU5YjQzNGM2YmM3NzBkZDkyMjhjMjdfSUQ6NzcxNjc2OTQwNDU2ODk4MDQ5N18xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)
 
 SpringMVC的请求执行流程如下所示：
 
@@ -2627,8 +2618,8 @@ SpringMVC的请求执行流程如下所示：
 
 6\\)\\. DispatcherServlet根据View进行渲染视图（即将模型数据填充至视图中）。
 
-7\\)\\. DispatcherServlet响应用户 。', 2, 83, NULL, 6, NULL, 1, 0),
-(84, 'SpringMVC的拦截器用过没有?', '- **必答内容：**
+7\\)\\. DispatcherServlet响应用户 。', 2, 83, NULL, 6, 1, 1, 0),
+    (84, 'SpringMVC的拦截器用过没有?', '- **必答内容：**
 
 拦截器的应用场景还是很多的，比如在项目中，我们基于拦截器实现登录校验的功能、参数统一转换处理、数据的脱敏、统一编码处理等功能。 在SpringBoot项目拦截器的使用分为两步进行：
 
@@ -2646,15 +2637,15 @@ SpringMVC的请求执行流程如下所示：
 
 - 拦截范围不同：过滤器Filter会拦截web服务器中的所有资源，而Interceptor只会拦截Spring环境的资源，主要就是Controller。
 
-- 实现机制不同：过滤器在实现上是基于函数回调的，拦截器是基于java的反射机制的，属于面向切面编程的一种运用。 
+- 实现机制不同：过滤器在实现上是基于函数回调的，拦截器是基于java的反射机制的，属于面向切面编程的一种运用。
 
-那其实在开发中，很多的功能，我们既可以通过过滤器Filter来实现，也可以通过拦截器Interceptor来实现。', 2, 84, NULL, 6, NULL, 1, 0),
-(85, 'SpringMVC怎么处理异常?', 'SpringMVC的异常处理，就比较简单了，可以直接使用Spring MVC中的全局异常处理器对异常进行统一处理，此时在我们的三层架构中，都不需要处理异常了，如果运行过程中出现异常，最终会被全局异常处理器捕获，然后返回统一的错误信息。
+那其实在开发中，很多的功能，我们既可以通过过滤器Filter来实现，也可以通过拦截器Interceptor来实现。', 2, 84, NULL, 6, 1, 1, 0),
+    (85, 'SpringMVC怎么处理异常?', 'SpringMVC的异常处理，就比较简单了，可以直接使用Spring MVC中的全局异常处理器对异常进行统一处理，此时在我们的三层架构中，都不需要处理异常了，如果运行过程中出现异常，最终会被全局异常处理器捕获，然后返回统一的错误信息。
 
-开发一个全局异常处理器需要使用到两个注解：@RestControllerAdvice 、@ExceptionHandler，@RestControllerAdvice加在全局异常处理器的这个类上，而@ExceptionHandler加在异常处理的方法上，来指定这个方法捕获什么样的异常。 
+开发一个全局异常处理器需要使用到两个注解：@RestControllerAdvice 、@ExceptionHandler，@RestControllerAdvice加在全局异常处理器的这个类上，而@ExceptionHandler加在异常处理的方法上，来指定这个方法捕获什么样的异常。
 
-那在定义异常处理方法的时候，可以也定义多个，根据业务的需求，可以针对不同类型的异常，进行不同的处理。', 2, 85, NULL, 6, NULL, 1, 0),
-(86, '聊聊SpringMVC中的常用注解?', 'SpringMVC中的注解就比较多了，平时项目开发中比较常用的注解有以下几个：
+那在定义异常处理方法的时候，可以也定义多个，根据业务的需求，可以针对不同类型的异常，进行不同的处理。', 2, 85, NULL, 6, 1, 1, 0),
+    (86, '聊聊SpringMVC中的常用注解?', 'SpringMVC中的注解就比较多了，平时项目开发中比较常用的注解有以下几个：
 
 1、@RequestMapping：用于映射请求路径，可以定义在类上和方法上。用于类上，则表示类中的所有的方法都是以该地址作为父路径 。我们也可以基于该注解中的method属性，来限定请求方式，由此也衍生了几个注解，如：@GetMapping、@PostMapping、@PutMapping、@DeleteMapping。
 
@@ -2666,8 +2657,8 @@ SpringMVC的请求执行流程如下所示：
 
 5、@ResponseBody：注解实现将controller方法返回值直接作为请求体响应，如果返回值是对象/集合，会转化为json对象响应给客户端 。
 
-6、@RequestHeader：获取指定的请求头数据  。', 2, 86, NULL, 6, NULL, 1, 0),
-(87, '聊聊你对SpringBoot框架的理解 ？', 'SpringBoot是现在Spring家族最为流行的子项目，因为采用原始的SpringFramework框架开发项目，配置起来非常的繁琐，所以在Spring的4\\.0版本之后，Spring家族推出了SpringBoot框架，而Springboot就是来解决Spring框架开发繁琐的问题的，是用来简化spring框架开发的。 
+6、@RequestHeader：获取指定的请求头数据  。', 2, 86, NULL, 6, 1, 1, 0),
+    (87, '聊聊你对SpringBoot框架的理解 ？', 'SpringBoot是现在Spring家族最为流行的子项目，因为采用原始的SpringFramework框架开发项目，配置起来非常的繁琐，所以在Spring的4\\.0版本之后，Spring家族推出了SpringBoot框架，而Springboot就是来解决Spring框架开发繁琐的问题的，是用来简化spring框架开发的。
 
 主要提供了这么三大块功能：
 
@@ -2679,8 +2670,8 @@ SpringMVC的请求执行流程如下所示：
 
 
 
-当然，这些呢，只是Springboot中提供的核心功能，还有其他的一些小功能，都是非常实用的 。', 2, 87, NULL, 7, NULL, 1, 0),
-(88, 'SpringBoot框架常见的starter你都用过哪些 ？', '- spring\\-boot\\-starter\\-web \\(嵌入tomcat和web开发需要servlet与jsp支持\\)
+当然，这些呢，只是Springboot中提供的核心功能，还有其他的一些小功能，都是非常实用的 。', 2, 87, NULL, 7, 1, 1, 0),
+    (88, 'SpringBoot框架常见的starter你都用过哪些 ？', '- spring\\-boot\\-starter\\-web \\(嵌入tomcat和web开发需要servlet与jsp支持\\)
 
 - spring\\-boot\\-starter\\-aop \\(aop开发支持\\)
 
@@ -2696,8 +2687,8 @@ SpringMVC的请求执行流程如下所示：
 
 - mybatis\\-spring\\-boot\\-starter\\(mybatis的支持\\)
 
-那这些个starter，其实分为两类，一类是springboot官方提供的，命名都是：spring\\-boot\\-starter\\-xxxx；另一类是第三方框架提供的，命名都是：xxxx\\-spring\\-boot\\-starter。', 2, 88, NULL, 7, NULL, 1, 0),
-(89, 'Spring Boot配置的优先级？', 'SpringBoot项目中，可以在很多地方来配置项目中的配置项，那这里我主要说两个方面：一个是配置文件，一个是外部配置。
+那这些个starter，其实分为两类，一类是springboot官方提供的，命名都是：spring\\-boot\\-starter\\-xxxx；另一类是第三方框架提供的，命名都是：xxxx\\-spring\\-boot\\-starter。', 2, 88, NULL, 7, 1, 1, 0),
+    (89, 'Spring Boot配置的优先级？', 'SpringBoot项目中，可以在很多地方来配置项目中的配置项，那这里我主要说两个方面：一个是配置文件，一个是外部配置。
 
 - 在springboot项目中，支持三类配置文件，分别是：application\\.properties、application\\.yml、application\\.yaml。 而这三类配置文件的优先级最高的是 application\\.properties，其次是 application\\.yml，最后是 application\\.yaml。
 
@@ -2705,12 +2696,12 @@ SpringMVC的请求执行流程如下所示：
 
 - 而整体上，外部配置的优先级要高于项目内部的配置文件中的配置，所以整体来说配置文件的优先级由高到低的顺序为：
 
-    - 命令行参数 \\> java系统属性 \\> application\\.properties \\> application\\.yml \\> application\\.yaml', 2, 89, NULL, 7, NULL, 1, 0),
-(90, 'SpringBoot自动配置的原理是什么?', '嗯，好的，它是这样的。
+    - 命令行参数 \\> java系统属性 \\> application\\.properties \\> application\\.yml \\> application\\.yaml', 2, 89, NULL, 7, 1, 1, 0),
+    (90, 'SpringBoot自动配置的原理是什么?', '嗯，好的，它是这样的。
 
-其实SpringBoot自动配置的核心，是引导类上加的注解`@SpringBootApplication `底层封装的一个注解，叫`@EnableAutoConfiguration`，这个注解才是实现自动化配置的核心注解。 
+其实SpringBoot自动配置的核心，是引导类上加的注解`@SpringBootApplication `底层封装的一个注解，叫`@EnableAutoConfiguration`，这个注解才是实现自动化配置的核心注解。
 
-该注解通过`@Import`注解导入对应的配置选择器，导入了一个ImportSelector接口的实现类。 而在这个类的内部呢，读取了该项目和该项目引用的Jar包中的classpath路径下`META-INF/spring.factories`文件中的所配置的类的全类名。 
+该注解通过`@Import`注解导入对应的配置选择器，导入了一个ImportSelector接口的实现类。 而在这个类的内部呢，读取了该项目和该项目引用的Jar包中的classpath路径下`META-INF/spring.factories`文件中的所配置的类的全类名。
 
 在这些配置类中所定义的Bean，会根据条件注解@Condition系列注解所**指定的条件来决定**是否需要将其导入到Spring容器中。
 
@@ -2718,8 +2709,8 @@ SpringMVC的请求执行流程如下所示：
 
 
 
-但是这里要说明一点哈，就是刚才提到的系统配置类声明的配置文件 `META-INF/spring.factories`， 在springboot3\\.0版本之后，就已经废除了，不会在这个文件中配置自动配置类了，替换成了一份新的配置文件，配置文件名比较长，记不住，后缀名为：`XXxxxSpringAutoConfiguration.imports`。', 2, 90, NULL, 7, NULL, 1, 0),
-(91, 'SpringBoot中如何自定义starter?', '嗯，这个我知道，之前在项目中，我们封装过的，像阿里云OSS操作的starter。 
+但是这里要说明一点哈，就是刚才提到的系统配置类声明的配置文件 `META-INF/spring.factories`， 在springboot3\\.0版本之后，就已经废除了，不会在这个文件中配置自动配置类了，替换成了一份新的配置文件，配置文件名比较长，记不住，后缀名为：`XXxxxSpringAutoConfiguration.imports`。', 2, 90, NULL, 7, 1, 1, 0),
+    (91, 'SpringBoot中如何自定义starter?', '嗯，这个我知道，之前在项目中，我们封装过的，像阿里云OSS操作的starter。
 
 - 首先，先说模块哈，自定义starter，我们通常会定义两个maven模块。
 
@@ -2735,8 +2726,8 @@ SpringMVC的请求执行流程如下所示：
 
 
 
-基本上，就这么两块儿。定义好了之后，在各个项目中，就可以引入对应的starter直接使用了。', 2, 91, NULL, 7, NULL, 1, 0),
-(92, '系统架构流程', '![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=MWE2NGZlOTlhZmFiOWU1NTRhMzFkYTUzMjA5MDhlOWVfYWYyMzM0ZDg4ZmQxOWI0NDc1M2VjNzAzMmIyNjkzZWRfSUQ6NzcxNjc2OTQxMzE5ODM1MTM3Ml8xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)
+基本上，就这么两块儿。定义好了之后，在各个项目中，就可以引入对应的starter直接使用了。', 2, 91, NULL, 7, 1, 1, 0),
+    (92, '系统架构流程', '![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=MWE2NGZlOTlhZmFiOWU1NTRhMzFkYTUzMjA5MDhlOWVfYWYyMzM0ZDg4ZmQxOWI0NDc1M2VjNzAzMmIyNjkzZWRfSUQ6NzcxNjc2OTQxMzE5ODM1MTM3Ml8xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)
 
 **执行过程：**
 
@@ -2754,20 +2745,20 @@ mybatis\\-config\\.xml，名称可变，此文件作为mybatis的全局配置文
 
 6. Mapped Statement对sql执行输入参数进行定义，包括HashMap、基本类型、pojo，Executor通过 Mapped Statement在执行sql前将输入的java对象映射至sql中，输入参数映射就是jdbc编程中对preparedStatement设置参数；
 
-7. Mapped Statement对sql执行输出结果进行定义，包括HashMap、基本类型、pojo，Executor通过 Mapped Statement在执行sql后将输出结果映射至java对象中，输出结果映射过程相当于jdbc编程中对结果的解析处理过程。', 2, 92, NULL, 8, NULL, 1, 0),
-(93, '结果集映射', '在 MyBatis 中，结果集映射是指将查询数据库得到的结果集映射到 Java 对象的过程。MyBatis 提供了 XML 配置和注解两种方式来进行结果集映射。
+7. Mapped Statement对sql执行输出结果进行定义，包括HashMap、基本类型、pojo，Executor通过 Mapped Statement在执行sql后将输出结果映射至java对象中，输出结果映射过程相当于jdbc编程中对结果的解析处理过程。', 2, 92, NULL, 8, 1, 1, 0),
+    (93, '结果集映射', '在 MyBatis 中，结果集映射是指将查询数据库得到的结果集映射到 Java 对象的过程。MyBatis 提供了 XML 配置和注解两种方式来进行结果集映射。
 
 1）使用xml的方式；则可以使用 `resultType` 或 `resultMap` ；其中 resultType可以直接指定类名即可。而 resultMap可以映射更加复杂的映射关系；包括 一对一（可以使用 `association` ）、一对多（可以使用 `collection` ）等复杂的关联关系。
 
-2）使用注解的方式；可以使用 `@Select`、 `@Result` 配合使用。', 2, 93, NULL, 8, NULL, 1, 0),
-(94, 'mapper传参', '在 MyBatis 中，Mapper 接口中定义的方法可以接受参数来进行数据库操作。Mapper 方法可以接受多种类型的参数，包括基本数据类型、Java 对象、Map 等。
+2）使用注解的方式；可以使用 `@Select`、 `@Result` 配合使用。', 2, 93, NULL, 8, 1, 1, 0),
+    (94, 'mapper传参', '在 MyBatis 中，Mapper 接口中定义的方法可以接受参数来进行数据库操作。Mapper 方法可以接受多种类型的参数，包括基本数据类型、Java 对象、Map 等。
 
 1、在mapper接口中的方法形参前面使用 `@Param` 指定名称；然后在映射文件或者`@Select` 注解内直接使用 `#{}` 或者 `${}` 获取；
 
 2、不使用 `@Param` ；那么直接在需要使用的sql语句中，参数的名称要写成 param1，param2。。。
 
-3、如果传递的是一个对象或者map类型；那么在sql也可以直接使用对象或map的属性或key名称', 2, 94, NULL, 8, NULL, 1, 0),
-(95, 'xml常用配置', 'MyBatis 的 XML 配置文件中包含了许多常用的配置项，这些配置项可以帮助你定义映射关系、SQL 查询、参数传递等。以下是一些 MyBatis XML 配置中常用的配置：
+3、如果传递的是一个对象或者map类型；那么在sql也可以直接使用对象或map的属性或key名称', 2, 94, NULL, 8, 1, 1, 0),
+    (95, 'xml常用配置', 'MyBatis 的 XML 配置文件中包含了许多常用的配置项，这些配置项可以帮助你定义映射关系、SQL 查询、参数传递等。以下是一些 MyBatis XML 配置中常用的配置：
 
 1）**数据源配置**：配置连接数据库的信息，包括驱动类、URL、用户名和密码等。
 
@@ -2779,8 +2770,8 @@ mybatis\\-config\\.xml，名称可变，此文件作为mybatis的全局配置文
 
 5）**SQL 查询配置**：编写 SQL 查询语句，并指定参数类型、返回结果类型等。
 
-6）**参数传递配置**：定义方法参数传递方式，可以使用基本类型、Java 对象、Map 等作为参数。', 2, 95, NULL, 8, NULL, 1, 0),
-(96, '缓存机制', 'MyBatis 提供了两级缓存（Local Cache 和 Second Level Cache）来满足不同的需求。
+6）**参数传递配置**：定义方法参数传递方式，可以使用基本类型、Java 对象、Map 等作为参数。', 2, 95, NULL, 8, 1, 1, 0),
+    (96, '缓存机制', 'MyBatis 提供了两级缓存（Local Cache 和 Second Level Cache）来满足不同的需求。
 
 1、**Local Cache（本地缓存、一级缓存）**：
 
@@ -2798,8 +2789,8 @@ mybatis\\-config\\.xml，名称可变，此文件作为mybatis的全局配置文
 
 - 当开启了 Second Level Cache 后，同一个 namespace 下的查询结果会被缓存起来，其他 SqlSession 也可以共享这部分数据，从而减少数据库查询次数。
 
-- Second Level Cache 默认是关闭的，需要手动在映射文件中配置开启。', 2, 96, NULL, 8, NULL, 1, 0),
-(97, '分页插件', 'MyBatis 中常见的分页插件有： `PageHelper` 和 `MyBatis Plus` 都是用于简化分页查询操作的工具，它们能够大大简化分页查询的代码编写，并提供了丰富的分页功能。两类插件都是基于Mybatis的拦截器实现；所以需要在使用之前添加对应的拦截器。而在使用的时候：
+- Second Level Cache 默认是关闭的，需要手动在映射文件中配置开启。', 2, 96, NULL, 8, 1, 1, 0),
+    (97, '分页插件', 'MyBatis 中常见的分页插件有： `PageHelper` 和 `MyBatis Plus` 都是用于简化分页查询操作的工具，它们能够大大简化分页查询的代码编写，并提供了丰富的分页功能。两类插件都是基于Mybatis的拦截器实现；所以需要在使用之前添加对应的拦截器。而在使用的时候：
 
 - PageHelper中使用的参考： \\`
 
@@ -2811,11 +2802,11 @@ PageHelper.startPage(页号, 页大小);
 
 ```Plain Text
 IPage<User> userPage = userService.page(new Page<>(页号, 页大小));
-```', 2, 97, NULL, 8, NULL, 1, 0),
-(98, 'Mybatis-Plus常用API', 'MyBatis Plus 是在 MyBatis 的基础上进行增强的工具，提供了丰富的 API 来简化数据访问层的开发。常见的api有如下图：
+```', 2, 97, NULL, 8, 1, 1, 0),
+    (98, 'Mybatis-Plus常用API', 'MyBatis Plus 是在 MyBatis 的基础上进行增强的工具，提供了丰富的 API 来简化数据访问层的开发。常见的api有如下图：
 
-![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=YTQwMDdiZTM4MWQ3MmRmZDhhYmUzNGZjZGIwYTVhMjlfMjEwY2Q3NmEzZDRjNjBmZmU5ODQwOTY0ZWFiYTI0ODdfSUQ6NzcxNjc2OTQxMDY4Njg2NDMyN18xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)', 2, 98, NULL, 8, NULL, 1, 0),
-(99, 'Nacos服务注册流程', '![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=NjkyYWY3OGFlZTMyNTk3MWJmMTY3ZDkwYjI5Y2YzZTRfMWNhYmFmZjEyNzQ4ZmNjYjQ4YmFkMjJiNzY0M2YzMDBfSUQ6NzcxNjc2OTQxMDkyMTQ4MzI3OF8xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)
+![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=YTQwMDdiZTM4MWQ3MmRmZDhhYmUzNGZjZGIwYTVhMjlfMjEwY2Q3NmEzZDRjNjBmZmU5ODQwOTY0ZWFiYTI0ODdfSUQ6NzcxNjc2OTQxMDY4Njg2NDMyN18xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)', 2, 98, NULL, 8, 1, 1, 0),
+    (99, 'Nacos服务注册流程', '![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=NjkyYWY3OGFlZTMyNTk3MWJmMTY3ZDkwYjI5Y2YzZTRfMWNhYmFmZjEyNzQ4ZmNjYjQ4YmFkMjJiNzY0M2YzMDBfSUQ6NzcxNjc2OTQxMDkyMTQ4MzI3OF8xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)
 
 流程如下：
 
@@ -2828,17 +2819,17 @@ IPage<User> userPage = userService.page(new Page<>(页号, 页大小));
 - 调用者向该实例发起远程调用
 
 > 当服务提供者的实例宕机或者启动新实例时，调用者如何得知呢？
-> 
+>
 > - 服务提供者会定期向注册中心发送请求，报告自己的健康状态（心跳请求）
-> 
+>
 > - 当注册中心长时间收不到提供者的心跳时，会认为该实例宕机，将其从服务的实例列表中剔除
-> 
+>
 > - 当服务有新实例启动时，会发送注册服务请求，其信息会被记录在注册中心的服务实例列表
-> 
+>
 > - 当注册中心服务列表变更时，会主动通知微服务，更新本地服务列表
-> 
->', 2, 99, NULL, 9, NULL, 1, 0),
-(100, 'Nacos的分级存储模型是什么意思', '![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=ZTZlNmQ5YWE5MWIzOGVlYmJjZjRkODI5YjE5ZDM2M2NfY2E4NjhiODcxZDgwMDM0NzNmNzI5MWQyNTA4YWIxN2FfSUQ6NzcxNjc2OTQxMDc2MjQ3NjU1Nl8xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)
+>
+>', 2, 99, NULL, 9, 1, 1, 0),
+    (100, 'Nacos的分级存储模型是什么意思', '![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=ZTZlNmQ5YWE5MWIzOGVlYmJjZjRkODI5YjE5ZDM2M2NfY2E4NjhiODcxZDgwMDM0NzNmNzI5MWQyNTA4YWIxN2FfSUQ6NzcxNjc2OTQxMDc2MjQ3NjU1Nl8xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)
 
 在 Nacos 中，分级存储模型指的是对配置数据进行按照环境、集群、命名空间等维度进行分级管理和存储的机制。这种分级存储模型可以帮助开发团队更好地管理和使用配置信息，提高配置管理的灵活性和可维护性。
 
@@ -2860,8 +2851,8 @@ IPage<User> userPage = userService.page(new Page<>(页号, 页大小));
 
 Nacos 支持在命名空间、组和配置集三个维度上进行配置信息的存储和管理。通过合理地组织命名空间、组和配置集的关系，可以实现灵活的配置信息管理，并且方便不同环境和不同业务需求下的配置隔离和管理。
 
-通过 Nacos 的分级存储模型，开发团队可以更加灵活地管理和使用配置信息，支持多环境、多集群的配置管理，同时也为微服务架构下的配置管理提供了良好的支持。', 2, 100, NULL, 9, NULL, 1, 0),
-(101, 'Eureka服务注册流程', '1. **服务提供者注册**
+通过 Nacos 的分级存储模型，开发团队可以更加灵活地管理和使用配置信息，支持多环境、多集群的配置管理，同时也为微服务架构下的配置管理提供了良好的支持。', 2, 100, NULL, 9, 1, 1, 0),
+    (101, 'Eureka服务注册流程', '1. **服务提供者注册**
 
 - 服务提供者启动时，会向 Eureka 服务器发送注册请求，包括自身的实例信息（如 IP 地址、端口、服务名称等）。
 
@@ -2883,8 +2874,8 @@ Nacos 支持在命名空间、组和配置集三个维度上进行配置信息�
 
 - 当服务提供者需要下线时，会向 Eureka 服务器发送取消注册请求。
 
-- Eureka 服务器收到取消注册请求后，将该服务实例从服务注册表中移除，不再向其他服务消费者返回该实例信息。', 2, 101, NULL, 9, NULL, 1, 0),
-(102, 'Nacos与Eureka的区别', 'Eureka和Nacos的相似点有：
+- Eureka 服务器收到取消注册请求后，将该服务实例从服务注册表中移除，不再向其他服务消费者返回该实例信息。', 2, 101, NULL, 9, 1, 1, 0),
+    (102, 'Nacos与Eureka的区别', 'Eureka和Nacos的相似点有：
 
 - 都支持服务注册发现功能
 
@@ -2904,8 +2895,8 @@ Eureka和Nacos的区别有：
 
 - Eureka仅有注册中心功能，而Nacos同时支持注册中心、配置管理
 
-- Eureka和Nacos都支持集群，而且默认都是AP模式', 2, 102, NULL, 9, NULL, 1, 0),
-(103, 'OpenFeign的服务调用流程', '- 获取请求中的`serviceId`
+- Eureka和Nacos都支持集群，而且默认都是AP模式', 2, 102, NULL, 9, 1, 1, 0),
+    (103, 'OpenFeign的服务调用流程', '- 获取请求中的`serviceId`
 
 - 根据`serviceId`负载均衡，找出一个可用的服务实例
 
@@ -2913,8 +2904,8 @@ Eureka和Nacos的区别有：
 
 - 向真正的url发起请求
 
-![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=ZWFlNTIzOTNkODE0M2Y4MGY1MWM3ZGQwMTk1NzFhNzVfNGEyMDljZTkyOGFiYjA2NGI3ZGQ2ZGU2YTdmNTEzN2FfSUQ6NzcxNjc2OTQxMTAzNDYxNDcyNF8xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)', 2, 103, NULL, 9, NULL, 1, 0),
-(104, '常见的Ribbon/Spring LoadBalancer的负载均衡策略', '自SpringCloud2020版本开始，已经弃用Ribbon，改用Spring自己开源的Spring Cloud LoadBalancer了。
+![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=ZWFlNTIzOTNkODE0M2Y4MGY1MWM3ZGQwMTk1NzFhNzVfNGEyMDljZTkyOGFiYjA2NGI3ZGQ2ZGU2YTdmNTEzN2FfSUQ6NzcxNjc2OTQxMTAzNDYxNDcyNF8xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)', 2, 103, NULL, 9, 1, 1, 0),
+    (104, '常见的Ribbon/Spring LoadBalancer的负载均衡策略', '自SpringCloud2020版本开始，已经弃用Ribbon，改用Spring自己开源的Spring Cloud LoadBalancer了。
 
 #### **Ribbon 负载均衡策略：**
 
@@ -2934,8 +2925,8 @@ Spring Cloud LoadBalancer 是基于 Reactor 实现的负载均衡组件，它提
 
 2. **RandomLoadBalancer**：随机策略，随机选择一个可用的服务实例进行调用。
 
-3. **NacosLoadBalancer**：根据服务的集群名和权重来动态计算选择服务实例。', 2, 104, NULL, 9, NULL, 1, 0),
-(105, 'Hystrix和Sentinel有什么异同', 'Hystrix 和 Sentinel 都是流行的服务容错和限流组件，用于提高微服务架构的稳定性和可靠性。
+3. **NacosLoadBalancer**：根据服务的集群名和权重来动态计算选择服务实例。', 2, 104, NULL, 9, 1, 1, 0),
+    (105, 'Hystrix和Sentinel有什么异同', 'Hystrix 和 Sentinel 都是流行的服务容错和限流组件，用于提高微服务架构的稳定性和可靠性。
 
 **相同点**：
 
@@ -2947,15 +2938,15 @@ Spring Cloud LoadBalancer 是基于 Reactor 实现的负载均衡组件，它提
 
 - **实现方式**：Hystrix 主要基于线程池和信号量来实现服务隔离和容错。Sentinel 则基于"流量控制、熔断降级、系统负载保护"来实现服务保护和限流。
 
-- **功能特点**：Hystrix 主要提供服务熔断、线程隔离、超时控制等功能。', 2, 105, NULL, 9, NULL, 1, 0),
-(106, '如何利用Sentinel配置限流', '- 启动Sentinel控制台；
+- **功能特点**：Hystrix 主要提供服务熔断、线程隔离、超时控制等功能。', 2, 105, NULL, 9, 1, 1, 0),
+    (106, '如何利用Sentinel配置限流', '- 启动Sentinel控制台；
 
 - 项目中引入Sentinel依赖；
 
 - 先访问要限流的资源；
 
-- 访问Sentinel控制台，设置按照qps或者线程数等限流规则', 2, 106, NULL, 9, NULL, 1, 0),
-(107, '滑动窗口算法', '在限流中，滑动窗口算法通常用于实现基于时间的限流策略，例如限制一定时间窗口内的请求数量。
+- 访问Sentinel控制台，设置按照qps或者线程数等限流规则', 2, 106, NULL, 9, 1, 1, 0),
+    (107, '滑动窗口算法', '在限流中，滑动窗口算法通常用于实现基于时间的限流策略，例如限制一定时间窗口内的请求数量。
 
 滑动时间窗口算法中只包含1个固定跨度的窗口，但窗口是可移动动的，与时间区间无关。
 
@@ -2967,25 +2958,25 @@ Spring Cloud LoadBalancer 是基于 Reactor 实现的负载均衡组件，它提
 
 - 窗口会随着当前请求所在时间`currentTime`移动，窗口范围从`currentTime-Interval`时刻之后的第一个时区开始，到`currentTime`所在时区结束。
 
-![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=OWY4YzU3Njg3MTVmNTlkYzM3OTMwNzkwZDExMTBkZjJfMmUxMTBlZjNjMTkyZjdiNzgxMzY0YmZjYmExMTI5NmVfSUQ6NzcxNjc2OTQxMDUzNTg4NTc1M18xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)', 2, 107, NULL, 9, NULL, 1, 0),
-(108, '网关作用', '**作用**：路由与鉴权，以外有如下：
+![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=OWY4YzU3Njg3MTVmNTlkYzM3OTMwNzkwZDExMTBkZjJfMmUxMTBlZjNjMTkyZjdiNzgxMzY0YmZjYmExMTI5NmVfSUQ6NzcxNjc2OTQxMDUzNTg4NTc1M18xNzk2NzAwODg2OjE3OTY3ODcyODZfVjM)', 2, 107, NULL, 9, 1, 1, 0),
+    (108, '网关作用', '**作用**：路由与鉴权，以外有如下：
 
 > 限流：实现微服务访问流量计算，基于流量计算分析进行限流，可以定义多种限流规则。
-> 
+>
 > 缓存：数据缓存。
-> 
+>
 > 日志：日志记录。
-> 
+>
 > 监控：记录请求响应数据，api耗时分析，性能监控。
-> 
+>
 > 鉴权：权限身份认证。
-> 
+>
 > 灰度：线上灰度部署，可以减小风险。
-> 
+>
 > 路由：路由是API网关很核心的模块功能，此模块实现根据请求，锁定目标微服务并将请求进行转发。
-> 
->', 2, 108, NULL, 9, NULL, 1, 0),
-(109, '实现原理', '1. **初始化阶段**：Spring Cloud Gateway 启动时会加载配置文件中定义的路由规则，创建对应的 RouteDefinition 对象。
+>
+>', 2, 108, NULL, 9, 1, 1, 0),
+    (109, '实现原理', '1. **初始化阶段**：Spring Cloud Gateway 启动时会加载配置文件中定义的路由规则，创建对应的 RouteDefinition 对象。
 
 2. **路由匹配**：当接收到一个请求时，Gateway 会依次匹配定义的路由规则，找到符合条件的路由。
 
@@ -2995,9 +2986,9 @@ Spring Cloud LoadBalancer 是基于 Reactor 实现的负载均衡组件，它提
 
 5. **转发请求**：经过所有过滤器处理后，将请求转发给目标服务。
 
-6. **返回响应**：将目标服务的响应返回给客户端。', 2, 109, NULL, 9, NULL, 1, 0),
-(110, '路由断言类型', '在 Spring Cloud Gateway 中，断言（Predicate）用于匹配传入的 HTTP 请求，并决定是否要将请求路由到特定的目标服务。断言可以根据请求的不同属性（如路径、请求头、请求参数等）来进行条件匹配，从而实现灵活的路由规则。常见类型有如下：', 2, 110, NULL, 9, NULL, 1, 0),
-(111, '过滤器实现方式', '在 Spring Cloud Gateway 中，过滤器（Filter）用于对传入的 HTTP 请求或传出的 HTTP 响应进行处理，可以实现日志记录、请求转发、权限校验、请求修改等功能。Spring Cloud Gateway内置了许多常用的过滤器，同时也支持自定义过滤器来满足特定的业务需求。以下是一些常用的内置过滤器及其功能：
+6. **返回响应**：将目标服务的响应返回给客户端。', 2, 109, NULL, 9, 1, 1, 0),
+    (110, '路由断言类型', '在 Spring Cloud Gateway 中，断言（Predicate）用于匹配传入的 HTTP 请求，并决定是否要将请求路由到特定的目标服务。断言可以根据请求的不同属性（如路径、请求头、请求参数等）来进行条件匹配，从而实现灵活的路由规则。常见类型有如下：', 2, 110, NULL, 9, 1, 1, 0),
+    (111, '过滤器实现方式', '在 Spring Cloud Gateway 中，过滤器（Filter）用于对传入的 HTTP 请求或传出的 HTTP 响应进行处理，可以实现日志记录、请求转发、权限校验、请求修改等功能。Spring Cloud Gateway内置了许多常用的过滤器，同时也支持自定义过滤器来满足特定的业务需求。以下是一些常用的内置过滤器及其功能：
 
 1. **AddRequestHeader**：向请求头中添加指定的键值对。
 
@@ -3009,8 +3000,8 @@ Spring Cloud LoadBalancer 是基于 Reactor 实现的负载均衡组件，它提
 
 5. **SetStatus**：设置响应的状态码。
 
-6. **AddResponseHeader**：向响应头中添加指定的键值对。', 2, 111, NULL, 9, NULL, 1, 0),
-(112, '什么是正向代理', '正向代理是一种网络代理服务器的运作模式，它充当客户端与外部服务器之间的中间人，代理客户端发起的请求，并将这些请求转发给外部服务器。在正向代理的架构中，客户端无法直接访问目标服务器，而是通过正向代理服务器来代为发起连接。以下是正向代理的基本工作原理：
+6. **AddResponseHeader**：向响应头中添加指定的键值对。', 2, 111, NULL, 9, 1, 1, 0),
+    (112, '什么是正向代理', '正向代理是一种网络代理服务器的运作模式，它充当客户端与外部服务器之间的中间人，代理客户端发起的请求，并将这些请求转发给外部服务器。在正向代理的架构中，客户端无法直接访问目标服务器，而是通过正向代理服务器来代为发起连接。以下是正向代理的基本工作原理：
 
 1. **客户端发送请求**：客户端向正向代理服务器发起请求，请求中包含了要访问的目标服务器的信息。
 
@@ -3022,8 +3013,8 @@ Spring Cloud LoadBalancer 是基于 Reactor 实现的负载均衡组件，它提
 
 常见使用场景：访问受限资源、保护客户端隐私、访问跨境内容
 
-总的来说，**正向代理充当客户端的代理**，代替客户端发起连接和获取数据，为客户端提供了更多的灵活性和隐私保护。', 2, 112, NULL, 10, NULL, 1, 0),
-(113, '什么是反向代理', '反向代理（Reverse Proxy）是一种代理服务器的部署方式，它代表服务器接收客户端的请求，并将这些请求转发给内部的服务器。与正向代理不同，反向代理是对外隐藏了真实的服务器，并充当了客户端与内部服务器之间的中间人。客户端认为它们直接与反向代理通信，而不知道实际处理请求的是内部的服务器。
+总的来说，**正向代理充当客户端的代理**，代替客户端发起连接和获取数据，为客户端提供了更多的灵活性和隐私保护。', 2, 112, NULL, 10, 1, 1, 0),
+    (113, '什么是反向代理', '反向代理（Reverse Proxy）是一种代理服务器的部署方式，它代表服务器接收客户端的请求，并将这些请求转发给内部的服务器。与正向代理不同，反向代理是对外隐藏了真实的服务器，并充当了客户端与内部服务器之间的中间人。客户端认为它们直接与反向代理通信，而不知道实际处理请求的是内部的服务器。
 
 反向代理的工作流程如下：
 
@@ -3037,8 +3028,8 @@ Spring Cloud LoadBalancer 是基于 Reactor 实现的负载均衡组件，它提
 
 反向代理的主要作用包括负载均衡、安全防护、缓存加速等。通过反向代理，可以提高服务器的性能、可靠性和安全性，同时隐藏了内部服务器的实际地址，增强了系统的安全性。
 
-总的来说，**反向代理充当服务器的代理**，代替服务器处理客户端的请求和响应，为服务器提供了更好的性能和安全保护。', 2, 113, NULL, 10, NULL, 1, 0),
-(114, '什么是CDN服务', 'CDN（**内容分发网络**）是指一组分布在全球各地的服务器网络，**用于加速互联网上静态和动态内容的传输**。CDN 服务通过将内容缓存到离用户更近的服务器上，以提高用户访问这些内容的速度和性能。CDN 的基本原理是利用就近性原则，让用户能够从距离更近、网络质量更好的服务器获取所需的内容，而不必直接访问原始服务器。
+总的来说，**反向代理充当服务器的代理**，代替服务器处理客户端的请求和响应，为服务器提供了更好的性能和安全保护。', 2, 113, NULL, 10, 1, 1, 0),
+    (114, '什么是CDN服务', 'CDN（**内容分发网络**）是指一组分布在全球各地的服务器网络，**用于加速互联网上静态和动态内容的传输**。CDN 服务通过将内容缓存到离用户更近的服务器上，以提高用户访问这些内容的速度和性能。CDN 的基本原理是利用就近性原则，让用户能够从距离更近、网络质量更好的服务器获取所需的内容，而不必直接访问原始服务器。
 
 CDN 服务的主要特点包括：
 
@@ -3052,8 +3043,8 @@ CDN 服务的主要特点包括：
 
 CDN 服务通常用于加速网站的访问速度，提高用户体验，同时也可以用于视频直播、软件分发等领域。许多大型的互联网公司和网站都会使用 CDN 服务来优化其内容的传输和分发。
 
-总的来说，CDN 服务通过在全球范围内部署服务器，提高了内容的传输速度、稳定性和安全性，为用户和网站提供了更好的体验和保护。', 2, 114, NULL, 10, NULL, 1, 0),
-(115, 'Nginx的负载均衡', 'Nginx 是一个常用的高性能的 Web 服务器和反向代理服务器，它也可以用作负载均衡器。通过 Nginx 的负载均衡功能，**可以将客户端的请求分发到多台后端服务器上，从而提高系统的性能、可靠性和可扩展性**。
+总的来说，CDN 服务通过在全球范围内部署服务器，提高了内容的传输速度、稳定性和安全性，为用户和网站提供了更好的体验和保护。', 2, 114, NULL, 10, 1, 1, 0),
+    (115, 'Nginx的负载均衡', 'Nginx 是一个常用的高性能的 Web 服务器和反向代理服务器，它也可以用作负载均衡器。通过 Nginx 的负载均衡功能，**可以将客户端的请求分发到多台后端服务器上，从而提高系统的性能、可靠性和可扩展性**。
 
 Nginx 实现负载均衡的方式通常有两种：基于轮询的负载均衡和基于权重的负载均衡。
 
@@ -3061,8 +3052,8 @@ Nginx 实现负载均衡的方式通常有两种：基于轮询的负载均衡�
 
 2. **基于权重的负载均衡**：除了默认的轮询方式外，Nginx 还支持基于权重的负载均衡。通过设置不同后端服务器的权重，可以让 Nginx 按照这些权重比例来分配请求，从而实现更灵活的负载均衡策略。
 
-另外，Nginx 也支持其他负载均衡算法，如 IP 哈希、最小连接数等。这些算法可以根据具体的业务需求和场景选择合适的负载均衡策略。', 2, 115, NULL, 10, NULL, 1, 0),
-(116, 'Nginx限流怎么做', '在 Nginx 中实现限流可以通过使用 `limit_req` 模块来实现。`limit_req` 模块可以根据客户端的请求数或请求频率来对请求进行限制，以保护后端服务器免受过多的请求压力。
+另外，Nginx 也支持其他负载均衡算法，如 IP 哈希、最小连接数等。这些算法可以根据具体的业务需求和场景选择合适的负载均衡策略。', 2, 115, NULL, 10, 1, 1, 0),
+    (116, 'Nginx限流怎么做', '在 Nginx 中实现限流可以通过使用 `limit_req` 模块来实现。`limit_req` 模块可以根据客户端的请求数或请求频率来对请求进行限制，以保护后端服务器免受过多的请求压力。
 
 以下是一种使用 `limit_req` 模块进行限流的配置示例：
 
@@ -3083,8 +3074,8 @@ http {
 
 接下来，在 `location` 配置块中，我们使用 `limit_req` 指令来应用限流策略。`zone=limit` 将限制区域设置为之前定义的 `limit`，`burst=20` 表示在达到限流阈值之后，允许的最大突发请求数为 20。`nodelay` 选项表示不延迟请求，即超过限流阈值的请求将被立即返回 503 错误。
 
-通过以上配置，Nginx 将会对每个客户端 IP 地址在指定的时间窗口内进行请求计数，并根据设置的限流速率进行限制。如果某个客户端的请求数超过了限制，后续的请求将被暂时拒绝或延迟返回，直到请求速率降低到限定的阈值以下。', 2, 116, NULL, 10, NULL, 1, 0),
-(117, 'CAP定理', '分布式系统有三个指标：
+通过以上配置，Nginx 将会对每个客户端 IP 地址在指定的时间窗口内进行请求计数，并根据设置的限流速率进行限制。如果某个客户端的请求数超过了限制，后续的请求将被暂时拒绝或延迟返回，直到请求速率降低到限定的阈值以下。', 2, 116, NULL, 10, 1, 1, 0),
+    (117, 'CAP定理', '分布式系统有三个指标：
 
 - **C**onsistency（一致性）
 
@@ -3092,8 +3083,8 @@ http {
 
 - **P**artition tolerance （分区容错性）
 
-它们的第一个字母分别是 `C`、`A`、`P`。Eric Brewer认为任何分布式系统架构方案都不可能同时满足这3个目标，这个结论就叫做 CAP 定理。', 2, 117, NULL, 10, NULL, 1, 0),
-(118, 'BASE理论', '既然分布式系统要遵循CAP定理，那么问题来了，我到底是该牺牲一致性还是可用性呢？如果牺牲了一致性，出现数据不一致该怎么处理？
+它们的第一个字母分别是 `C`、`A`、`P`。Eric Brewer认为任何分布式系统架构方案都不可能同时满足这3个目标，这个结论就叫做 CAP 定理。', 2, 117, NULL, 10, 1, 1, 0),
+    (118, 'BASE理论', '既然分布式系统要遵循CAP定理，那么问题来了，我到底是该牺牲一致性还是可用性呢？如果牺牲了一致性，出现数据不一致该怎么处理？
 
 人们在总结系统设计经验时，最终得到了一些心得：
 
@@ -3103,8 +3094,8 @@ http {
 
 - **Ev**entually Consistent**（**最终一致性**）**：虽然无法保证强一致性，但是在软状态结束后，最终达到数据一致。
 
-以上就是BASE理论。', 2, 118, NULL, 10, NULL, 1, 0),
-(119, '二阶段提交', '在分布式系统中，二阶段提交（Two\\-Phase Commit，简称 2PC）是一种经典的协议，用于保证多个参与方在分布式事务中的一致性。
+以上就是BASE理论。', 2, 118, NULL, 10, 1, 1, 0),
+    (119, '二阶段提交', '在分布式系统中，二阶段提交（Two\\-Phase Commit，简称 2PC）是一种经典的协议，用于保证多个参与方在分布式事务中的一致性。
 
 2PC 协议由两个阶段组成：
 
@@ -3116,8 +3107,8 @@ http {
 
     - 如果所有参与方的准备请求都成功，并且没有发生错误，协调者则发送提交请求给所有参与方。参与方接收到提交请求后，将正式提交事务，并释放相关资源。
 
-如果在任何一个参与方的准备阶段出现错误、超时或者拒绝提交的情况，协调者将发送回滚请求给所有参与方，要求它们撤销之前的操作并回滚事务。', 2, 119, NULL, 10, NULL, 1, 0),
-(120, 'SEATA模式', 'Seata 是一个开源的分布式事务解决方案，它提供了多种模式来支持不同场景下的分布式事务处理。主要的 Seata 分布式事务模式包括 AT 模式（TCC 模式）、TCC 模式、SAGA 模式和XA 模式。
+如果在任何一个参与方的准备阶段出现错误、超时或者拒绝提交的情况，协调者将发送回滚请求给所有参与方，要求它们撤销之前的操作并回滚事务。', 2, 119, NULL, 10, 1, 1, 0),
+    (120, 'SEATA模式', 'Seata 是一个开源的分布式事务解决方案，它提供了多种模式来支持不同场景下的分布式事务处理。主要的 Seata 分布式事务模式包括 AT 模式（TCC 模式）、TCC 模式、SAGA 模式和XA 模式。
 
 1. **AT 模式（TCC 模式）**：
 
@@ -3133,30 +3124,30 @@ http {
 
 4. **XA 模式**：
 
-    - XA 模式是传统的两阶段提交协议，通过 XA 接口来协调多个数据库事务。Seata 通过支持 XA 模式来实现分布式事务的一致性。', 2, 120, NULL, 10, NULL, 1, 0),
-(121, 'Seata是强一致性事务吗', '一般使用的是SEATA的AT模式；而AT模式是每个分支事务独立提交事务；所以是非强一致性事务。', 2, 121, NULL, 10, NULL, 1, 0),
-(122, '柔性事务与刚性事务的区别', '**柔性事务**满足**BASE**理论（基本可用，最终一致）
+    - XA 模式是传统的两阶段提交协议，通过 XA 接口来协调多个数据库事务。Seata 通过支持 XA 模式来实现分布式事务的一致性。', 2, 120, NULL, 10, 1, 1, 0),
+    (121, 'Seata是强一致性事务吗', '一般使用的是SEATA的AT模式；而AT模式是每个分支事务独立提交事务；所以是非强一致性事务。', 2, 121, NULL, 10, 1, 1, 0),
+    (122, '柔性事务与刚性事务的区别', '**柔性事务**满足**BASE**理论（基本可用，最终一致）
 
 > Basically Available基本可用
-> 
+>
 > Soft\\-state  软状态/柔性事务
-> 
+>
 > Eventual Consistency 最终一致性
-> 
-> 
+>
+>
 
 **刚性事务**满足**ACID**理论
 
 > Atomic\\(原子性\\):要么都成功，要么都失败
-> 
+>
 > Consistent\\(一致性\\):数据应该不被破坏
-> 
+>
 > Isolate\\(隔离性\\):用户间操作不相混淆
-> 
-> Durable\\(持久性\\):永久保存 
-> 
->', 2, 122, NULL, 10, NULL, 1, 0),
-(123, '什么场景下要使用分布式锁', '分布式锁在以下场景中非常有用：
+>
+> Durable\\(持久性\\):永久保存
+>
+>', 2, 122, NULL, 10, 1, 1, 0),
+    (123, '什么场景下要使用分布式锁', '分布式锁在以下场景中非常有用：
 
 1. **共享资源的互斥访问**：
 
@@ -3178,8 +3169,8 @@ http {
 
     - 在分布式任务调度中，可以使用分布式锁来协调任务的执行顺序和避免重复执行。只有获取到锁的节点才能执行任务，其他节点需要等待或者跳过。
 
-更常见的场景是：防止`超卖` 问题', 2, 123, NULL, 10, NULL, 1, 0),
-(124, '分布式锁的实现方案有哪些', '1. **基于数据库的分布式锁**：
+更常见的场景是：防止`超卖` 问题', 2, 123, NULL, 10, 1, 1, 0),
+    (124, '分布式锁的实现方案有哪些', '1. **基于数据库的分布式锁**：
 
     - 可以利用数据库的唯一性约束或者悲观锁来实现分布式锁。通过在数据库中创建一个表或者记录，利用事务的特性来确保锁的唯一性。
 
@@ -3189,11 +3180,11 @@ http {
 
 3. **基于 ZooKeeper 的分布式锁**：
 
-    - 利用 ZooKeeper 的临时顺序节点和 Watch 机制来实现分布式锁。通过创建临时顺序节点来竞争锁，同时利用 Watch 机制监听节点变化来实现分布式锁的释放和获取。', 2, 124, NULL, 10, NULL, 1, 0),
-(125, '如何选择分布式锁方案', '1、redisson：可以使用在并发高，性能要求高的场景；
+    - 利用 ZooKeeper 的临时顺序节点和 Watch 机制来实现分布式锁。通过创建临时顺序节点来竞争锁，同时利用 Watch 机制监听节点变化来实现分布式锁的释放和获取。', 2, 124, NULL, 10, 1, 1, 0),
+    (125, '如何选择分布式锁方案', '1、redisson：可以使用在并发高，性能要求高的场景；
 
-2、zookeeper：采用cp模式保证高可靠性，对于更高要求绝对可靠的场景；', 2, 125, NULL, 10, NULL, 1, 0),
-(126, 'redisson分布式锁如何应用', '在 Redisson 中使用分布式锁通常包括以下步骤：
+2、zookeeper：采用cp模式保证高可靠性，对于更高要求绝对可靠的场景；', 2, 125, NULL, 10, 1, 1, 0),
+    (126, 'redisson分布式锁如何应用', '在 Redisson 中使用分布式锁通常包括以下步骤：
 
 - 创建 Redisson 客户端连接到 Redis 服务器。
 
@@ -3223,27 +3214,27 @@ try {
     // 释放锁
     lock.unlock();
 }
-```', 2, 126, NULL, 10, NULL, 1, 0),
-(127, '如何实现分布式锁的可重入', '可重入锁意思：是对于同一线程可以多次获取锁；那不同线程之间同一把锁不能重复获取怎么保证线程可重入获取锁呢?
+```', 2, 126, NULL, 10, 1, 1, 0),
+    (127, '如何实现分布式锁的可重入', '可重入锁意思：是对于同一线程可以多次获取锁；那不同线程之间同一把锁不能重复获取怎么保证线程可重入获取锁呢?
 
 解决：我们可以通过维护当前持有锁的计数来实现可重入功能。
 
 - 加锁的时候，因为保存了锁的线程标识，后续再次获取锁，先看是否是同一个线程，如果是的话只对锁计数进行递增
 
-- 解锁时，对锁计数进行递减，同时刷新锁的过期时间。如果计数为 0，最终才释放锁', 2, 127, NULL, 10, NULL, 1, 0),
-(128, '如何提升分布式锁性能', '1、锁定的代码块尽量的少，和尽早的释放锁；
+- 解锁时，对锁计数进行递减，同时刷新锁的过期时间。如果计数为 0，最终才释放锁', 2, 127, NULL, 10, 1, 1, 0),
+    (128, '如何提升分布式锁性能', '1、锁定的代码块尽量的少，和尽早的释放锁；
 
 2、redis集群有助于redis的处理效率；
 
 3、库存数据不一定使用分布式锁，而是可将库存放入redis中，然后递减方式来实现扣减；
 
-4、复杂一点的实现也可以采用：分段分布式锁，将库存分成好几个数据，然后锁这几个数据，也能提高性能', 2, 128, NULL, 10, NULL, 1, 0),
-(129, 'Redis挂了数据如何处理', '1、redis有集群，不会轻易不可用；若某个主节点挂了则通过sentinel哨兵自动用从节点替换为主节点；
+4、复杂一点的实现也可以采用：分段分布式锁，将库存分成好几个数据，然后锁这几个数据，也能提高性能', 2, 128, NULL, 10, 1, 1, 0),
+    (129, 'Redis挂了数据如何处理', '1、redis有集群，不会轻易不可用；若某个主节点挂了则通过sentinel哨兵自动用从节点替换为主节点；
 
 2、若redis真不可使用；可以支持查询数据库，业务还是一样可执行；然后再修复redis；
 
-3、如果要完整的思考在redis挂掉的情况下，微服务需要高效稳定运行，那么可以在每台微服务中都设置本地缓存（hashMap、memcache、caffeineCache都可以）', 2, 129, NULL, 10, NULL, 1, 0),
-(130, 'redis常见数据类型', 'Redis 是一种基于内存的键值存储数据库，支持多种数据类型，每种数据类型都有其特定的用途和适用场景。以下是 Redis 中常见的数据类型：
+3、如果要完整的思考在redis挂掉的情况下，微服务需要高效稳定运行，那么可以在每台微服务中都设置本地缓存（hashMap、memcache、caffeineCache都可以）', 2, 129, NULL, 10, 1, 1, 0),
+    (130, 'redis常见数据类型', 'Redis 是一种基于内存的键值存储数据库，支持多种数据类型，每种数据类型都有其特定的用途和适用场景。以下是 Redis 中常见的数据类型：
 
 1. **字符串（String）**：
 
@@ -3263,15 +3254,15 @@ try {
 
 5. **有序集合（Sorted Set）**：
 
-    - 类似集合，但每个元素都关联一个分数（score），可以按照分数排序。适合实现排行榜、范围查找等功能。常用命令包括 ZADD、ZRANGE、ZREVRANK 等。', 2, 130, NULL, 10, NULL, 1, 0),
-(131, '项目中缓存的数据类型', '缓存在redis中的数据类型有：
+    - 类似集合，但每个元素都关联一个分数（score），可以按照分数排序。适合实现排行榜、范围查找等功能。常用命令包括 ZADD、ZRANGE、ZREVRANK 等。', 2, 130, NULL, 10, 1, 1, 0),
+    (131, '项目中缓存的数据类型', '缓存在redis中的数据类型有：
 
 - 字符类型的常规缓存内容（验证码）
 
 - 列表类型的有首页广告列表
 
-- 集合类型的热门商品', 2, 131, NULL, 10, NULL, 1, 0),
-(132, 'redis主从集群与分片集群的区别', '1. **主从集群（Master\\-Slave Replication）**：
+- 集合类型的热门商品', 2, 131, NULL, 10, 1, 1, 0),
+    (132, 'redis主从集群与分片集群的区别', '1. **主从集群（Master\\-Slave Replication）**：
 
     - 主从集群是通过主节点（Master）和若干个从节点（Slave）组成的集群。主节点负责处理写操作和广播读操作给所有从节点，从节点负责处理读操作并复制主节点的数据。
 
@@ -3283,8 +3274,8 @@ try {
 
     - 分片集群的优点是能够横向扩展，提高了整体的读写性能和存储容量；同时也能提高系统的可用性和容错能力。
 
-总的来说，主从集群适合简单场景下的读写分离和故障恢复，而分片集群适合需要大规模扩展和高性能的场景。', 2, 132, NULL, 10, NULL, 1, 0),
-(133, 'redis持久化策略', 'Redis 中常用的两种持久化策略：
+总的来说，主从集群适合简单场景下的读写分离和故障恢复，而分片集群适合需要大规模扩展和高性能的场景。', 2, 132, NULL, 10, 1, 1, 0),
+    (133, 'redis持久化策略', 'Redis 中常用的两种持久化策略：
 
 1. **RDB（Redis DataBase）**：
 
@@ -3302,8 +3293,8 @@ try {
 
     - AOF 的缺点是相对于 RDB，AOF 文件通常会比较大，可能会增加磁盘的占用；另外，AOF 文件的恢复速度可能会比 RDB 恢复慢一些。
 
-除了单独使用 RDB 或 AOF 外，Redis 还支持同时使用 RDB 和 AOF 两种持久化方式，以提供更好的数据持久性和灾难恢复能力。此外，Redis 也支持实时数据同步（Replication）来提高数据的可用性和容错能力。', 2, 133, NULL, 10, NULL, 1, 0),
-(134, 'redis内存淘汰策略', 'Redis支持8种不同的内存淘汰策略：
+除了单独使用 RDB 或 AOF 外，Redis 还支持同时使用 RDB 和 AOF 两种持久化方式，以提供更好的数据持久性和灾难恢复能力。此外，Redis 也支持实时数据同步（Replication）来提高数据的可用性和容错能力。', 2, 133, NULL, 10, 1, 1, 0),
+    (134, 'redis内存淘汰策略', 'Redis支持8种不同的内存淘汰策略：
 
 - `noeviction`： 不淘汰任何key，但是内存满时不允许写入新数据，默认就是这种策略。
 
@@ -3325,8 +3316,8 @@ try {
 
 - **LRU**（**`L`**`east`**`R`**`ecently`**`U`**`sed`），最近最久未使用。用当前时间减去最后一次访问时间，这个值越大则淘汰优先级越高。
 
-- **LFU**（**`L`**`east`**`F`**`requently`**`U`**`sed`），最少频率使用。会统计每个key的访问频率，值越小淘汰优先级越高。', 2, 134, NULL, 10, NULL, 1, 0),
-(135, 'redis数据删除', 'Redis的过期KEY删除策略有两种：
+- **LFU**（**`L`**`east`**`F`**`requently`**`U`**`sed`），最少频率使用。会统计每个key的访问频率，值越小淘汰优先级越高。', 2, 134, NULL, 10, 1, 1, 0),
+    (135, 'redis数据删除', 'Redis的过期KEY删除策略有两种：
 
 - 惰性删除
 
@@ -3334,18 +3325,18 @@ try {
 
 **惰性删除**，顾明思议就是过期后不会立刻删除。Redis会在每次访问KEY的时候判断当前KEY有没有设置过期时间，如果有，过期时间是否已经到期。
 
-**周期删除**：顾明思议是通过一个定时任务，周期性的抽样部分过期的key，然后执行删除。', 2, 135, NULL, 10, NULL, 1, 0),
-(136, 'redis是单线程吗', 'Redis 4\\.0 以前是完全单线程；
+**周期删除**：顾明思议是通过一个定时任务，周期性的抽样部分过期的key，然后执行删除。', 2, 135, NULL, 10, 1, 1, 0),
+    (136, 'redis是单线程吗', 'Redis 4\\.0 以前是完全单线程；
 
 Redis从4\\.0开始，也有后台线程在工作，处理一些较为缓慢的操作，例如无用连接的释放、大 key 的删除等；
 
-Redis 6\\.0引入多线程IO，只是用来处理网络数据的读写和协议的解析，而执行命令依旧是单线程，所以不需要去考虑set/get、事务、lua等的并发问题', 2, 136, NULL, 10, NULL, 1, 0),
-(137, '为什么单线程快', '- 纯内存操作，避免大量访问数据库，减少直接读取磁盘数据，redis将数据储存在内存里面，读写数据的时候都不会受到硬盘 I/O 速度的限制，所以速度快\\.
+Redis 6\\.0引入多线程IO，只是用来处理网络数据的读写和协议的解析，而执行命令依旧是单线程，所以不需要去考虑set/get、事务、lua等的并发问题', 2, 136, NULL, 10, 1, 1, 0),
+    (137, '为什么单线程快', '- 纯内存操作，避免大量访问数据库，减少直接读取磁盘数据，redis将数据储存在内存里面，读写数据的时候都不会受到硬盘 I/O 速度的限制，所以速度快\\.
 
 - 单线程操作，避免了不必要的上下文切换和竞争条件，也不存在多进程或者多线程导致的切换而消耗CPU，不用去考虑各种锁的问题，不存在加锁释放锁操作，没有因为可能出现死锁而导致的性能消耗\\.
 
-- 采用了非阻塞I/O 多路复用机制\\.', 2, 137, NULL, 10, NULL, 1, 0),
-(138, 'redis红锁', '**问题**：
+- 采用了非阻塞I/O 多路复用机制\\.', 2, 137, NULL, 10, 1, 1, 0),
+    (138, 'redis红锁', '**问题**：
 
 在redis集群中；如果请求一个分布式锁成功；但slave还没有复制同步这个锁，master宕机了；再次去加锁的时候会从继任了master的原slave上申请加锁，也会成功。导致同一个锁被获取了不止一次。
 
@@ -3355,14 +3346,14 @@ Redis 6\\.0引入多线程IO，只是用来处理网络数据的读写和协议�
 
 Redisson实现了红锁；但是它对每个加锁的实现，不能保证每个锁落在不同的master上。不建议使用
 
-直接使用Redisson的普通锁即可。', 2, 138, NULL, 10, NULL, 1, 0),
-(139, '为什么要使用MQ', '1、分布式系统下可以实现异步处理业务，**削峰填谷**的功能；
+直接使用Redisson的普通锁即可。', 2, 138, NULL, 10, 1, 1, 0),
+    (139, '为什么要使用MQ', '1、分布式系统下可以实现异步处理业务，**削峰填谷**的功能；
 
-2、实现消费者和生产者之间的解耦；——**系统解耦**', 2, 139, NULL, 10, NULL, 1, 0),
-(140, 'MQ应用场景', '应用场景1：当后台系统对数据进行添加、删除、修改后，将会发送一个消息，接收到此消息的微服务可执行对应业务。如：更新ElasticSearch的数据，更新动态，支付状态检查
+2、实现消费者和生产者之间的解耦；——**系统解耦**', 2, 139, NULL, 10, 1, 1, 0),
+    (140, 'MQ应用场景', '应用场景1：当后台系统对数据进行添加、删除、修改后，将会发送一个消息，接收到此消息的微服务可执行对应业务。如：更新ElasticSearch的数据，更新动态，支付状态检查
 
-应用场景2：用户登录、注册时，向用户发送短信验证码。', 2, 140, NULL, 10, NULL, 1, 0),
-(141, 'MQ如何保障发送消息可靠', '**简易快速容易实现的做法**：
+应用场景2：用户登录、注册时，向用户发送短信验证码。', 2, 140, NULL, 10, 1, 1, 0),
+    (141, 'MQ如何保障发送消息可靠', '**简易快速容易实现的做法**：
 
 1、开启生产者重试机制；
 
@@ -3382,8 +3373,8 @@ Redisson实现了红锁；但是它对每个加锁的实现，不能保证每个
 
 \\-\\- true:  消息发送成功，修改消息发送状态为: 已发送。
 
-\\-\\- false: 消息发送失败。定时任务重发', 2, 141, NULL, 10, NULL, 1, 0),
-(142, 'MQ如何保障消费消息可靠', '**比较现实和常见的做法**：
+\\-\\- false: 消息发送失败。定时任务重发', 2, 141, NULL, 10, 1, 1, 0),
+    (142, 'MQ如何保障消费消息可靠', '**比较现实和常见的做法**：
 
 1、消费者确认机制
 
@@ -3397,8 +3388,8 @@ Redisson实现了红锁；但是它对每个加锁的实现，不能保证每个
 
 1. 接收到消息后，直接存入数据库（消息幂等的处理）。
 
-2. 定时任务定时扫描数据库未处理消息。', 2, 142, NULL, 10, NULL, 1, 0),
-(143, 'MQ死信队列（延迟队列）', '当一个队列中的消息满足下列情况之一时，可以成为死信（dead letter）：
+2. 定时任务定时扫描数据库未处理消息。', 2, 142, NULL, 10, 1, 1, 0),
+    (143, 'MQ死信队列（延迟队列）', '当一个队列中的消息满足下列情况之一时，可以成为死信（dead letter）：
 
 - 消费者使用`basic.reject`或 `basic.nack`声明消费失败，并且消息的`requeue`参数设置为false
 
@@ -3408,9 +3399,9 @@ Redisson实现了红锁；但是它对每个加锁的实现，不能保证每个
 
 如果一个队列中的消息已经成为死信，并且这个队列通过**`dead-letter-exchange`**属性指定了一个交换机，那么队列中的死信就会投递到这个交换机中，而这个交换机就称为**死信交换机**（Dead Letter Exchange）。而此时加入有队列与死信交换机绑定，则最终死信就会被投递到这个队列中；这个队列称为 `死信队列`。
 
-一般情况；都是对一个消息设置过期时间，然后再到时间之后接收消息，达到延迟处理的效果；这样的死信队列也被称为延迟队列。', 2, 143, NULL, 10, NULL, 1, 0),
-(144, '如何防止消息重复消费', '利用去重表来解决，每次接收到消息之后，先从去重表查询该消息是否已经消费，如果已经消费就不处理本来的业务，否则处理本来的业务并且往去重表添加一行消息去重记录。', 2, 144, NULL, 10, NULL, 1, 0),
-(145, '如何解决消息解压问题', '1. 消息过多，消费者消费速度太慢。
+一般情况；都是对一个消息设置过期时间，然后再到时间之后接收消息，达到延迟处理的效果；这样的死信队列也被称为延迟队列。', 2, 143, NULL, 10, 1, 1, 0),
+    (144, '如何防止消息重复消费', '利用去重表来解决，每次接收到消息之后，先从去重表查询该消息是否已经消费，如果已经消费就不处理本来的业务，否则处理本来的业务并且往去重表添加一行消息去重记录。', 2, 144, NULL, 10, 1, 1, 0),
+    (145, '如何解决消息解压问题', '1. 消息过多，消费者消费速度太慢。
 
 - 多个消费者并发消费
 
@@ -3420,12 +3411,12 @@ Redisson实现了红锁；但是它对每个加锁的实现，不能保证每个
 
 - 设置队列中存储消息的界限\\(Lim\\) limit
 
-- 
+-
 
 2. 消费者消费失败，消息还在业务队列中。
 
-- 再重试一次，如果还不行，扔到死信队列，避免队列阻塞。', 2, 145, NULL, 10, NULL, 1, 0),
-(146, 'RabbitMQ的消息模式', '模式有常见的五种：
+- 再重试一次，如果还不行，扔到死信队列，避免队列阻塞。', 2, 145, NULL, 10, 1, 1, 0),
+    (146, 'RabbitMQ的消息模式', '模式有常见的五种：
 
 - 简单队列模式：一个生产者，一个消费者，一个消息被一个消费者接收；
 
@@ -3437,11 +3428,11 @@ Redisson实现了红锁；但是它对每个加锁的实现，不能保证每个
 
     - Direct 定向模式：每个绑定到交换机的队列，还有一个路由key；发送的key与绑定同类key的队列才能接收到消息
 
-    - Topic 主题模式：每个绑定到交换机的队列，还有一个路由key；发送的key与绑定同类key的队列才能接收到消息；这个key可以使用通配符；\\*表示一个字符，\\#表示多个', 2, 146, NULL, 10, NULL, 1, 0),
-(147, '正向索引', '**正向索引**：以文档的ID为关键字，表中记录文档中每个字的位置信息，查找时扫描表中每个文档中字的信息直到找出所有包含查询关键字的文档
+    - Topic 主题模式：每个绑定到交换机的队列，还有一个路由key；发送的key与绑定同类key的队列才能接收到消息；这个key可以使用通配符；\\*表示一个字符，\\#表示多个', 2, 146, NULL, 10, 1, 1, 0),
+    (147, '正向索引', '**正向索引**：以文档的ID为关键字，表中记录文档中每个字的位置信息，查找时扫描表中每个文档中字的信息直到找出所有包含查询关键字的文档
 
-**正向索引**是最传统的，根据id索引的方式。但根据词条查询时，必须先逐条获取每个文档，然后判断文档中是否包含所需要的词条，是**根据文档找词条的过程**。', 2, 147, NULL, 10, NULL, 1, 0),
-(148, '倒排索引', '**创建倒排索引**是对正向索引的一种特殊处理和应用，流程如下：
+**正向索引**是最传统的，根据id索引的方式。但根据词条查询时，必须先逐条获取每个文档，然后判断文档中是否包含所需要的词条，是**根据文档找词条的过程**。', 2, 147, NULL, 10, 1, 1, 0),
+    (148, '倒排索引', '**创建倒排索引**是对正向索引的一种特殊处理和应用，流程如下：
 
 - 将每一个文档的数据利用**分词算法**根据语义拆分，得到一个个词条
 
@@ -3449,8 +3440,8 @@ Redisson实现了红锁；但是它对每个加锁的实现，不能保证每个
 
 - 因为词条唯一性，可以给词条创建**正向**索引
 
-**倒排索引**，是先找到用户要搜索的词条，根据词条得到保护词条的文档的id，然后根据id获取文档。是**根据词条找文档的过程**。', 2, 148, NULL, 10, NULL, 1, 0),
-(149, 'es索引文档过程', 'Elasticsearch 中索引文档的一般过程：
+**倒排索引**，是先找到用户要搜索的词条，根据词条得到保护词条的文档的id，然后根据id获取文档。是**根据词条找文档的过程**。', 2, 148, NULL, 10, 1, 1, 0),
+    (149, 'es索引文档过程', 'Elasticsearch 中索引文档的一般过程：
 
 1. 创建索引（Index）：在 Elasticsearch 中，首先需要为文档指定一个索引，索引是文档的逻辑容器，类似于关系型数据库中的数据库。可以通过 REST API 或者编程客户端创建索引。
 
@@ -3458,53 +3449,53 @@ Redisson实现了红锁；但是它对每个加锁的实现，不能保证每个
 
 3. 索引文档（Indexing）：一旦索引和映射准备就绪，就可以开始索引文档了。文档是 Elasticsearch 存储、索引和搜索的基本单位，通常以 JSON 格式表示。将文档发送到 Elasticsearch 的特定索引中，Elasticsearch 将文档解析、索引并存储。
 
-4. 文档存储：Elasticsearch 将文档存储在倒排索引中，以便快速地进行全文搜索。文档被分割成多个字段，并根据字段类型进行索引化处理。如果是要索引且需要分词的，则先利用分词器进行分词，过滤，然后再形成倒排索引。', 2, 149, NULL, 10, NULL, 1, 0),
-(150, 'es搜索步骤', '1. 创建搜索请求对象，指定索引库名
+4. 文档存储：Elasticsearch 将文档存储在倒排索引中，以便快速地进行全文搜索。文档被分割成多个字段，并根据字段类型进行索引化处理。如果是要索引且需要分词的，则先利用分词器进行分词，过滤，然后再形成倒排索引。', 2, 149, NULL, 10, 1, 1, 0),
+    (150, 'es搜索步骤', '1. 创建搜索请求对象，指定索引库名
 
 2. 设置搜索请求对象参数；搜索类型（范围、词条、搜索关键字分词搜索等）、分页、排序、高亮、聚合等；
 
 3. 执行请求；
 
-4. 解析响应结果', 2, 150, NULL, 10, NULL, 1, 0),
-(151, 'es相对mysql的特点是什么', 'MySQL更擅长的是事务类型的操作，存储结构化数据；
+4. 解析响应结果', 2, 150, NULL, 10, 1, 1, 0),
+    (151, 'es相对mysql的特点是什么', 'MySQL更擅长的是事务类型的操作，存储结构化数据；
 
-ES更擅长的是海量数据的搜索，分析和计算，不支持事务；存储非结构化数据；', 2, 151, NULL, 10, NULL, 1, 0),
-(152, 'es集群情况', 'ES集群架构6个节点，索引：3分片；ES调优：在设计映射阶段针对数据搜索情况合理设置数据类型，尽可能多的设置keyword类型域；根据需要设置不同域的索引、查询分词器；查询时尽可能少使用模糊和相似查询。
+ES更擅长的是海量数据的搜索，分析和计算，不支持事务；存储非结构化数据；', 2, 151, NULL, 10, 1, 1, 0),
+    (152, 'es集群情况', 'ES集群架构6个节点，索引：3分片；ES调优：在设计映射阶段针对数据搜索情况合理设置数据类型，尽可能多的设置keyword类型域；根据需要设置不同域的索引、查询分词器；查询时尽可能少使用模糊和相似查询。
 
-如果数据量增长迅速，数据过大如何解决？可以重新创建索引（指定更多的集群节点和分片），然后将原数据导入再次导入。（注意：es在创建索引后不能直接扩容）', 2, 152, NULL, 10, NULL, 1, 0),
-(153, 'es采用什么数据结构', '由索引、类型、文档、字段构成。
+如果数据量增长迅速，数据过大如何解决？可以重新创建索引（指定更多的集群节点和分片），然后将原数据导入再次导入。（注意：es在创建索引后不能直接扩容）', 2, 152, NULL, 10, 1, 1, 0),
+    (153, 'es采用什么数据结构', '由索引、类型、文档、字段构成。
 
 > 1. index索引
-> 
+>
 > 数据属于哪个索引？不同的数据用不同的索引来区分。
-> 
+>
 > 比如 当前有两个索引：
-> 
+>
 > Account ： 这个索引是用来存放账户数据的
-> 
+>
 > Book：这个索引是用来存放书本数据的。
-> 
+>
 > 2. type类型
-> 
+>
 > 指明数据的类型，一个索引里可以有多个类型
-> 
+>
 > 比如Account类型有：访客、普通用户、管理员
-> 
+>
 > 比如Book类型有：小说、写真、教材
-> 
+>
 > 3. document文档
-> 
+>
 > 描述的是具体的一条数据记录，一个类型里可以有多个文档。
-> 
+>
 > 4. field字段
-> 
+>
 > 描述具体记录中的某个字段，一条文档记录中可以有多个字段。
-> 
->', 2, 153, NULL, 10, NULL, 1, 0),
-(154, 'docker与虚拟机的区别', '1. 虚拟机（Virtual Machine）：虚拟机是利用虚拟化技术在物理硬件上创建一个或多个完整的虚拟计算机。每个虚拟机都包含自己的操作系统、应用程序和资源，运行在宿主机的虚拟化软件（如 VMware、VirtualBox 等）上。
+>
+>', 2, 153, NULL, 10, 1, 1, 0),
+    (154, 'docker与虚拟机的区别', '1. 虚拟机（Virtual Machine）：虚拟机是利用虚拟化技术在物理硬件上创建一个或多个完整的虚拟计算机。每个虚拟机都包含自己的操作系统、应用程序和资源，运行在宿主机的虚拟化软件（如 VMware、VirtualBox 等）上。
 
-2. Docker：Docker 是一种容器化平台，通过使用容器技术将应用程序及其依赖项打包在一个称为容器的单元中。Docker 容器与宿主机共享操作系统内核，但相互隔离，可以在同一宿主机上运行多个容器。', 2, 154, NULL, 10, NULL, 1, 0),
-(155, '常用命令', '1. `docker run`：运行一个新的容器。
+2. Docker：Docker 是一种容器化平台，通过使用容器技术将应用程序及其依赖项打包在一个称为容器的单元中。Docker 容器与宿主机共享操作系统内核，但相互隔离，可以在同一宿主机上运行多个容器。', 2, 154, NULL, 10, 1, 1, 0),
+    (155, '常用命令', '1. `docker run`：运行一个新的容器。
 
     - 例如：`docker run -it --name mycontainer ubuntu:latest /bin/bash`，这将在名为 "mycontainer" 的容器中运行最新版本的 Ubuntu 镜像，并启动一个交互式的 bash shell。
 
@@ -3534,9 +3525,9 @@ ES更擅长的是海量数据的搜索，分析和计算，不支持事务；存
 
 8. `docker rm`：删除一个或多个容器。
 
-    - 例如：`docker rm mycontainer`，这将删除名为 "mycontainer" 的容器。', 2, 155, NULL, 10, NULL, 1, 0),
-(156, 'docker的数据卷', 'Docker 的数据卷（Volume）是一种持久化存储数据的机制，可以在容器之间共享数据或者将数据持久化到宿主机上。使用数据卷可以解决容器中数据持久化和共享的问题，同时也提供了更好的数据管理和备份能力。', 2, 156, NULL, 10, NULL, 1, 0),
-(157, 'docker的默认网络模式有哪些', 'Docker 中常见的默认网络模式：
+    - 例如：`docker rm mycontainer`，这将删除名为 "mycontainer" 的容器。', 2, 155, NULL, 10, 1, 1, 0),
+    (156, 'docker的数据卷', 'Docker 的数据卷（Volume）是一种持久化存储数据的机制，可以在容器之间共享数据或者将数据持久化到宿主机上。使用数据卷可以解决容器中数据持久化和共享的问题，同时也提供了更好的数据管理和备份能力。', 2, 156, NULL, 10, 1, 1, 0),
+    (157, 'docker的默认网络模式有哪些', 'Docker 中常见的默认网络模式：
 
 1. **bridge 模式**：
 
@@ -3548,21 +3539,21 @@ ES更擅长的是海量数据的搜索，分析和计算，不支持事务；存
 
 3. **none 模式**：
 
-    - 在这种模式下，容器拥有自己的网络栈，但是不进行任何配置。这意味着容器无法直接访问外部网络，也无法被外部网络访问。这种模式通常用于一些特殊的网络场景，如只需要本地通信的容器。', 2, 157, NULL, 10, NULL, 1, 0),
-(158, '什么是Docker Compose', 'Docker Compose 是一个用于定义和运行多个 Docker 容器应用的工具。通过一个单独的 `docker-compose.yml` 配置文件，可以定义整个应用的服务、网络配置、数据卷等，并使用一个命令来启动、停止或管理整个应用。', 2, 158, NULL, 10, NULL, 1, 0),
-(159, 'git本地仓库和远程仓库的区别', '这两类仓库在平时开发也是必不可少的
+    - 在这种模式下，容器拥有自己的网络栈，但是不进行任何配置。这意味着容器无法直接访问外部网络，也无法被外部网络访问。这种模式通常用于一些特殊的网络场景，如只需要本地通信的容器。', 2, 157, NULL, 10, 1, 1, 0),
+    (158, '什么是Docker Compose', 'Docker Compose 是一个用于定义和运行多个 Docker 容器应用的工具。通过一个单独的 `docker-compose.yml` 配置文件，可以定义整个应用的服务、网络配置、数据卷等，并使用一个命令来启动、停止或管理整个应用。', 2, 158, NULL, 10, 1, 1, 0),
+    (159, 'git本地仓库和远程仓库的区别', '这两类仓库在平时开发也是必不可少的
 
 - 本地仓库是存储在计算机本地的Git仓库，用于保存项目的完整历史记录和文件版本。可以进行开发、修改和提交代码等git控制的操作。
 
-- 远程仓库是位于网络上的Git仓库，通常托管在远程服务器上，如GitHub、Gitee、GitLab等。它用于协作和共享代码，团队成员可以将本地仓库的更改推送到远程仓库，或者从远程仓库拉取最新的更改到本地仓库。', 2, 159, NULL, 10, NULL, 1, 0),
-(160, 'git基本的工作原理是什么', 'Git的主要作用就是跟踪和管理项目文件的变化，记录文件的每个版本和修改。这里面有三个概念来进行控制
+- 远程仓库是位于网络上的Git仓库，通常托管在远程服务器上，如GitHub、Gitee、GitLab等。它用于协作和共享代码，团队成员可以将本地仓库的更改推送到远程仓库，或者从远程仓库拉取最新的更改到本地仓库。', 2, 159, NULL, 10, 1, 1, 0),
+    (160, 'git基本的工作原理是什么', 'Git的主要作用就是跟踪和管理项目文件的变化，记录文件的每个版本和修改。这里面有三个概念来进行控制
 
 - 工作区：包含\\.git文件夹的目录就是工作区，也称为工作目录，主要用于存放开发的代码
 
 - 版本库：前面看到的\\.git隐藏文件夹就是版本库，版本库中存储了很多配置信息、日志信息和文件版本信息等
 
-- 暂存区：\\.git文件夹中有很多文件，其中有一个index文件就是暂存区，也可以叫做stage。暂存区是一个临时保存修改文件的地方', 2, 160, NULL, 10, NULL, 1, 0),
-(161, '如果使用git产生了冲突，你是怎么解决的？', '好的\\~
+- 暂存区：\\.git文件夹中有很多文件，其中有一个index文件就是暂存区，也可以叫做stage。暂存区是一个临时保存修改文件的地方', 2, 160, NULL, 10, 1, 1, 0),
+    (161, '如果使用git产生了冲突，你是怎么解决的？', '好的\\~
 
 我们团队开发，当拉取代码的时候，如果有其他同事也跟我一样修改了同一个类中的相同位置的代码就有可能会发生冲突，解决冲突的第一时间我会先找对应的同事进行沟通，这些冲突一般都是前期沟通不充分导致的，通过沟通确定是什么问题。
 
@@ -3580,15 +3571,15 @@ ES更擅长的是海量数据的搜索，分析和计算，不支持事务；存
 
 - 解决完冲突以后，需要使用git add来标记已解决冲突
 
-- 完成所有的冲突解决后，需要使用git commit命令来提交修改，如果需要推送，可以直接git push', 2, 161, NULL, 10, NULL, 1, 0),
-(162, '你们项目中分支是如何管理，创建分支有什么规则？', '我们项目的分支主要有 `master`、 `release`、各种 `develop`，其中 develop 指的是开发过程中，每个版本根据需求实际情况, 创建一个或者多个分支，当需求开发完成以后，合并到其中一个分支，当本次需求上线后，在保证与线上代码一致的情况下, 将上线分支合并到 `release`并打上 `tag` 标签，记录版本信息，最后将`release` 再合并到 `master`， `master` 和 `release` 基本上不做修改。
+- 完成所有的冲突解决后，需要使用git commit命令来提交修改，如果需要推送，可以直接git push', 2, 161, NULL, 10, 1, 1, 0),
+    (162, '你们项目中分支是如何管理，创建分支有什么规则？', '我们项目的分支主要有 `master`、 `release`、各种 `develop`，其中 develop 指的是开发过程中，每个版本根据需求实际情况, 创建一个或者多个分支，当需求开发完成以后，合并到其中一个分支，当本次需求上线后，在保证与线上代码一致的情况下, 将上线分支合并到 `release`并打上 `tag` 标签，记录版本信息，最后将`release` 再合并到 `master`， `master` 和 `release` 基本上不做修改。
 
-- 分支名称有4段组成，格式如下: 
+- 分支名称有4段组成，格式如下:
 
 `dev-分支主名称-版本-日期`
 
-`分支主名称` 命名一般是模块名或者需求的简单描述，尽量做到见名知意, 后期如果需要查找旧版本信息, 相对也会比较容易查找\\.', 2, 162, NULL, 10, NULL, 1, 0),
-(163, 'maven 用来做什么', 'Maven 是一个流行的项目管理工具，主要用于 Java 项目的构建、依赖管理和项目信息管理。以下是 Maven 的主要用途：
+`分支主名称` 命名一般是模块名或者需求的简单描述，尽量做到见名知意, 后期如果需要查找旧版本信息, 相对也会比较容易查找\\.', 2, 162, NULL, 10, 1, 1, 0),
+    (163, 'maven 用来做什么', 'Maven 是一个流行的项目管理工具，主要用于 Java 项目的构建、依赖管理和项目信息管理。以下是 Maven 的主要用途：
 
 1. **项目构建**：
 
@@ -3608,8 +3599,8 @@ ES更擅长的是海量数据的搜索，分析和计算，不支持事务；存
 
 5. **项目部署**：
 
-    - Maven 可以帮助开发者将构建好的项目部署到指定的环境中，如本地、测试、生产环境等。', 2, 163, NULL, 10, NULL, 1, 0),
-(164, 'maven的规约说一下', '- /src/main/java/ ：Java 源码。
+    - Maven 可以帮助开发者将构建好的项目部署到指定的环境中，如本地、测试、生产环境等。', 2, 163, NULL, 10, 1, 1, 0),
+    (164, 'maven的规约说一下', '- /src/main/java/ ：Java 源码。
 
 - /src/main/resource ：Java 配置文件，资源文件。
 
@@ -3619,8 +3610,8 @@ ES更擅长的是海量数据的搜索，分析和计算，不支持事务；存
 
 - /target ：文件编译过程中生成的 \\.class 文件、jar、war 等等。
 
-- pom\\.xml ：配置文件', 2, 164, NULL, 10, NULL, 1, 0),
-(165, 'Maven的生命周期', 'Maven 生命周期按照构建过程分为三个部分，即 清理\\(clean\\)、构建\\(build\\) 和 站点生成\\(site\\)。每个部分包含不同的阶段\\(phase\\)，执行的顺序是固定的，也就是说 Maven 在执行构建时会依次运行每个阶段。
+- pom\\.xml ：配置文件', 2, 164, NULL, 10, 1, 1, 0),
+    (165, 'Maven的生命周期', 'Maven 生命周期按照构建过程分为三个部分，即 清理\\(clean\\)、构建\\(build\\) 和 站点生成\\(site\\)。每个部分包含不同的阶段\\(phase\\)，执行的顺序是固定的，也就是说 Maven 在执行构建时会依次运行每个阶段。
 
 以下是 Maven 的生命周期和各个阶段的简要说明：
 
@@ -3652,6 +3643,6 @@ ES更擅长的是海量数据的搜索，分析和计算，不支持事务；存
 
     - `post-site`：在生成站点之后执行的动作，如部署站点到服务器上
 
-    - `site-deploy`：将生成的站点部署到远程服务器上', 2, 165, NULL, 10, NULL, 1, 0);
+    - `site-deploy`：将生成的站点部署到远程服务器上', 2, 165, NULL, 10, 1, 1, 0);
 
 SET FOREIGN_KEY_CHECKS = 1;
