@@ -1,6 +1,8 @@
 package org.example.passjava.question.mapper;
 
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Update;
 import org.example.passjava.question.entity.QmsQuestion;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 

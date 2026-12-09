@@ -13,7 +13,10 @@ import org.example.passjava.question.vo.PageVO;
 import org.example.passjava.question.vo.QmsQuestionVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -23,6 +26,20 @@ import java.util.List;
 public class QMSQuestionController {
     @Autowired
     private QmsQuestionService qmsQuestionService;
+
+    /**
+     * 获取当前用户id
+     * @param jwt
+     * @return
+     */
+    private Long currentUserId(Jwt jwt) {
+        try {
+            return Long.valueOf(jwt.getSubject());
+        } catch (NumberFormatException ex) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED, "无效用户身份");
+        }
+    }
 
     /**
      * 列表查询题目
@@ -43,17 +60,19 @@ public class QMSQuestionController {
     @Operation(summary = "根据id查询题目", description = "根据id查询题目")
     public Result<QmsQuestion> getById(@PathVariable Long id) {
         return Result.success(qmsQuestionService.getQuestionById(id));
+    }
+
     /**
      * 创建题目
+     * @param jwt
      * @param qmsQuestionDTO
      * @return
      */
-    }
-
     @PostMapping
     @Operation(summary = "创建题目", description = "创建题目")
-    public Result<QmsQuestionDTO> create(@Valid @RequestBody QmsQuestionDTO qmsQuestionDTO) {
-        qmsQuestionService.saveQuestion(qmsQuestionDTO);
+    public Result<QmsQuestionDTO> create(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody QmsQuestionDTO qmsQuestionDTO) {
+        Long userId = currentUserId(jwt);
+        qmsQuestionService.saveQuestion(userId,qmsQuestionDTO);
         return Result.success(qmsQuestionDTO,"添加成功");
     }
 

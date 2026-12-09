@@ -130,12 +130,13 @@ public class QmsQuestionServiceImpl extends ServiceImpl<QmsQuestionMapper, QmsQu
     }
 
     @Override
-    public void saveQuestion(QmsQuestionDTO qmsQuestionDTO) {
+    public void saveQuestion(Long userId, QmsQuestionDTO qmsQuestionDTO) {
         QmsQuestion qmsQuestion = new QmsQuestion();
         qmsQuestion.setTitle(qmsQuestionDTO.getTitle());
         qmsQuestion.setAnswer(qmsQuestionDTO.getAnswer());
         qmsQuestion.setLevel(qmsQuestionDTO.getLevel());
         qmsQuestion.setType(qmsQuestionDTO.getType());
+        qmsQuestion.setCreateBy(userId);
         qmsQuestion.setEnable(1);
         qmsQuestion.setDelFlag(0);
         qmsQuestion.setCreateTime(new Date());
