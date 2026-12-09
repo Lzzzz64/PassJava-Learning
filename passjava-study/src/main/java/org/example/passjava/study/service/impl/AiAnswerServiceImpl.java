@@ -8,10 +8,12 @@ import org.example.passjava.study.dto.AiScoreRequest;
 import org.example.passjava.study.dto.AiScoreResponse;
 import org.example.passjava.study.dto.SubmitAnswerRequest;
 import org.example.passjava.study.entity.SmsAnswerRecord;
+import org.example.passjava.study.entity.SmsGeneratedQuestion;
 import org.example.passjava.study.feign.AiScoreFeignClient;
 import org.example.passjava.study.feign.QuestionFeignClient;
 import org.example.passjava.study.mapper.SmsAnswerRecordMapper;
 import org.example.passjava.study.service.AiAnswerService;
+import org.example.passjava.study.service.SmsGeneratedQuestionService;
 import org.example.passjava.study.vo.AnswerOverviewVO;
 import org.example.passjava.study.vo.KnowledgeAnalysisVO;
 import org.example.passjava.study.vo.KnowledgePointVO;
@@ -39,6 +41,8 @@ public class AiAnswerServiceImpl implements AiAnswerService {
     private SmsAnswerRecordMapper smsAnswerRecordMapper;
     @Autowired
     private ObjectMapper objectMapper;
+    @Autowired
+    private SmsGeneratedQuestionService smsGeneratedQuestionService;
     /**
      * 对用户回答进行ai分析
      * @param userId
@@ -47,6 +51,24 @@ public class AiAnswerServiceImpl implements AiAnswerService {
      */
     @Override
     public AiScoreResponse answerEvaluation(Long userId, SubmitAnswerRequest request) {
+        if(request.getQuestionSource().equals("BANK")){
+            return bankAnswerEvaluation(userId, request);
+        }else if (request.getQuestionSource().equals("AI")){
+            return aiAnswerEvaluation(userId, request);
+        }else {
+            throw new IllegalArgumentException(
+                    "不支持的题目来源"
+            );
+        }
+    }
+
+    /**
+     * 对题库中的题目进行AI分析
+     * @param userId
+     * @param request
+     * @return
+     */
+    private AiScoreResponse bankAnswerEvaluation(Long userId, SubmitAnswerRequest request) {
         // 1. 调用 Question Service 获取题目
         Long questionId = request.getQuestionId();
         Result<QmsQuestionVO> questionById = questionFeignClient.getQuestionById(questionId);
@@ -78,6 +100,64 @@ public class AiAnswerServiceImpl implements AiAnswerService {
         smsAnswerRecord.setUserId(userId);
         smsAnswerRecord.setUserAnswer(request.getUserAnswer());
         smsAnswerRecord.setQuestionId(qmsQuestionVO.getId());
+        smsAnswerRecord.setQuestionSource("BANK");
+        smsAnswerRecord.setTotalScore(aiScoreResponse.getTotalScore());
+        smsAnswerRecord.setCorrectnessScore(aiScoreResponse.getCorrectness().getScore());
+        smsAnswerRecord.setCompletenessScore(aiScoreResponse.getCompleteness().getScore());
+        smsAnswerRecord.setLogicScore(aiScoreResponse.getLogic().getScore());
+        smsAnswerRecord.setExpressionScore(aiScoreResponse.getExpression().getScore());
+        try{
+            smsAnswerRecord.setEvaluationResult(objectMapper.writeValueAsString(aiScoreResponse));
+        }
+        catch (JsonProcessingException e) {
+            throw new RuntimeException("AI评分结果序列化失败", e);
+        }
+        Date date = new Date();
+        smsAnswerRecord.setCreateTime(date);
+        smsAnswerRecord.setUpdateTime(date);
+        smsAnswerRecordMapper.insert(smsAnswerRecord);
+
+        return aiScoreResponse;
+    }
+
+    /**
+     * 对AI个性化生成的题目进行AI分析
+     * @param userId
+     * @param request
+     * @return
+     */
+    private AiScoreResponse aiAnswerEvaluation(Long userId, SubmitAnswerRequest request) {
+        // 1. 调用 Question Service 获取题目
+        Long questionId = request.getQuestionId();
+        SmsGeneratedQuestion question = smsGeneratedQuestionService.getPracticeQuestionByUserId(userId, questionId);
+        if(question == null || question.getId() == null ){
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_GATEWAY,
+                    "ai个性化题库服务返回异常"
+            );
+        }
+
+        // 2. 组装 AI 评分请求
+        AiScoreRequest aiScoreRequest = new AiScoreRequest();
+        aiScoreRequest.setQuestion(question.getTitle());
+        aiScoreRequest.setReferenceAnswer(question.getReferenceAnswer());
+        aiScoreRequest.setUserAnswer(request.getUserAnswer());
+
+        // 3. 调用 Python AI Service
+        AiScoreResponse aiScoreResponse = aiScoreFeignClient.evaluate(aiScoreRequest);
+        if(aiScoreResponse == null){
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_GATEWAY,
+                    "ai回复服务返回异常"
+            );
+        }
+
+        // 4. 后续在这里保存答题记录
+        SmsAnswerRecord smsAnswerRecord = new SmsAnswerRecord();
+        smsAnswerRecord.setUserId(userId);
+        smsAnswerRecord.setUserAnswer(request.getUserAnswer());
+        smsAnswerRecord.setQuestionId(question.getId());
+        smsAnswerRecord.setQuestionSource("BANK");
         smsAnswerRecord.setTotalScore(aiScoreResponse.getTotalScore());
         smsAnswerRecord.setCorrectnessScore(aiScoreResponse.getCorrectness().getScore());
         smsAnswerRecord.setCompletenessScore(aiScoreResponse.getCompleteness().getScore());
@@ -162,7 +242,7 @@ public class AiAnswerServiceImpl implements AiAnswerService {
         );
 
         Map<String, KnowledgePointVO> knowledgeMap = new HashMap<>();
-        Map<String, Set<Long>> questionMap = new HashMap<>();
+        Map<String, Set<String>> questionMap = new HashMap<>();
 
         // 遍历用户所有的答题记录
         for(SmsAnswerRecord smsAnswerRecord : smsAnswerRecords){
@@ -205,12 +285,11 @@ public class AiAnswerServiceImpl implements AiAnswerService {
                     point.setOccurrenceCount(point.getOccurrenceCount() + 1);
 
                     // 记录题目出现次数，防止用户多次回答同一个题目中出现同样的知识点
-                    Set<Long> questionSet = questionMap.computeIfAbsent(
+                    Set<String> questionSet = questionMap.computeIfAbsent(
                             knowledge,
-                            key -> new HashSet<Long>()
+                            key -> new HashSet<String>()
                     );
-                    questionSet.add(smsAnswerRecord.getQuestionId());
-
+                    questionSet.add(smsAnswerRecord.getQuestionSource()+":"+smsAnswerRecord.getQuestionId());
                 }
 
             }catch (Exception e) {
@@ -235,6 +314,10 @@ public class AiAnswerServiceImpl implements AiAnswerService {
             knowledgePointVOList.add(knowledgePointVO);
             total_num++;
         }
+        knowledgePointVOList.sort(
+                Comparator.comparing(KnowledgePointVO::getOccurrenceCount)
+                        .reversed()
+        );
         knowledgeAnalysisVO.setKnowledgePoints(knowledgePointVOList);
         knowledgeAnalysisVO.setTotalKnowledgePoints(total_num);
         return knowledgeAnalysisVO;

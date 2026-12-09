@@ -31,6 +31,11 @@ public class SmsAnswerRecord {
     private Long questionId;
 
     /**
+     * 题目来源：BANK公共题库，AI专项题库
+     */
+    private String questionSource;
+
+    /**
      * 用户答案
      */
     private String userAnswer;
