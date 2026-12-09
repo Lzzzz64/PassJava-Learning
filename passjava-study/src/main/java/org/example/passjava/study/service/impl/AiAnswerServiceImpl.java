@@ -1,9 +1,11 @@
 package org.example.passjava.study.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.example.passjava.study.common.Result;
+import org.example.passjava.study.dto.AiScoreHistoryRequest;
 import org.example.passjava.study.dto.AiScoreRequest;
 import org.example.passjava.study.dto.AiScoreResponse;
 import org.example.passjava.study.dto.SubmitAnswerRequest;
@@ -157,7 +159,7 @@ public class AiAnswerServiceImpl implements AiAnswerService {
         smsAnswerRecord.setUserId(userId);
         smsAnswerRecord.setUserAnswer(request.getUserAnswer());
         smsAnswerRecord.setQuestionId(question.getId());
-        smsAnswerRecord.setQuestionSource("BANK");
+        smsAnswerRecord.setQuestionSource("AI");
         smsAnswerRecord.setTotalScore(aiScoreResponse.getTotalScore());
         smsAnswerRecord.setCorrectnessScore(aiScoreResponse.getCorrectness().getScore());
         smsAnswerRecord.setCompletenessScore(aiScoreResponse.getCompleteness().getScore());
@@ -175,6 +177,26 @@ public class AiAnswerServiceImpl implements AiAnswerService {
         smsAnswerRecordMapper.insert(smsAnswerRecord);
 
         return aiScoreResponse;
+    }
+
+    /**
+     * 根据题目ID获取答题历史记录
+     * @param userId
+     * @param request
+     * @return
+     */
+    @Override
+    public List<SmsAnswerRecord> getAnswerRecordById(
+            Long userId, AiScoreHistoryRequest request) {
+
+        return smsAnswerRecordMapper.selectList(
+                new LambdaQueryWrapper<SmsAnswerRecord>()
+                        .eq(SmsAnswerRecord::getUserId, userId)
+                        .eq(SmsAnswerRecord::getQuestionSource, request.getQuestionSource())
+                        .eq(SmsAnswerRecord::getQuestionId, request.getId())
+                        .orderByDesc(SmsAnswerRecord::getCreateTime)
+                        .orderByDesc(SmsAnswerRecord::getId)
+        );
     }
 
     /**
