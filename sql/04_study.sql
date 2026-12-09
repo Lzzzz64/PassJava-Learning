@@ -84,6 +84,10 @@ CREATE TABLE sms_answer_record
 
     question_id BIGINT NOT NULL COMMENT '题目ID',
 
+    question_source VARCHAR(20)
+        NOT NULL DEFAULT 'BANK'
+        COMMENT '题目来源：BANK公共题库，AI专项题库',
+
     user_answer TEXT NOT NULL COMMENT '用户答案',
 
     total_score INT NOT NULL COMMENT '综合得分',
@@ -112,3 +116,49 @@ CREATE TABLE sms_answer_record
 ) ENGINE=InnoDB
   DEFAULT CHARSET=utf8mb4
     COMMENT='用户AI答题记录';
+
+-- Java 专项练习题数据表，由ai创建
+CREATE TABLE IF NOT EXISTS sms_generated_question
+(
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+
+    user_id BIGINT NOT NULL
+        COMMENT '所属用户ID',
+
+    title TEXT NOT NULL
+        COMMENT 'AI生成题目',
+
+    reference_answer TEXT NOT NULL
+        COMMENT '参考答案',
+
+    explanation TEXT NOT NULL
+        COMMENT '题目解析',
+
+    target_knowledge VARCHAR(200) NOT NULL
+        COMMENT '目标知识点',
+
+    difficulty VARCHAR(20) NOT NULL
+        COMMENT '题目难度',
+
+    knowledge_points JSON NOT NULL
+        COMMENT '考察知识点',
+
+    sources JSON NOT NULL
+        COMMENT 'RAG知识来源',
+
+    create_time DATETIME NOT NULL
+        DEFAULT CURRENT_TIMESTAMP,
+
+    update_time DATETIME NOT NULL
+        DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    INDEX idx_user_create_time
+        (user_id, create_time),
+
+    INDEX idx_user_knowledge
+        (user_id, target_knowledge)
+
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+    COMMENT = 'AI个性化专项练习题';
