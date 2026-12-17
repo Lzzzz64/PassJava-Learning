@@ -20,3 +20,5 @@ langchain-milvus
 pymilvus
 FlagEmbedding
 pypdf
+
+langchain>=1.0,<2.0

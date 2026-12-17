@@ -4,11 +4,13 @@ from fastapi import FastAPI
 
 from app.core.config import settings
 from app.core.llm import create_llm
+from app.agents.advisor import create_advisor_agent
 from app.api.routes.chat import router as chat_router
 from app.api.routes.score import router as score_router
 from app.api.routes.profile import router as profile_router
 from app.api.routes.rag import router as rag_router
 from app.api.routes.practice import (router as practice_router)
+from app.api.routes.advisor import router as advisor_router
 from app.workflows.score_graph import create_score_graph
 import logging
 
@@ -38,6 +40,14 @@ async def lifespan(app: FastAPI):
 
     print("评分工作流创建成功！")
 
+    print("正在创建学习顾问智能体...")
+
+    app.state.agent = create_advisor_agent(
+        app.state.llm
+    )
+
+    print("学习顾问智能体创建成功！")
+
     yield
 
     # =========================
@@ -61,6 +71,7 @@ app.include_router(score_router)
 app.include_router(profile_router)
 app.include_router(rag_router)
 app.include_router(practice_router)
+app.include_router(advisor_router)
 
 @app.get("/api/v1/health")
 async def health():
