@@ -36,7 +36,7 @@ class PracticeRequest(BaseModel):
     count: int = Field(
         default=3,
         ge=1,
-        le=5,
+        le=3,
         description="生成题目数量"
     )
 
@@ -118,3 +118,21 @@ class PracticeResponse(BaseModel):
     questions: list[GeneratedQuestion]
 
     sources: list[KnowledgeSource]
+
+class PracticeItem(BaseModel):
+
+    # 知识点名称
+    knowledge: str = Field(
+        ...,
+        min_length=1,
+        max_length=200,
+        description="需要练习的知识点，不允许重复"
+    )
+
+    # 当前知识点需要生成的题目数量
+    count: int = Field(
+        ...,
+        ge=1,
+        strict=True,
+        description="该知识点需要生成的题目数量"
+    )
