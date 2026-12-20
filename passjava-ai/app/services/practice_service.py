@@ -12,7 +12,11 @@ from app.schemas.practice import (
     KnowledgeSource
 )
 
+import logging
 
+from time import perf_counter
+
+logger = logging.getLogger("uvicorn.error")
 # ==========================================
 # 1. 自定义业务异常
 # ==========================================
@@ -149,11 +153,15 @@ async def generate_practice(
     # --------------------------------------
     # 4.1 根据目标知识点检索知识库
     # --------------------------------------
-
+    start_time = perf_counter()
     results = await run_in_threadpool(
         retrieve_knowledge,
         query=request.knowledge,
         k=3 + request.count
+    )
+    logger.info(
+        "stage=rag_retrieval duration=%.3fs",
+        perf_counter() - start_time
     )
 
     # 检查检索结果
@@ -187,7 +195,7 @@ async def generate_practice(
     # --------------------------------------
     # 4.5 调用大模型
     # --------------------------------------
-
+    start_time = perf_counter()
     generation: PracticeGeneration = (
         await practice_chain.ainvoke(
             {
@@ -201,7 +209,10 @@ async def generate_practice(
             }
         )
     )
-
+    logger.info(
+        "stage=question_generation duration=%.3fs",
+        perf_counter() - start_time
+    )
     # --------------------------------------
     # 4.6 校验生成结果
     # --------------------------------------
