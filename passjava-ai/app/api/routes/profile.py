@@ -1,6 +1,5 @@
 import time
 import logging
-
 from fastapi import APIRouter, Request, HTTPException
 
 from app.schemas.profile import (
@@ -10,15 +9,12 @@ from app.schemas.profile import (
 
 from app.services.profile_service import analyze_user_profile
 
-
 logger = logging.getLogger(__name__)
-
 
 router = APIRouter(
     prefix="/api/v1/profile",
     tags=["AI 用户画像"]
 )
-
 
 @router.post("", response_model=ProfileResponse)
 async def generate_profile(
@@ -26,9 +22,6 @@ async def generate_profile(
         http_request: Request
 ):
 
-    start = time.perf_counter()
-
-    logger.info("开始生成用户画像")
     try:
 
         # 获取启动时初始化的大模型
@@ -38,13 +31,6 @@ async def generate_profile(
         result = await analyze_user_profile(
             request=request,
             llm=llm
-        )
-
-        elapsed = time.perf_counter() - start
-
-        logger.info(
-            "用户画像生成完成，耗时 %.2f 秒",
-            elapsed
         )
 
         return result

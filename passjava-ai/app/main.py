@@ -13,6 +13,10 @@ from app.api.routes.practice import (router as practice_router)
 from app.api.routes.advisor import router as advisor_router
 from app.workflows.score_graph import create_score_graph
 import logging
+from app.middleware.request_logging import (
+    request_logging_middleware
+)
+from prometheus_client import make_asgi_app
 
 logging.basicConfig(
     level=logging.INFO,
@@ -63,8 +67,12 @@ app = FastAPI(
     debug=settings.DEBUG,
     lifespan=lifespan
 )
+app.middleware("http")(
+    request_logging_middleware
+)
 
-
+metrics_app = make_asgi_app()
+app.mount("/metrics", metrics_app)
 # 注册路由
 app.include_router(chat_router)
 app.include_router(score_router)
