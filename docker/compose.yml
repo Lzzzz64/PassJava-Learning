@@ -285,6 +285,18 @@ services:
       MILVUS_URI: http://milvus:19530
       MILVUS_COLLECTION: passjava_knowledge
 
+      # Nacos
+      NACOS_ENABLED: "true"
+      NACOS_SERVER_ADDR: nacos:8848
+      NACOS_SERVICE_NAME: passjava-ai-service
+      NACOS_NAMESPACE: public
+      NACOS_GROUP: DEFAULT_GROUP
+      NACOS_CLUSTER: DEFAULT
+      NACOS_INSTANCE_PORT: 8000
+      # Nacos 认证信息
+      NACOS_USERNAME: nacos
+      NACOS_PASSWORD: "${NACOS_PASSWORD:?NACOS_PASSWORD is required}"
+
     volumes:
       - "D:/大模型/langchain-learning/assets/models/bge-m3:/models/bge-m3:ro"
 
@@ -294,6 +306,8 @@ services:
     depends_on:
       milvus:
         condition: service_healthy
+      nacos:
+        condition: service_started
 
     restart: unless-stopped
 

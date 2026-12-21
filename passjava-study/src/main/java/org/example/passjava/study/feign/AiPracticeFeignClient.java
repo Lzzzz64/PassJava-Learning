@@ -9,8 +9,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 @FeignClient(
         name = "passjava-ai-service",
-        contextId = "aiPracticeClient",
-        url = "${ai.service.url}"
+        contextId = "aiPracticeClient"
 )
 public interface AiPracticeFeignClient {
 

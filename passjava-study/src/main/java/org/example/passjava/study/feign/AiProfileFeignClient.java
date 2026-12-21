@@ -11,8 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 @FeignClient(
         name = "passjava-ai-service",
-        contextId = "aiProfileClient",
-        url = "${ai.service.url}"
+        contextId = "aiProfileClient"
 )
 public interface AiProfileFeignClient {
 

@@ -17,6 +17,7 @@ from app.middleware.request_logging import (
     request_logging_middleware
 )
 from prometheus_client import make_asgi_app
+from app.core.nacos import nacos_registry
 
 logging.basicConfig(
     level=logging.INFO,
@@ -52,8 +53,18 @@ async def lifespan(app: FastAPI):
 
     print("学习顾问智能体创建成功！")
 
-    yield
-
+    try:
+        # 2. 向 Nacos 注册服务
+        await nacos_registry.register()
+        # 3. AI 服务运行
+        yield
+    finally:
+        # 4. AI 服务关闭时注销
+        try:
+            await nacos_registry.deregister()
+        finally:
+            # 5. 关闭 Nacos 客户端
+            await nacos_registry.shutdown()
     # =========================
     # 服务关闭
     # =========================
