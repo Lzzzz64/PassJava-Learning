@@ -8,7 +8,9 @@ import org.example.passjava.study.dto.AiPracticeRequest;
 import org.example.passjava.study.dto.AiPracticeResponse;
 import org.example.passjava.study.dto.SubmitPracticeRequest;
 import org.example.passjava.study.entity.SmsGeneratedQuestion;
+import org.example.passjava.study.enums.AiAction;
 import org.example.passjava.study.feign.AiPracticeFeignClient;
+import org.example.passjava.study.service.SmsAiDailyUsageService;
 import org.example.passjava.study.service.SmsGeneratedQuestionService;
 import org.example.passjava.study.mapper.SmsGeneratedQuestionMapper;
 import org.example.passjava.study.vo.GeneratedQuestionVO;
@@ -31,7 +33,8 @@ import static com.alibaba.nacos.common.utils.JacksonUtils.toJson;
 @Service
 public class SmsGeneratedQuestionServiceImpl extends ServiceImpl<SmsGeneratedQuestionMapper, SmsGeneratedQuestion>
     implements SmsGeneratedQuestionService{
-
+    @Autowired
+    private SmsAiDailyUsageService smsAiDailyUsageService;
     @Autowired
     private AiPracticeFeignClient aiPracticeFeignClient;
     @Autowired
@@ -55,6 +58,9 @@ public class SmsGeneratedQuestionServiceImpl extends ServiceImpl<SmsGeneratedQue
         aiRequest.setCount(request.getCount());
 
         // 2. 调用 AI 接口，获取个性化题目结果
+        // 调用接口前先扣额度，额度不够直接退出
+        smsAiDailyUsageService.consume(userId, AiAction.PRACTICE);
+
         AiPracticeResponse response = aiPracticeFeignClient.generate(aiRequest);
 
         // 3. 将生成的个性化题目保存到数据库中

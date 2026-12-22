@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.passjava.study.mapper.SmsAiDailyUsageMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.passjava.study.entity.SmsAiDailyUsage">
+            <id property="id" column="id" />
+            <result property="userId" column="user_id" />
+            <result property="usageDate" column="usage_date" />
+            <result property="scoreCount" column="score_count" />
+            <result property="profileCount" column="profile_count" />
+            <result property="practiceCount" column="practice_count" />
+            <result property="advisorCount" column="advisor_count" />
+            <result property="createdAt" column="created_at" />
+            <result property="updatedAt" column="updated_at" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,user_id,usage_date,score_count,profile_count,practice_count,
+        advisor_count,created_at,updated_at
+    </sql>
+</mapper>

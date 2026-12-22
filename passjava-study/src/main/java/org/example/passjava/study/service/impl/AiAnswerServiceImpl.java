@@ -11,10 +11,12 @@ import org.example.passjava.study.dto.AiScoreResponse;
 import org.example.passjava.study.dto.SubmitAnswerRequest;
 import org.example.passjava.study.entity.SmsAnswerRecord;
 import org.example.passjava.study.entity.SmsGeneratedQuestion;
+import org.example.passjava.study.enums.AiAction;
 import org.example.passjava.study.feign.AiScoreFeignClient;
 import org.example.passjava.study.feign.QuestionFeignClient;
 import org.example.passjava.study.mapper.SmsAnswerRecordMapper;
 import org.example.passjava.study.service.AiAnswerService;
+import org.example.passjava.study.service.SmsAiDailyUsageService;
 import org.example.passjava.study.service.SmsGeneratedQuestionService;
 import org.example.passjava.study.vo.AnswerOverviewVO;
 import org.example.passjava.study.vo.KnowledgeAnalysisVO;
@@ -35,6 +37,8 @@ import java.util.*;
 
 @Service
 public class AiAnswerServiceImpl implements AiAnswerService {
+    @Autowired
+    private SmsAiDailyUsageService smsAiDailyUsageService;
     @Autowired
     private AiScoreFeignClient aiScoreFeignClient;
     @Autowired
@@ -88,7 +92,11 @@ public class AiAnswerServiceImpl implements AiAnswerService {
         aiScoreRequest.setReferenceAnswer(qmsQuestionVO.getAnswer());
         aiScoreRequest.setUserAnswer(request.getUserAnswer());
 
+
         // 3. 调用 Python AI Service
+        // 调用接口前先扣额度，额度不够直接退出
+        smsAiDailyUsageService.consume(userId, AiAction.SCORE);
+
         AiScoreResponse aiScoreResponse = aiScoreFeignClient.evaluate(aiScoreRequest);
         if(aiScoreResponse == null){
             throw new ResponseStatusException(

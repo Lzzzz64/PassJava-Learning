@@ -76,6 +76,14 @@ public class SecurityConfig {
                                 "/api/auth/login")
                         .permitAll()
 
+                        // 管理员查询USER用户
+                        .pathMatchers(
+                                HttpMethod.GET,
+                                "/api/auth/internal",
+                                "/api/auth/internal/**"
+                        )
+                        .hasRole("ADMIN")
+
                         // 公开题库查询
                         .pathMatchers(HttpMethod.GET,
                                 "/api/questions",
@@ -105,7 +113,11 @@ public class SecurityConfig {
                         .pathMatchers("/api/auth/me")
                         .authenticated()
 
-                        // 学习模块需要登录
+                        // AI 管理员接口只允许管理员访问
+                        .pathMatchers("/api/study/ai/admin/**")
+                        .hasRole("ADMIN")
+
+                        // 普通学习模块需要登录
                         .pathMatchers("/api/study/**")
                         .authenticated()
 

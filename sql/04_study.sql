@@ -162,3 +162,103 @@ CREATE TABLE IF NOT EXISTS sms_generated_question
 ) ENGINE = InnoDB
   DEFAULT CHARSET = utf8mb4
     COMMENT = 'AI个性化专项练习题';
+
+
+-- 用户AI额度配置表
+CREATE TABLE sms_ai_user_quota (
+                                   id BIGINT NOT NULL AUTO_INCREMENT,
+
+                                   user_id BIGINT NOT NULL COMMENT '用户ID',
+
+                                   score_limit INT NOT NULL DEFAULT 3
+                                       COMMENT 'AI评分每日额度',
+
+                                   profile_limit INT NOT NULL DEFAULT 1
+                                       COMMENT 'AI画像每日额度',
+
+                                   practice_limit INT NOT NULL DEFAULT 1
+                                       COMMENT 'AI出题每日额度',
+
+                                   advisor_limit INT NOT NULL DEFAULT 3
+                                       COMMENT 'AI顾问每日额度',
+
+                                   created_at DATETIME NOT NULL
+                                       DEFAULT CURRENT_TIMESTAMP,
+
+                                   updated_at DATETIME NOT NULL
+                                       DEFAULT CURRENT_TIMESTAMP
+                                       ON UPDATE CURRENT_TIMESTAMP,
+
+                                   PRIMARY KEY (id),
+
+                                   UNIQUE KEY uk_user_id (user_id)
+
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+    COMMENT='用户AI额度配置表';
+
+-- 用户AI每日使用记录表
+CREATE TABLE sms_ai_daily_usage (
+                                    id BIGINT NOT NULL AUTO_INCREMENT,
+
+                                    user_id BIGINT NOT NULL COMMENT '用户ID',
+
+                                    usage_date DATE NOT NULL COMMENT '使用日期',
+
+                                    score_count INT NOT NULL DEFAULT 0,
+
+                                    profile_count INT NOT NULL DEFAULT 0,
+
+                                    practice_count INT NOT NULL DEFAULT 0,
+
+                                    advisor_count INT NOT NULL DEFAULT 0,
+
+                                    created_at DATETIME NOT NULL
+                                        DEFAULT CURRENT_TIMESTAMP,
+
+                                    updated_at DATETIME NOT NULL
+                                        DEFAULT CURRENT_TIMESTAMP
+                                        ON UPDATE CURRENT_TIMESTAMP,
+
+                                    PRIMARY KEY (id),
+
+                                    UNIQUE KEY uk_user_date (user_id, usage_date),
+
+                                    KEY idx_usage_date (usage_date)
+
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+    COMMENT='用户AI每日使用记录表';
+
+-- 管理员AI额度重置日志表
+CREATE TABLE IF NOT EXISTS sms_ai_quota_reset_log (
+
+                                                      id BIGINT NOT NULL AUTO_INCREMENT
+                                                          COMMENT '主键ID',
+
+                                                      admin_id BIGINT NOT NULL
+                                                          COMMENT '操作管理员ID',
+
+                                                      operation_type VARCHAR(20) NOT NULL
+                                                          COMMENT '操作类型：SINGLE、ALL',
+
+                                                      target_user_id BIGINT DEFAULT NULL
+                                                          COMMENT '目标用户ID，全局重置时为空',
+
+                                                      usage_date DATE NOT NULL
+                                                          COMMENT '重置的额度日期',
+
+                                                      affected_rows INT NOT NULL DEFAULT 0
+                                                          COMMENT '实际重置的记录数',
+
+                                                      created_at DATETIME NOT NULL
+                                                          DEFAULT CURRENT_TIMESTAMP
+                                                          COMMENT '操作时间',
+
+                                                      PRIMARY KEY (id),
+
+                                                      KEY idx_admin_id (admin_id),
+
+                                                      KEY idx_created_at (created_at)
+
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+    COMMENT='管理员AI额度重置日志表';

@@ -80,7 +80,8 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(
-            HttpSecurity http) throws Exception {
+            HttpSecurity http,
+            JwtAuthenticationConverter converter) throws Exception {
 
         http
                 .csrf(csrf -> csrf.disable())
@@ -92,8 +93,11 @@ public class SecurityConfig {
                                 "/auth/register", "/auth/login")
                         .permitAll()
 
-                        .requestMatchers(HttpMethod.GET,
-                                "/internal/**")
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/auth/internal",
+                                "/auth/internal/**"
+                        )
                         .hasRole("ADMIN")
 
                         .requestMatchers("/auth/me")
@@ -115,8 +119,9 @@ public class SecurityConfig {
 
                         .anyRequest().denyAll()
                 )
-                .oauth2ResourceServer(oauth ->
-                        oauth.jwt(jwt -> {}));
+                .oauth2ResourceServer(oauth -> oauth
+                        .jwt(jwt -> jwt
+                                .jwtAuthenticationConverter(converter)));
 
         return http.build();
     }

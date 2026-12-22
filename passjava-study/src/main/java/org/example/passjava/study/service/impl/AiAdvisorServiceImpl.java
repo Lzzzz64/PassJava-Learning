@@ -4,9 +4,11 @@ import org.example.passjava.study.dto.AiAdvisorRequest;
 import org.example.passjava.study.dto.AiAdvisorResponse;
 import org.example.passjava.study.dto.AiPracticeResponse;
 import org.example.passjava.study.dto.SubmitAdvisorRequest;
+import org.example.passjava.study.enums.AiAction;
 import org.example.passjava.study.feign.AiAdvisorFeignClient;
 import org.example.passjava.study.service.AiAdvisorService;
 import org.example.passjava.study.service.AiAnswerService;
+import org.example.passjava.study.service.SmsAiDailyUsageService;
 import org.example.passjava.study.service.SmsGeneratedQuestionService;
 import org.example.passjava.study.vo.AgentChatVO;
 import org.example.passjava.study.vo.AnswerOverviewVO;
@@ -22,6 +24,8 @@ import java.util.UUID;
 
 @Service
 public class AiAdvisorServiceImpl implements AiAdvisorService {
+    @Autowired
+    private SmsAiDailyUsageService smsAiDailyUsageService;
     @Autowired
     private AiAdvisorFeignClient aiAdvisorFeignClient;
     @Autowired
@@ -52,6 +56,9 @@ public class AiAdvisorServiceImpl implements AiAdvisorService {
         aiAdvisorRequest.setKnowledgeAnalysis(knowledgeAnalysis);
 
         // 调用agent聊天接口
+        // 调用接口前先扣额度，额度不够直接退出
+        smsAiDailyUsageService.consume(userId, AiAction.ADVISOR);
+
         AiAdvisorResponse response = aiAdvisorFeignClient.chat(aiAdvisorRequest);
 
         if (response == null

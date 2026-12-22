@@ -4,7 +4,7 @@ import lombok.Data;
 
 @Data
 public class UmsUserSummaryVO {
-    private Long id;
+    private Long userId;
     private String username;
     private String nickname;
 }
