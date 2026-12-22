@@ -6,12 +6,14 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.example.passjava.study.common.Result;
 import org.example.passjava.study.dto.*;
 import org.example.passjava.study.entity.SmsAnswerRecord;
+import org.example.passjava.study.enums.AiAction;
 import org.example.passjava.study.feign.AiProfileFeignClient;
 import org.example.passjava.study.feign.AiScoreFeignClient;
 import org.example.passjava.study.feign.QuestionFeignClient;
 import org.example.passjava.study.mapper.SmsAnswerRecordMapper;
 import org.example.passjava.study.service.AiAnswerService;
 import org.example.passjava.study.service.AiProfileService;
+import org.example.passjava.study.service.SmsAiDailyUsageService;
 import org.example.passjava.study.vo.AnswerOverviewVO;
 import org.example.passjava.study.vo.KnowledgeAnalysisVO;
 import org.example.passjava.study.vo.KnowledgePointVO;
@@ -28,6 +30,8 @@ import java.util.*;
 
 @Service
 public class AiProfileServiceImpl implements AiProfileService {
+    @Autowired
+    private SmsAiDailyUsageService smsAiDailyUsageService;
     @Autowired
     private AiAnswerService aiAnswerService;
     @Autowired
@@ -81,6 +85,9 @@ public class AiProfileServiceImpl implements AiProfileService {
         aiProfileRequest.setKnowledgeAnalysis(knowledgeAnalysis);
 
         // 4. 调用 Python AI Service
+        // 调用接口前先扣额度，额度不够直接退出
+        smsAiDailyUsageService.consume(userId, AiAction.PROFILE);
+
         AiProfileResponse aiProfileResponse = aiProfileFeignClient.analyze(aiProfileRequest);
         return aiProfileResponse;
     }

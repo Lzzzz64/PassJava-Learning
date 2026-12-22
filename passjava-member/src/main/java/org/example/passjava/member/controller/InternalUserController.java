@@ -12,15 +12,17 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
-@RequestMapping("/internal")
+@RequestMapping("/auth/internal")
 @Tag(name = "内部用户管理")
 public class InternalUserController {
     @Autowired
     private InternalUserService internalUserService;
 
     /**
-     * 根据id获取用户信息
+     * 根据userId获取USER用户信息
      * @param id
      * @return
      */
@@ -29,5 +31,16 @@ public class InternalUserController {
     public Result<UmsUserSummaryVO> getUser(@PathVariable Long id) {
         UmsUserSummaryVO umsUserSummaryVO = internalUserService.getUser(id);
         return Result.success(umsUserSummaryVO, "获取用户信息成功");
+    }
+
+
+    /**
+     * 查询所有role为USER的用户信息
+     * @return
+     */
+    @GetMapping
+    public Result<List<UmsUserSummaryVO>> getUsers() {
+        List<UmsUserSummaryVO> allUsers = internalUserService.getAllUsers();
+        return Result.success(allUsers, "获取所有用户信息成功");
     }
 }

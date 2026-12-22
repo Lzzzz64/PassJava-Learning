@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.passjava.study.mapper.SmsAiUserQuotaMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.passjava.study.entity.SmsAiUserQuota">
+            <id property="id" column="id" />
+            <result property="userId" column="user_id" />
+            <result property="scoreLimit" column="score_limit" />
+            <result property="profileLimit" column="profile_limit" />
+            <result property="practiceLimit" column="practice_limit" />
+            <result property="advisorLimit" column="advisor_limit" />
+            <result property="createdAt" column="created_at" />
+            <result property="updatedAt" column="updated_at" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,user_id,score_limit,profile_limit,practice_limit,advisor_limit,
+        created_at,updated_at
+    </sql>
+</mapper>

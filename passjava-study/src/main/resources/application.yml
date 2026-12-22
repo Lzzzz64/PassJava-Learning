@@ -110,3 +110,7 @@ management:
   observations:
     annotations:
       enabled: true
+
+passjava:
+  ai-quota:
+    zone: Asia/Shanghai

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.passjava.study.mapper.SmsAiQuotaResetLogMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.passjava.study.entity.SmsAiQuotaResetLog">
+            <id property="id" column="id" />
+            <result property="adminId" column="admin_id" />
+            <result property="operationType" column="operation_type" />
+            <result property="targetUserId" column="target_user_id" />
+            <result property="usageDate" column="usage_date" />
+            <result property="affectedRows" column="affected_rows" />
+            <result property="createdAt" column="created_at" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,admin_id,operation_type,target_user_id,usage_date,affected_rows,
+        created_at
+    </sql>
+</mapper>
