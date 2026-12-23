@@ -1,8 +1,7 @@
-package org.example.passjava;
+package org.example.passjava.study;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import org.example.passjava.study.PassjavaStudyApplication;
 import org.example.passjava.study.component.AiQuotaInitializer;
 import org.example.passjava.study.entity.SmsAiDailyUsage;
 import org.example.passjava.study.entity.SmsAiUserQuota;

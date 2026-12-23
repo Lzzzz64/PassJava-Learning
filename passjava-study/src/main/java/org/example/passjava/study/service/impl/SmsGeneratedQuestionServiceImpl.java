@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.example.passjava.study.component.AiRequestGuard;
 import org.example.passjava.study.dto.AiPracticeRequest;
 import org.example.passjava.study.dto.AiPracticeResponse;
 import org.example.passjava.study.dto.SubmitPracticeRequest;
@@ -43,6 +44,8 @@ public class SmsGeneratedQuestionServiceImpl extends ServiceImpl<SmsGeneratedQue
     private ObjectMapper objectMapper;
     @Autowired
     private TransactionTemplate transactionTemplate;
+    @Autowired
+    private AiRequestGuard aiRequestGuard;
     /**
      * AI个性化专项练习题
      * @param userId
@@ -58,9 +61,8 @@ public class SmsGeneratedQuestionServiceImpl extends ServiceImpl<SmsGeneratedQue
         aiRequest.setCount(request.getCount());
 
         // 2. 调用 AI 接口，获取个性化题目结果
-        // 调用接口前先扣额度，额度不够直接退出
-        smsAiDailyUsageService.consume(userId, AiAction.PRACTICE);
-
+        // 调用接口前先额度校验，额度不够直接退出
+        aiRequestGuard.acquire(userId, AiAction.ADVISOR);
         AiPracticeResponse response = aiPracticeFeignClient.generate(aiRequest);
 
         // 3. 将生成的个性化题目保存到数据库中

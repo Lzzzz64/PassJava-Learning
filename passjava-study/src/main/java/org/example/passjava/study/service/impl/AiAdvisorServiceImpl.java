@@ -1,5 +1,6 @@
 package org.example.passjava.study.service.impl;
 
+import org.example.passjava.study.component.AiRequestGuard;
 import org.example.passjava.study.dto.AiAdvisorRequest;
 import org.example.passjava.study.dto.AiAdvisorResponse;
 import org.example.passjava.study.dto.AiPracticeResponse;
@@ -32,7 +33,8 @@ public class AiAdvisorServiceImpl implements AiAdvisorService {
     private AiAnswerService aiAnswerService;
     @Autowired
     private SmsGeneratedQuestionServiceImpl smsGeneratedQuestionServiceImpl;
-
+    @Autowired
+    private AiRequestGuard aiRequestGuard;
     /**
      * 和agent聊天
      * @param request
@@ -56,9 +58,8 @@ public class AiAdvisorServiceImpl implements AiAdvisorService {
         aiAdvisorRequest.setKnowledgeAnalysis(knowledgeAnalysis);
 
         // 调用agent聊天接口
-        // 调用接口前先扣额度，额度不够直接退出
-        smsAiDailyUsageService.consume(userId, AiAction.ADVISOR);
-
+        // 调用接口前先额度校验，额度不够直接退出
+        aiRequestGuard.acquire(userId, AiAction.ADVISOR);
         AiAdvisorResponse response = aiAdvisorFeignClient.chat(aiAdvisorRequest);
 
         if (response == null
