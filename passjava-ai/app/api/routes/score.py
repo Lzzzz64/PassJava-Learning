@@ -20,34 +20,35 @@ async def score_answer(
         request: ScoreRequest,
         http_request: Request
 ):
+    guard = http_request.app.state.ai_concurrency_guard
+    async with guard.acquire("advisor"):
+        try:
 
-    try:
+            # 获取已经创建好的评分工作流
+            score_graph = http_request.app.state.score_graph
 
-        # 获取已经创建好的评分工作流
-        score_graph = http_request.app.state.score_graph
+            # 执行评分
+            result = await evaluate_answer(
+                request=request,
+                score_graph=score_graph
+            )
 
-        # 执行评分
-        result = await evaluate_answer(
-            request=request,
-            score_graph=score_graph
-        )
+            return result
 
-        return result
+        except RuntimeError as e:
 
-    except RuntimeError as e:
+            logger.exception("评分工作流执行失败")
 
-        logger.exception("评分工作流执行失败")
+            raise HTTPException(
+                status_code=502,
+                detail="评分校验失败，请稍后重试"
+            ) from e
 
-        raise HTTPException(
-            status_code=502,
-            detail="评分校验失败，请稍后重试"
-        ) from e
+        except Exception as e:
 
-    except Exception as e:
+            logger.exception("AI 答题评分失败")
 
-        logger.exception("AI 答题评分失败")
-
-        raise HTTPException(
-            status_code=502,
-            detail="AI 答题评分失败，请检查模型服务或稍后重试"
-        ) from e
+            raise HTTPException(
+                status_code=502,
+                detail="AI 答题评分失败，请检查模型服务或稍后重试"
+            ) from e

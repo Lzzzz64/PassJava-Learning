@@ -16,15 +16,17 @@ router = APIRouter(
 @router.post("",response_model=AdvisorResponse)
 async def chat(request: AdvisorRequest, http_request: Request):
     agent = http_request.app.state.agent
+    guard = http_request.app.state.ai_concurrency_guard
 
-    try:
-        return await chat_with_advisor(request=request, agent=agent)
+    async with guard.acquire("advisor"):
+        try:
+            return await chat_with_advisor(request=request, agent=agent)
 
-    except Exception as e:
+        except Exception as e:
 
-        logger.exception("AI 学习顾问执行失败")
+            logger.exception("AI 学习顾问执行失败")
 
-        raise HTTPException(
-            status_code=502,
-            detail="AI 学习顾问执行失败，请稍后重试"
-        ) from e
+            raise HTTPException(
+                status_code=502,
+                detail="AI 学习顾问执行失败，请稍后重试"
+            ) from e

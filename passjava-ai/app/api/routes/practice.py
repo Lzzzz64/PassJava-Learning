@@ -29,39 +29,40 @@ async def generate_questions(
         request: PracticeRequest,
         http_request: Request
 ):
+    guard = http_request.app.state.ai_concurrency_guard
+    async with guard.acquire("advisor"):
+        try:
 
-    try:
+            llm = http_request.app.state.llm
 
-        llm = http_request.app.state.llm
+            result = await generate_practice(
+                request=request,
+                llm=llm
+            )
 
-        result = await generate_practice(
-            request=request,
-            llm=llm
-        )
+            return result
 
-        return result
+        except KnowledgeNotFoundError as e:
 
-    except KnowledgeNotFoundError as e:
+            raise HTTPException(
+                status_code=422,
+                detail=str(e)
+            ) from e
 
-        raise HTTPException(
-            status_code=422,
-            detail=str(e)
-        ) from e
+        except PracticeValidationError as e:
 
-    except PracticeValidationError as e:
+            logger.exception("AI 出题结果校验失败")
 
-        logger.exception("AI 出题结果校验失败")
+            raise HTTPException(
+                status_code=502,
+                detail="AI 生成的题目不符合要求，请重新生成"
+            ) from e
 
-        raise HTTPException(
-            status_code=502,
-            detail="AI 生成的题目不符合要求，请重新生成"
-        ) from e
+        except Exception as e:
 
-    except Exception as e:
+            logger.exception("AI 个性化出题失败")
 
-        logger.exception("AI 个性化出题失败")
-
-        raise HTTPException(
-            status_code=502,
-            detail="AI 出题失败，请检查模型服务和知识库"
-        ) from e
+            raise HTTPException(
+                status_code=502,
+                detail="AI 出题失败，请检查模型服务和知识库"
+            ) from e

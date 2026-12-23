@@ -300,6 +300,15 @@ services:
       NACOS_USERNAME: nacos
       NACOS_PASSWORD: "${NACOS_PASSWORD:?NACOS_PASSWORD is required}"
 
+      AI_MAX_CONCURRENT_REQUESTS: 8
+      AI_SCORE_MAX_CONCURRENT: 4
+      AI_PROFILE_MAX_CONCURRENT: 2
+      AI_PRACTICE_MAX_CONCURRENT: 2
+      AI_ADVISOR_MAX_CONCURRENT: 3
+      AI_MAX_WAITING_REQUESTS: 16
+      AI_ENDPOINT_MAX_WAITING: 4
+      AI_QUEUE_TIMEOUT_SECONDS: 2.0
+
     volumes:
       - "D:/大模型/langchain-learning/assets/models/bge-m3:/models/bge-m3:ro"
 

@@ -1,7 +1,7 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
-
+from app.core.concurrency import AiConcurrencyGuard
 from app.core.config import settings
 from app.core.llm import create_llm
 from app.agents.advisor import create_advisor_agent
@@ -52,6 +52,20 @@ async def lifespan(app: FastAPI):
     )
 
     print("学习顾问智能体创建成功！")
+
+    # 初始化并发控制器
+    app.state.ai_concurrency_guard = AiConcurrencyGuard(
+        global_limit=(settings.AI_MAX_CONCURRENT_REQUESTS),
+        endpoint_limits={
+            "score": (settings.AI_SCORE_MAX_CONCURRENT),
+            "profile": (settings.AI_PROFILE_MAX_CONCURRENT),
+            "practice": (settings.AI_PRACTICE_MAX_CONCURRENT),
+            "advisor": (settings.AI_ADVISOR_MAX_CONCURRENT)
+        },
+        max_waiting=(settings.AI_MAX_WAITING_REQUESTS),
+        endpoint_max_waiting=(settings.AI_ENDPOINT_MAX_WAITING),
+        wait_timeout=(settings.AI_QUEUE_TIMEOUT_SECONDS)
+    )
 
     try:
         # 2. 向 Nacos 注册服务
