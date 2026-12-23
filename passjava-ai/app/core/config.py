@@ -1,5 +1,5 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from pydantic import SecretStr
+from pydantic import SecretStr, Field
 
 
 class Settings(BaseSettings):
@@ -28,6 +28,18 @@ class Settings(BaseSettings):
     NACOS_INSTANCE_PORT: int = 8000
     NACOS_USERNAME: str = "nacos"
     NACOS_PASSWORD: SecretStr = SecretStr("")
+
+    # ==========================================
+    # AI服务并发控制配置
+    # ==========================================
+    AI_MAX_CONCURRENT_REQUESTS: int = Field(default=8, ge=1)
+    AI_SCORE_MAX_CONCURRENT: int = Field(default=4, ge=1)
+    AI_PROFILE_MAX_CONCURRENT: int = Field(default=2, ge=1)
+    AI_PRACTICE_MAX_CONCURRENT: int = Field(default=2, ge=1)
+    AI_ADVISOR_MAX_CONCURRENT: int = Field(default=3, ge=1)
+    AI_MAX_WAITING_REQUESTS: int = Field(default=16, ge=1)
+    AI_ENDPOINT_MAX_WAITING: int = Field(default=4, ge=1)
+    AI_QUEUE_TIMEOUT_SECONDS: float = Field(default=2.0, gt=0)
 
     # Pydantic 配置
     model_config = SettingsConfigDict(

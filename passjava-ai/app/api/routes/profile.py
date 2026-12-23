@@ -21,25 +21,26 @@ async def generate_profile(
         request: ProfileRequest,
         http_request: Request
 ):
+    guard = http_request.app.state.ai_concurrency_guard
+    async with guard.acquire("advisor"):
+        try:
 
-    try:
+            # 获取启动时初始化的大模型
+            llm = http_request.app.state.llm
 
-        # 获取启动时初始化的大模型
-        llm = http_request.app.state.llm
+            # 执行用户画像分析
+            result = await analyze_user_profile(
+                request=request,
+                llm=llm
+            )
 
-        # 执行用户画像分析
-        result = await analyze_user_profile(
-            request=request,
-            llm=llm
-        )
+            return result
 
-        return result
+        except Exception as e:
 
-    except Exception as e:
+            logger.exception("AI 用户画像分析失败")
 
-        logger.exception("AI 用户画像分析失败")
-
-        raise HTTPException(
-            status_code=502,
-            detail="AI 用户画像分析失败，请检查模型服务或稍后重试"
-        ) from e
+            raise HTTPException(
+                status_code=502,
+                detail="AI 用户画像分析失败，请检查模型服务或稍后重试"
+            ) from e
