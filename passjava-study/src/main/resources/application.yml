@@ -5,6 +5,13 @@ spring:
   application:
     name: passjava-study
 
+  data:
+    redis:
+      host: localhost
+      port: 6380
+      timeout: 3s
+      database: 0
+
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3307/passjava_study?serverTimezone=Asia/Shanghai
@@ -114,3 +121,9 @@ management:
 passjava:
   ai-quota:
     zone: Asia/Shanghai
+  ai-rate-limit:
+    window-seconds: 60
+    score-limit: 4
+    profile-limit: 2
+    practice-limit: 2
+    advisor-limit: 4

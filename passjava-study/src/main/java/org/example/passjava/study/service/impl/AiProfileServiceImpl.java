@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.example.passjava.study.common.Result;
+import org.example.passjava.study.component.AiRequestGuard;
 import org.example.passjava.study.dto.*;
 import org.example.passjava.study.entity.SmsAnswerRecord;
 import org.example.passjava.study.enums.AiAction;
@@ -36,6 +37,8 @@ public class AiProfileServiceImpl implements AiProfileService {
     private AiAnswerService aiAnswerService;
     @Autowired
     private AiProfileFeignClient aiProfileFeignClient;
+    @Autowired
+    private AiRequestGuard aiRequestGuard;
 
     /**
      * 分析用户知识画像
@@ -47,7 +50,8 @@ public class AiProfileServiceImpl implements AiProfileService {
         // 1. 获取用户答题概况
         AnswerOverviewVO answerOverviewVO = aiAnswerService.getAnswerOverview(userId);
         if(answerOverviewVO.getTotalAnswers() == 0){
-            throw new IllegalStateException(
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
                     "当前用户暂无答题记录，无法生成知识画像"
             );
         }
@@ -85,9 +89,8 @@ public class AiProfileServiceImpl implements AiProfileService {
         aiProfileRequest.setKnowledgeAnalysis(knowledgeAnalysis);
 
         // 4. 调用 Python AI Service
-        // 调用接口前先扣额度，额度不够直接退出
-        smsAiDailyUsageService.consume(userId, AiAction.PROFILE);
-
+        // 调用接口前先额度校验，额度不够直接退出
+        aiRequestGuard.acquire(userId, AiAction.ADVISOR);
         AiProfileResponse aiProfileResponse = aiProfileFeignClient.analyze(aiProfileRequest);
         return aiProfileResponse;
     }

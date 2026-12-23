@@ -5,6 +5,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.example.passjava.study.common.Result;
+import org.example.passjava.study.component.AiRequestGuard;
 import org.example.passjava.study.dto.AiScoreHistoryRequest;
 import org.example.passjava.study.dto.AiScoreRequest;
 import org.example.passjava.study.dto.AiScoreResponse;
@@ -49,6 +50,8 @@ public class AiAnswerServiceImpl implements AiAnswerService {
     private ObjectMapper objectMapper;
     @Autowired
     private SmsGeneratedQuestionService smsGeneratedQuestionService;
+    @Autowired
+    private AiRequestGuard aiRequestGuard;
     /**
      * 对用户回答进行ai分析
      * @param userId
@@ -94,9 +97,8 @@ public class AiAnswerServiceImpl implements AiAnswerService {
 
 
         // 3. 调用 Python AI Service
-        // 调用接口前先扣额度，额度不够直接退出
-        smsAiDailyUsageService.consume(userId, AiAction.SCORE);
-
+        // 调用接口前先额度校验，额度不够直接退出
+        aiRequestGuard.acquire(userId, AiAction.ADVISOR);
         AiScoreResponse aiScoreResponse = aiScoreFeignClient.evaluate(aiScoreRequest);
         if(aiScoreResponse == null){
             throw new ResponseStatusException(
