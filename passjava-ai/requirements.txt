@@ -26,3 +26,5 @@ langchain>=1.0,<2.0
 prometheus-client
 
 nacos-sdk-python==3.2.0
+
+langgraph-checkpoint-redis

@@ -54,7 +54,7 @@ services:
       - nacos_data:/home/nacos/data
 
   redis:
-    image: redis:7.4-alpine
+    image: redis:8-alpine
     container_name: passjava-redis
     restart: unless-stopped
 
@@ -309,6 +309,8 @@ services:
       AI_ENDPOINT_MAX_WAITING: 4
       AI_QUEUE_TIMEOUT_SECONDS: 2.0
 
+      AI_MEMORY_REDIS_URL: redis://redis:6379
+      
     volumes:
       - "D:/大模型/langchain-learning/assets/models/bge-m3:/models/bge-m3:ro"
 

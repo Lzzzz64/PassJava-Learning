@@ -41,6 +41,9 @@ class Settings(BaseSettings):
     AI_ENDPOINT_MAX_WAITING: int = Field(default=4, ge=1)
     AI_QUEUE_TIMEOUT_SECONDS: float = Field(default=2.0, gt=0)
 
+    # checkpoint缓存redis地址
+    AI_MEMORY_REDIS_URL: str = "redis://localhost:6380"
+
     # Pydantic 配置
     model_config = SettingsConfigDict(
         env_file=".env",

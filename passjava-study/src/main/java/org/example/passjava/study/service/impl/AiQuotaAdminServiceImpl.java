@@ -7,10 +7,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.example.passjava.study.common.Result;
 import org.example.passjava.study.component.AiQuotaResetExecutor;
 import org.example.passjava.study.component.AiQuotaViewConverter;
-import org.example.passjava.study.dto.SubmitQuotaPageRequest;
+import org.example.passjava.study.dto.SubmitPageRequest;
 import org.example.passjava.study.dto.SubmitQuotaUpdateRequest;
 import org.example.passjava.study.entity.AiQuotaSnapshot;
-import org.example.passjava.study.entity.SmsAiQuotaResetLog;
 import org.example.passjava.study.feign.MemberQuotaFeignClient;
 import org.example.passjava.study.mapper.SmsAiDailyUsageMapper;
 import org.example.passjava.study.mapper.SmsAiQuotaResetLogMapper;
@@ -28,7 +27,6 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Clock;
 import java.time.LocalDate;
-import java.util.Date;
 
 @Slf4j
 @Service
@@ -53,7 +51,7 @@ public class AiQuotaAdminServiceImpl implements AiQuotaAdminService {
     @Override
     @Transactional(readOnly = true)
     public PageVO<AiQuotaAdminUserVO> getQuotaPage(
-            SubmitQuotaPageRequest request
+            SubmitPageRequest request
     ) {
         LocalDate today = LocalDate.now(aiQuotaClock);
 

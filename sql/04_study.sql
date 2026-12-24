@@ -262,3 +262,80 @@ CREATE TABLE IF NOT EXISTS sms_ai_quota_reset_log (
 ) ENGINE=InnoDB
   DEFAULT CHARSET=utf8mb4
     COMMENT='管理员AI额度重置日志表';
+
+-- 用户AI会话表
+CREATE TABLE sms_ai_conversation (
+                                     conversation_id CHAR(36) NOT NULL COMMENT '会话UUID',
+
+                                     user_id BIGINT NOT NULL COMMENT '所属用户ID',
+
+                                     title VARCHAR(100) NOT NULL DEFAULT '新会话'
+                                         COMMENT '会话标题',
+
+                                     last_message_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+                                         COMMENT '最近会话活跃时间',
+
+                                     deleted TINYINT NOT NULL DEFAULT 0
+                                         COMMENT '是否删除：0正常，1删除',
+
+                                     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+                                         COMMENT '创建时间',
+
+                                     update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+                                         ON UPDATE CURRENT_TIMESTAMP
+                                         COMMENT '更新时间',
+
+                                     PRIMARY KEY (conversation_id),
+
+                                     INDEX idx_user_conversation (
+                                                                  user_id,
+                                                                  deleted,
+                                                                  last_message_time,
+                                                                  conversation_id
+                                         )
+
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+    COMMENT='用户AI会话表';
+
+-- 用户AI会话消息表
+CREATE TABLE sms_ai_message (
+                                id BIGINT NOT NULL AUTO_INCREMENT
+                                    COMMENT '消息ID',
+
+                                conversation_id CHAR(36) NOT NULL
+                                    COMMENT '所属会话ID',
+
+                                turn_id CHAR(36) NOT NULL
+                                    COMMENT '对话轮次ID',
+
+                                role VARCHAR(20) NOT NULL
+                                    COMMENT '消息角色：USER、ASSISTANT',
+
+                                content TEXT NOT NULL
+                                    COMMENT '消息文本内容',
+
+                                payload JSON NULL
+                                    COMMENT '扩展结构化数据',
+
+                                create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+                                    COMMENT '创建时间',
+
+                                PRIMARY KEY (id),
+
+                                INDEX idx_conversation_message (
+                                                                conversation_id,
+                                                                id
+                                    ),
+
+                                UNIQUE KEY uk_turn_role (
+                                                         conversation_id,
+                                                         turn_id,
+                                                         role
+                                    ),
+
+                                CONSTRAINT fk_ai_message_conversation
+                                    FOREIGN KEY (conversation_id)
+                                        REFERENCES sms_ai_conversation (conversation_id)
+
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+    COMMENT='用户AI会话消息表';

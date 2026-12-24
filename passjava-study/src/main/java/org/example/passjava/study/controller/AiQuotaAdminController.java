@@ -1,9 +1,8 @@
 package org.example.passjava.study.controller;
 
-import com.nimbusds.jwt.JWT;
 import jakarta.validation.Valid;
 import org.example.passjava.study.common.Result;
-import org.example.passjava.study.dto.SubmitQuotaPageRequest;
+import org.example.passjava.study.dto.SubmitPageRequest;
 import org.example.passjava.study.dto.SubmitQuotaUpdateRequest;
 import org.example.passjava.study.entity.SmsAiQuotaResetLog;
 import org.example.passjava.study.service.AiQuotaAdminService;
@@ -49,7 +48,7 @@ public class AiQuotaAdminController {
      */
     @GetMapping
     public Result<PageVO<AiQuotaAdminUserVO>> getQuotaPage(
-            @Valid @RequestBody SubmitQuotaPageRequest request
+            @Valid @RequestBody SubmitPageRequest request
     ) {
         PageVO<AiQuotaAdminUserVO> quotaPage = aiQuotaAdminService.getQuotaPage(request);
         return Result.success(quotaPage, "分页查询用户AI额度成功");
