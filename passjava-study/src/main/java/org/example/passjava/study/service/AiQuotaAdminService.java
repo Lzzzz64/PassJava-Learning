@@ -1,6 +1,6 @@
 package org.example.passjava.study.service;
 
-import org.example.passjava.study.dto.SubmitQuotaPageRequest;
+import org.example.passjava.study.dto.SubmitPageRequest;
 import org.example.passjava.study.dto.SubmitQuotaUpdateRequest;
 import org.example.passjava.study.vo.AiQuotaAdminUserVO;
 import org.example.passjava.study.vo.AiQuotaResetVO;
@@ -12,7 +12,7 @@ public interface AiQuotaAdminService {
      * 分页查询用户AI额度
      */
     PageVO<AiQuotaAdminUserVO> getQuotaPage(
-            SubmitQuotaPageRequest request
+            SubmitPageRequest request
     );
 
     /**

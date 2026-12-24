@@ -15,15 +15,12 @@ from app.agents.tools import create_advisor_tools
 from app.prompts.advisor import ADVISOR_SYSTEM_PROMPT
 
 
-def create_advisor_agent(llm):
+def create_advisor_agent(llm, checkpointer):
 
     # 1. 创建工具集合
     tools = create_advisor_tools(llm)
 
-    # 2. 创建内存检查点
-    checkpointer = InMemorySaver()
-
-    # 3. 创建 Agent
+    # 2. 创建 Agent
     agent = create_agent(
 
         model=llm,

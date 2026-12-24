@@ -1,20 +1,17 @@
 package org.example.passjava.study.service.impl;
 
+import org.example.passjava.study.component.AiConversationMessageWriter;
 import org.example.passjava.study.component.AiRequestGuard;
 import org.example.passjava.study.dto.AiAdvisorRequest;
 import org.example.passjava.study.dto.AiAdvisorResponse;
 import org.example.passjava.study.dto.AiPracticeResponse;
 import org.example.passjava.study.dto.SubmitAdvisorRequest;
+import org.example.passjava.study.entity.SmsAiConversation;
 import org.example.passjava.study.enums.AiAction;
 import org.example.passjava.study.feign.AiAdvisorFeignClient;
-import org.example.passjava.study.service.AiAdvisorService;
-import org.example.passjava.study.service.AiAnswerService;
-import org.example.passjava.study.service.SmsAiDailyUsageService;
-import org.example.passjava.study.service.SmsGeneratedQuestionService;
-import org.example.passjava.study.vo.AgentChatVO;
-import org.example.passjava.study.vo.AnswerOverviewVO;
-import org.example.passjava.study.vo.GeneratedQuestionVO;
-import org.example.passjava.study.vo.KnowledgeAnalysisVO;
+import org.example.passjava.study.mapper.SmsAiConversationMapper;
+import org.example.passjava.study.service.*;
+import org.example.passjava.study.vo.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -35,6 +32,11 @@ public class AiAdvisorServiceImpl implements AiAdvisorService {
     private SmsGeneratedQuestionServiceImpl smsGeneratedQuestionServiceImpl;
     @Autowired
     private AiRequestGuard aiRequestGuard;
+    @Autowired
+    private SmsAiConversationService smsAiConversationService;
+    @Autowired
+    private AiConversationMessageWriter aiConversationMessageWriter;
+
     /**
      * 和agent聊天
      * @param request
@@ -46,70 +48,41 @@ public class AiAdvisorServiceImpl implements AiAdvisorService {
         // 组装agent接口请求参数
         AiAdvisorRequest aiAdvisorRequest = new AiAdvisorRequest();
         aiAdvisorRequest.setUserId(userId);
-        UUID conversationId = request.getConversationId();
-        if(conversationId == null) {
-            conversationId = UUID.randomUUID();
-        }
-        aiAdvisorRequest.setConversationId(conversationId);
+
+        // 校验conversation是否存在
+        SmsAiConversation smsAiConversation = smsAiConversationService.requireOwnedConversation(userId, request.getConversationId().toString());
+        String conversationId = smsAiConversation.getConversationId();
+
+        aiAdvisorRequest.setConversationId(UUID.fromString(conversationId));
         aiAdvisorRequest.setMessage(request.getMessage());
         AnswerOverviewVO overview = aiAnswerService.getAnswerOverview(userId);
         KnowledgeAnalysisVO knowledgeAnalysis = aiAnswerService.getKnowledgeAnalysis(userId);
         aiAdvisorRequest.setOverview(overview);
         aiAdvisorRequest.setKnowledgeAnalysis(knowledgeAnalysis);
 
-        // 调用agent聊天接口
         // 调用接口前先额度校验，额度不够直接退出
         aiRequestGuard.acquire(userId, AiAction.ADVISOR);
+        // 保存会话中用户消息
+        String turnId = UUID.randomUUID().toString();
+        aiConversationMessageWriter.saveUserMessage(userId, conversationId, turnId, request.getMessage());
+        // 调用agent聊天接口
         AiAdvisorResponse response = aiAdvisorFeignClient.chat(aiAdvisorRequest);
 
-        if (response == null
-                || response.getAnswer() == null
-                || !conversationId.equals(
-                response.getConversationId()
-        )) {
+        if (response == null || response.getAnswer() == null ||
+                !aiAdvisorRequest.getConversationId().equals(response.getConversationId())) {
 
             throw new IllegalStateException(
                     "AI学习顾问响应不合法"
             );
         }
 
-        // 保存agent生成的个性化题目
-        List<AiPracticeResponse> practices = response.getGeneratedPractices();
-        List<GeneratedQuestionVO> generatedQuestionVOList = new ArrayList<>();
-
-        if (practices != null) {
-
-            int totalQuestions = practices.stream()
-                    .filter(Objects::nonNull)
-                    .mapToInt(practice ->
-                            practice.getQuestions() == null
-                                    ? 0
-                                    : practice.getQuestions().size()
-                    )
-                    .sum();
-
-            if (totalQuestions > 5) {
-
-                throw new IllegalStateException(
-                        "单轮生成题目数量超过限制"
-                );
-            }
-
-            for (AiPracticeResponse practice : practices) {
-                List<GeneratedQuestionVO> generatedQuestionVOS = smsGeneratedQuestionServiceImpl.savePracticeQuestion(
-                        practice, userId
-                );
-
-                generatedQuestionVOList.addAll(generatedQuestionVOS);
-            }
-        }
-
-        // 构建agent返回给前端的数据
-        AgentChatVO agentChatVO = new AgentChatVO();
-        agentChatVO.setConversationId(aiAdvisorRequest.getConversationId());
-        agentChatVO.setAnswer(response.getAnswer());
-        agentChatVO.setToolsUsed(response.getToolsUsed());
-        agentChatVO.setQuestions(generatedQuestionVOList);
+        // 8. 保存会话中AI回复和生成的题目，返回生成题目
+        AgentChatVO agentChatVO= aiConversationMessageWriter.saveAssistantMessageAndPractices(
+                userId,
+                conversationId,
+                turnId,
+                response
+        );
         return agentChatVO;
     }
 }
