@@ -7,6 +7,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.example.passjava.study.component.AiConversationLock;
 import org.example.passjava.study.dto.SubmitConversationTitleRequest;
 import org.example.passjava.study.dto.SubmitMessagePageRequest;
 import org.example.passjava.study.dto.SubmitPageRequest;
@@ -41,6 +42,8 @@ public class SmsAiConversationServiceImpl extends ServiceImpl<SmsAiConversationM
     private SmsAiMessageMapper smsAiMessageMapper;
     @Autowired
     private ObjectMapper objectMapper;
+    @Autowired
+    private AiConversationLock aiConversationLock;
 
     @Override
     public AiConversationVO createConversation(Long userId) {
@@ -53,6 +56,8 @@ public class SmsAiConversationServiceImpl extends ServiceImpl<SmsAiConversationM
         smsAiConversation.setDeleted(0);
         smsAiConversation.setCreateTime(now);
         smsAiConversation.setUpdateTime(now);
+        smsAiConversation.setMemoryCleanupStatus(0);
+        smsAiConversation.setMemoryCleanupRetryCount(0);
         smsAiConversationMapper.insert(smsAiConversation);
 
         AiConversationVO aiConversationVO = new AiConversationVO();
@@ -162,21 +167,31 @@ public class SmsAiConversationServiceImpl extends ServiceImpl<SmsAiConversationM
     }
 
     @Override
-    @Transactional
     public void deleteConversation(Long userId, UUID conversationId) {
-        int rows = smsAiConversationMapper.delete(
-                new LambdaQueryWrapper<SmsAiConversation>()
-                        .eq(SmsAiConversation::getUserId, userId)
-                        .eq(SmsAiConversation::getConversationId,
-                                conversationId.toString())
-        );
+        SmsAiConversation conversation =
+                requireOwnedConversation(userId, conversationId.toString());
 
-        if (rows == 0) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "会话不存在"
-            );
-        }
+        aiConversationLock.execute(
+                userId,
+                conversation.getConversationId(),
+                () -> {
+                    // 再次验证会话是否存在
+                    requireOwnedConversation(userId, conversation.getConversationId());
+
+                    int rows = smsAiConversationMapper.deleteAndScheduleCleanup(userId,
+                            conversationId.toString());
+
+                    if (rows == 0) {
+
+                        throw new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "会话不存在"
+                        );
+                    }
+
+                    return null;
+                }
+        );
     }
 
     private AiMessageVO convertMessageToVO(SmsAiMessage message) {

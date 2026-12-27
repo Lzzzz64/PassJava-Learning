@@ -1,5 +1,6 @@
 package org.example.passjava.study.service.impl;
 
+import org.example.passjava.study.component.AiConversationLock;
 import org.example.passjava.study.component.AiConversationMessageWriter;
 import org.example.passjava.study.component.AiRequestGuard;
 import org.example.passjava.study.dto.AiAdvisorRequest;
@@ -36,15 +37,40 @@ public class AiAdvisorServiceImpl implements AiAdvisorService {
     private SmsAiConversationService smsAiConversationService;
     @Autowired
     private AiConversationMessageWriter aiConversationMessageWriter;
+    @Autowired
+    private AiConversationLock aiConversationLock;
 
     /**
      * 和agent聊天
+     *
      * @param request
      * @param userId
      * @return
      */
     @Override
     public AgentChatVO chat(SubmitAdvisorRequest request, Long userId) {
+        // 1. 校验会话归属，获取数据库中的会话ID
+        SmsAiConversation conversation =
+                smsAiConversationService.requireOwnedConversation(
+                        userId,
+                        request.getConversationId().toString()
+                );
+
+        String conversationId =
+                conversation.getConversationId();
+
+        // 2. 获取会话分布式锁
+        return aiConversationLock.execute(
+                userId,
+                conversationId,
+                () -> doChat(userId, request)
+        );
+    }
+
+    private AgentChatVO doChat(
+            Long userId,
+            SubmitAdvisorRequest request
+    ) {
         // 组装agent接口请求参数
         AiAdvisorRequest aiAdvisorRequest = new AiAdvisorRequest();
         aiAdvisorRequest.setUserId(userId);
@@ -77,7 +103,7 @@ public class AiAdvisorServiceImpl implements AiAdvisorService {
         }
 
         // 8. 保存会话中AI回复和生成的题目，返回生成题目
-        AgentChatVO agentChatVO= aiConversationMessageWriter.saveAssistantMessageAndPractices(
+        AgentChatVO agentChatVO = aiConversationMessageWriter.saveAssistantMessageAndPractices(
                 userId,
                 conversationId,
                 turnId,

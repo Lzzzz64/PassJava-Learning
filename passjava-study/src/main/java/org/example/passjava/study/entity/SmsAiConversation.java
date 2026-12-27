@@ -49,6 +49,21 @@ public class SmsAiConversation {
      */
     private Date updateTime;
 
+    /**
+     * 记忆清理状态：0未清理或待重试，1最近一次清理成功
+     */
+    private Integer memoryCleanupStatus;
+
+    /**
+     * 记忆清理累计失败次数
+     */
+    private Integer memoryCleanupRetryCount;
+
+    /**
+     * 下次记忆清理或复查时间
+     */
+    private Date nextMemoryCleanupTime;
+
     @Override
     public boolean equals(Object that) {
         if (this == that) {

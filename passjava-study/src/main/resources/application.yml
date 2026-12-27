@@ -45,6 +45,9 @@ spring:
             connectTimeout: 5000
             readTimeout: 200000
             loggerLevel: basic
+          aiConversationClient:
+            connectTimeout: 3000
+            readTimeout: 10000
       micrometer:
         enabled: true
 
