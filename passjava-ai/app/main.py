@@ -12,6 +12,7 @@ from app.api.routes.profile import router as profile_router
 from app.api.routes.rag import router as rag_router
 from app.api.routes.practice import (router as practice_router)
 from app.api.routes.advisor import router as advisor_router
+from app.api.routes.conversation import router as conversation_router
 from app.workflows.score_graph import create_score_graph
 import logging
 from app.middleware.request_logging import (
@@ -148,6 +149,7 @@ app.include_router(profile_router)
 app.include_router(rag_router)
 app.include_router(practice_router)
 app.include_router(advisor_router)
+app.include_router(conversation_router)
 
 @app.get("/api/v1/health")
 async def health():

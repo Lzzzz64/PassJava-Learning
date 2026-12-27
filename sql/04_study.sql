@@ -265,9 +265,11 @@ CREATE TABLE IF NOT EXISTS sms_ai_quota_reset_log (
 
 -- 用户AI会话表
 CREATE TABLE sms_ai_conversation (
-                                     conversation_id CHAR(36) NOT NULL COMMENT '会话UUID',
+                                     conversation_id CHAR(36) NOT NULL
+                                         COMMENT '会话UUID',
 
-                                     user_id BIGINT NOT NULL COMMENT '所属用户ID',
+                                     user_id BIGINT NOT NULL
+                                         COMMENT '所属用户ID',
 
                                      title VARCHAR(100) NOT NULL DEFAULT '新会话'
                                          COMMENT '会话标题',
@@ -277,6 +279,15 @@ CREATE TABLE sms_ai_conversation (
 
                                      deleted TINYINT NOT NULL DEFAULT 0
                                          COMMENT '是否删除：0正常，1删除',
+
+                                     memory_cleanup_status TINYINT NOT NULL DEFAULT 0
+                                         COMMENT '记忆清理状态：0未清理或待重试，1最近一次清理成功',
+
+                                     memory_cleanup_retry_count INT NOT NULL DEFAULT 0
+                                         COMMENT '记忆清理累计失败次数',
+
+                                     next_memory_cleanup_time DATETIME NULL
+                                         COMMENT '下次记忆清理或复查时间',
 
                                      create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
                                          COMMENT '创建时间',
@@ -292,6 +303,11 @@ CREATE TABLE sms_ai_conversation (
                                                                   deleted,
                                                                   last_message_time,
                                                                   conversation_id
+                                         ),
+
+                                     INDEX idx_memory_cleanup (
+                                                               deleted,
+                                                               next_memory_cleanup_time
                                          )
 
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
