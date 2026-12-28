@@ -1,3 +1,5 @@
+# 管理对话中checkpoint缓存
+
 async def delete_conversation_memory(
         user_id: int,
         conversation_id: str,

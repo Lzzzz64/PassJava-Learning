@@ -1,5 +1,9 @@
 package org.example.passjava.study.service.impl;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import feign.FeignException;
+import lombok.extern.slf4j.Slf4j;
+import org.example.passjava.study.component.AiAdvisorHistoryLoader;
 import org.example.passjava.study.component.AiConversationLock;
 import org.example.passjava.study.component.AiConversationMessageWriter;
 import org.example.passjava.study.component.AiRequestGuard;
@@ -7,6 +11,7 @@ import org.example.passjava.study.dto.AiAdvisorRequest;
 import org.example.passjava.study.dto.AiAdvisorResponse;
 import org.example.passjava.study.dto.AiPracticeResponse;
 import org.example.passjava.study.dto.SubmitAdvisorRequest;
+import org.example.passjava.study.entity.AiAdvisorHistoryMessage;
 import org.example.passjava.study.entity.SmsAiConversation;
 import org.example.passjava.study.enums.AiAction;
 import org.example.passjava.study.feign.AiAdvisorFeignClient;
@@ -16,11 +21,13 @@ import org.example.passjava.study.vo.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
+
 import java.util.List;
-import java.util.Objects;
 import java.util.UUID;
 
+@Slf4j
 @Service
 public class AiAdvisorServiceImpl implements AiAdvisorService {
     @Autowired
@@ -39,6 +46,10 @@ public class AiAdvisorServiceImpl implements AiAdvisorService {
     private AiConversationMessageWriter aiConversationMessageWriter;
     @Autowired
     private AiConversationLock aiConversationLock;
+    @Autowired
+    private AiAdvisorHistoryLoader aiAdvisorHistoryLoader;
+    @Autowired
+    private ObjectMapper objectMapper;
 
     /**
      * 和agent聊天
@@ -91,8 +102,8 @@ public class AiAdvisorServiceImpl implements AiAdvisorService {
         // 保存会话中用户消息
         String turnId = UUID.randomUUID().toString();
         aiConversationMessageWriter.saveUserMessage(userId, conversationId, turnId, request.getMessage());
-        // 调用agent聊天接口
-        AiAdvisorResponse response = aiAdvisorFeignClient.chat(aiAdvisorRequest);
+        // 调用agent聊天接口，判断是否需要携带历史聊天记录
+        AiAdvisorResponse response = invokeAdvisorWithRecovery(aiAdvisorRequest, userId, conversationId, turnId);
 
         if (response == null || response.getAnswer() == null ||
                 !aiAdvisorRequest.getConversationId().equals(response.getConversationId())) {
@@ -110,5 +121,68 @@ public class AiAdvisorServiceImpl implements AiAdvisorService {
                 response
         );
         return agentChatVO;
+    }
+
+    private boolean isHistoryRequired(FeignException exception) {
+        // 必须是HTTP 409
+        if (exception.status() != 409) {
+            return false;
+        }
+
+        String responseBody = exception.contentUTF8();
+
+        if (responseBody == null || responseBody.isBlank()) {
+            return false;
+        }
+
+        try {
+            JsonNode root =
+                    objectMapper.readTree(responseBody);
+
+            String code = root
+                    .path("detail")
+                    .path("code")
+                    .asText();
+
+            return "HISTORY_REQUIRED".equals(code);
+
+        } catch (JsonProcessingException e) {
+
+            return false;
+        }
+    }
+
+    private AiAdvisorResponse invokeAdvisorWithRecovery(
+            AiAdvisorRequest aiRequest, Long userId, String conversationId, String turnId) {
+
+        try {
+            // 第一次调用Python
+            return aiAdvisorFeignClient.chat(aiRequest);
+        } catch (FeignException e) {
+            // 其他异常继续抛给原来的异常处理器
+            if (!isHistoryRequired(e)) {
+
+                throw e;
+            }
+
+            log.info(
+                    "Redis Checkpoint未命中，开始恢复历史消息，conversationId={}",
+                    conversationId
+            );
+
+            // 从MySQL查询历史记录
+            List<AiAdvisorHistoryMessage> history =
+                    aiAdvisorHistoryLoader.loadHistory(userId, conversationId, turnId);
+
+            // 即使没有历史消息，也必须设置空列表
+            aiRequest.setHistoryMessages(history);
+            log.info(
+                    "历史消息加载完成，准备第二次调用AI服务，conversationId={}，historySize={}",
+                    conversationId,
+                    history.size()
+            );
+            // 第二次调用Python
+            return aiAdvisorFeignClient.chat(aiRequest);
+        }
     }
 }

@@ -6,9 +6,20 @@ from app.schemas.profile import (
     AnswerOverview,
     KnowledgeAnalysis
 )
-
+from typing import Literal
 from app.schemas.practice import PracticeResponse
 
+class AdvisorHistoryMessage(BaseModel):
+
+    role: Literal["USER", "ASSISTANT"] = Field(
+        description="历史消息角色"
+    )
+
+    content: str = Field(
+        min_length=1,
+        max_length=20000,
+        description="历史消息内容"
+    )
 
 class AdvisorRequest(BaseModel):
 
@@ -35,6 +46,12 @@ class AdvisorRequest(BaseModel):
 
     # Task 5 薄弱知识点统计
     knowledge_analysis: KnowledgeAnalysis
+
+    history_messages: list[AdvisorHistoryMessage] | None = Field(
+        default=None,
+        max_length=20,
+        description="Checkpoint过期时用于恢复的历史消息"
+    )
 
 
 class AdvisorResponse(BaseModel):
