@@ -15,7 +15,14 @@ from app.schemas.advisor import (
 )
 
 from app.schemas.practice import PracticeResponse
+from langgraph.checkpoint.redis.aio import (
+    AsyncRedisSaver
+)
 
+from app.services.advisor_memory_service import (
+    build_advisor_config,
+    prepare_advisor_messages
+)
 
 def extract_text(message: AIMessage) -> str:
 
@@ -52,24 +59,15 @@ def extract_text(message: AIMessage) -> str:
 
 async def chat_with_advisor(
         request: AdvisorRequest,
-        agent
+        agent,
+        checkpointer: AsyncRedisSaver
 ) -> AdvisorResponse:
 
     # ==========================================
     # 1. 构建隔离后的会话 ID
     # ==========================================
-
-    thread_id = (
-        f"user:{request.user_id}:"
-        f"conversation:{request.conversation_id}"
-    )
-
-    config = {
-        "configurable": {
-            "thread_id": thread_id
-        },
-        "recursion_limit": 50
-    }
+    config = build_advisor_config(
+        user_id=request.user_id, conversation_id=request.conversation_id)
 
     # ==========================================
     # 2. 构建最新 Runtime Context
@@ -88,13 +86,10 @@ async def chat_with_advisor(
     # ==========================================
     # 3. 创建本轮用户消息
     # ==========================================
-
     message_id = str(uuid4())
+    messages = await prepare_advisor_messages(
+        request=request, checkpointer=checkpointer, config=config, message_id=message_id)
 
-    human_message = HumanMessage(
-        content=request.message,
-        id=message_id
-    )
 
     # ==========================================
     # 4. 执行 Agent
@@ -102,12 +97,13 @@ async def chat_with_advisor(
 
     result = await agent.ainvoke(
         {
-            "messages": [human_message]
+            "messages": messages
         },
         config=config,
         context=context
     )
     print(result)
+
     # ==========================================
     # 5. 获取本轮新增消息
     # ==========================================
